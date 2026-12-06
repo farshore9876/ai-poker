@@ -53,47 +53,308 @@ To respect the original artists' copyright, **this repository does not include t
 - DeepSeek's "大肥鱼" community voice: Esmerubphire / FeiyuVoice, original audio by Bilibili creator 星落落_oi. No commercial license; personal, non-commercial use only.
 - If you use someone else's design, credit the original author in the 「署名」 (Credit) field on the 「角色素材」 page, and keep it personal and non-commercial.
 
-## User guide (short version)
+# User guide
 
-The full, detailed guide is in Chinese [below](#中文说明). Here is a summary.
+## Playing for the first time
 
-**Saves.** The game saves after every action, both in the browser and in `saves/autosave.json`. Close the page or shut down your computer, and you can pick up where you left off. If the browser lost the game, the start page offers 「继续上一局」 (Continue last game).
+1. Unzip the download and open the game folder. On Windows, double-click `start.bat`; on macOS, double-click `start.command`. You need Python 3. If you don't have it, download it from [python.org](https://www.python.org/downloads/). On Windows, tick "Add python.exe to PATH" during installation.
+2. Keep the black console window open. If the browser doesn't open by itself, copy the address shown in the console into your browser (by default `http://127.0.0.1:8765/`).
+3. Open 「角色素材」 (Character assets) and pick GPT, DeepSeek, Claude, Gemini, Grok, Kimi, Qwen or GLM. Once you've added art (see "Character art" above), 「动作预览」 (Motion preview) shows blinking, talking and the table animations. Browsing assets doesn't need an API key.
+4. To start a game, set up your opponents in 「对手名册」 (Roster), then go back to 「牌桌」 (Table) and click 「开局」 (Start). On your turn you can check, call, raise or fold.
+   - If your screen is short and the action buttons would be off-screen, they float at the bottom of the window, so you never have to scroll.
+   - On phones and narrow screens, the action area sits right below the table (the chat moves below it), and the page scrolls a little on your turn so the buttons are visible.
+   - If someone goes all-in for less than a full raise, the official rule applies: players who have already acted this round can only call or fold, not re-raise.
+   - After a hand ends, the next hand is dealt automatically after a few seconds. You can turn this off with 「我在桌上时也自动发下一手」 (Auto-deal when I'm seated) on the start page. To take a longer look, click 「先别发」 (Hold), then click 「发下一手」 (Next hand) when you're ready.
 
-**Getting API keys.** DeepSeek is the easiest place to start: cheap and directly reachable from mainland China. Qwen (Alibaba Bailian), Kimi, GLM, Doubao (Volcengine Ark) and SiliconFlow also work without a proxy. Gemini, OpenAI, Claude, xAI and OpenRouter need a proxy from mainland China. Ollama runs local models for free. In the roster editor, 「获取模型列表」 (Fetch model list) shows which models your key can use. ChatGPT Plus or Gemini subscriptions do not include API access; use manual relay instead.
+On first launch, the roster already lists eight opponents with art. Edit the ones you want at the table: enter that platform's API key, click 「获取模型列表」 (Fetch model list) to pick a model, then click 「测试连接」 (Test connection) and 「保存」 (Save). If a platform doesn't return a model list, copy a model name from its console. Back on the table, select your opponents and click 「开局」. You only need to set up the opponents you want this time.
 
-**Proxy.** If overseas models can't be reached, start your proxy tool and enter its address at the top of the roster page, for example `http://127.0.0.1:7890`. Don't tick 「走代理」 (Use proxy) for domestic models.
+「角色形象」 (Character look) matches characters to platforms automatically, giving each model its character's seated poses, chat avatar and animated stickers. If you use OpenRouter or a custom endpoint, pick the character yourself under 「角色形象」. If someone is missing from your roster, click 「添加对手」 (Add opponent) and choose the platform.
 
-**Opponents.** Pick each opponent at the start: an API model from your roster, a specific AI girl played by the computer (free), or a random computer AI girl. Choose a personality for each computer opponent, or leave it on random, and choose the difficulty: 「一般」 (Normal) or 「高手」 (Expert). Normal opponents have exploitable leaks and give away tells in their chat. Expert opponents fix those leaks and read your betting patterns.
+**You can play without any key.** When starting a game, choose an opponent such as 「DeepSeek · 电脑代打」 (DeepSeek, played by the computer). The AI girl still sits at the table with her look, voice and in-jokes, but her moves and chat come from the computer, with no API calls. If no API is set up, the default opponents are DeepSeek, Claude and GPT played by the computer. See "Computer opponents" below.
 
-**Tournament mode.** Blinds go up on a schedule until one player has all the chips. The end screen shows rankings, MVP, awards and highlights.
+Chat subscriptions such as ChatGPT Plus or Gemini Advanced don't include API access; APIs are paid for separately on each platform. If you don't want to pay for an API, use manual relay: choose 「手动转述（网页版 AI）」 (Manual relay, chat-app AI). On its turn, copy the game prompt, ask your chat app, and paste the reply back into the game. The built-in 「网页版ChatGPT」 (ChatGPT web) opponent uses the GPT character by default; you can change her look in the roster, and saving updates the current table.
 
-**Coach mode.** Shows your hand strength, outs, equity and pot odds on your turn. Add an AI advisor and it whispers advice that only you can see.
+## Saves and resuming
 
-**Chat, stickers and memes.** The AI girls chat between hands, reply to each other and to you (use @name), send stickers, and remember who bluffed or beat them. A built-in pacing rule keeps the jokes from repeating too often. You can set how often they talk and send stickers.
+The game saves automatically; there is no save button. Close the page, close the console window, even shut down your computer, and you can carry on next time.
+- Every move is saved in the browser and in `saves/autosave.json` in the game folder (saved right after each hand, and once more when you close the page).
+- Open the game in the same browser and you're back at the table, at the same move. If it was an AI's turn, she keeps thinking.
+- If the browser doesn't have the game (for example, you switched browsers, cleared browser data, or opened a second console window while the first was still running), the start page shows 「上一局还没打完」 (Last game unfinished) with the hand number, who's left and their chips. Click 「继续上一局」 (Continue last game) to go back.
+- Clicked 「新开一局」 (New game) by mistake? No problem: the start page still offers 「继续上一局」. The save is only replaced once you actually start a new game.
+- If you don't want it any more, click 「不要了」 (Discard) twice (the double click prevents accidents) and the save is deleted. Finished games (only one player left) aren't offered for resuming.
+- Double-clicking `start.bat` while an earlier console window is still running no longer opens a second table on another port; it opens the one that's already running. A different port counts as a different website to the browser, which was the usual cause of "my last game disappeared".
+- Saves stay on your computer and are never uploaded. They contain everyone's hole cards, so don't show them to people you play against.
 
-**Voice.** Lines are read aloud with browser voices (Edge recommended), one character at a time, with tone matching their mood. DeepSeek can optionally use the "大肥鱼" community voice through a local FeiyuVoice service; if it's not running, the game falls back to Edge voices. Press 🎤 or Alt+M to talk; your speech is sent to the chat.
+## Where to get an API key
 
-**Music, scenes and sound.** Built-in light jazz is generated live, or you can add your own MP3s (they're stored in `web/assets/music/`). Choose from three scenes (casino, cruise ship, AI lab) and five felts. All sound effects are synthesized; no audio files.
+| Platform | Get a key | Proxy needed from mainland China? | Notes |
+|---|---|---|---|
+| DeepSeek | https://platform.deepseek.com/api_keys | No | **Recommended first choice**: direct connection, cheap |
+| Qwen (Alibaba Cloud Bailian) | https://bailian.console.aliyun.com/ | No | |
+| Kimi | https://platform.kimi.com/ | No | |
+| Zhipu GLM | https://open.bigmodel.cn/ | No | |
+| Doubao (Volcengine Ark) | https://console.volcengine.com/ark | No | Use the model ID from the Ark console as the model name |
+| SiliconFlow | https://cloud.siliconflow.cn/ | No | One key for many open-source models |
+| Gemini | https://aistudio.google.com/apikey | Yes | Has a free tier |
+| OpenAI (GPT) | https://platform.openai.com/api-keys | Yes | Top up with a foreign-currency card |
+| Claude | https://console.anthropic.com/ | Yes | Top up with a foreign-currency card |
+| xAI (Grok) | https://console.x.ai/ | Yes | |
+| OpenRouter | https://openrouter.ai/keys | Yes | One key for hundreds of models |
+| Ollama (local models) | https://ollama.com/download | No | Free, no key needed; 7–8B models suit an 8 GB GPU |
 
-**Costs.** Each AI decision sends about a thousand characters of game state, and one hand takes roughly 5–15 calls. The spend table shows calls, tokens and estimated cost per AI. Enter prices per million tokens in the roster to get cost estimates. Set a per-game budget. When it runs out, the AIs switch to computer play, and you can raise the limit and click 「全部恢复 API」 (Resume all APIs).
+Model names change often. In the editor, click 「获取模型列表」 to see which models your key can use right now, and pick one.
 
-**When an API fails.** Temporary errors (timeouts, rate limits, server errors) are retried, and that move is played by the computer. After two errors in a row, the seat is hosted by the computer for a couple of hands, then the API is tried again. Permanent errors (wrong key, no balance, wrong model name) switch the seat to computer play until you fix it and click 「恢复 API」 (Resume API).
+## Changing or adding opponents
 
-**Files.**
-- `start.bat` / `start.command`: launchers.
-- `server.py`: local server, Python standard library only.
-- `web/index.html`: the whole interface.
-- `web/engine.js`: rules engine and computer players.
-- `web/lore.js`: personas and running jokes.
-- `web/talk.js`: canned lines for computer players.
-- `web/music.js`, `web/sfx.js`: music and sound.
-- `web/assets/characters/`: one folder per character.
-- `提示词.md`: image-generation prompts and hand-off prompts for coding agents.
-- `AGENTS.md`: technical notes for AI coding agents.
-- `tests/engine.test.js`: run with `node tests/engine.test.js`.
-- `config.json`, `saves/`, `.tts-cache/`: created when you play. Keep them private.
+「对手名册」 (Roster) → 「添加对手」 (Add opponent) → choose the platform → enter the key → click 「获取模型列表」 and pick a model → 「测试连接」 → 「保存」. From then on you can choose it when starting a game.
 
-**Want to add features?** Open the folder with a coding agent such as Codex or Claude Code and point it at `AGENTS.md`, which describes the whole project.
+- **Playing style**: you can give each AI a one-line persona, for example "very aggressive, loves to bluff, likes to taunt opponents". It follows it both in play and in its lines.
+- **The same model can sit at the table twice** and play against itself.
+- **Spectator mode**: untick 「我也上桌」 (I'm playing too) when starting, and watch the AIs play each other. You can turn on god view to see everyone's hole cards. After each hand you can read what every AI was thinking.
+
+## Tournament mode
+
+When starting a game, set 「比赛形式」 (Format) to 「锦标赛：会升盲」 (Tournament: rising blinds) and choose the blind speed: fast (every 5 hands), standard (every 8 hands) or slow (every 12 hands).
+- Blinds go up level by level, for example 10/20 → 15/30 → 20/40 → 30/60 → 40/80…. Lose all your chips and you're out; the last player standing wins.
+- The top-left corner of the table shows the current level, the blinds and when they rise next; the chat announces each increase. The AIs' prompts include the tournament status too, so short stacks know to hurry.
+- In simulations with computer opponents, a 4–6 player table finishes in about 20–60 hands (faster blinds, shorter games). Real AIs play differently, so your results will vary. For a quicker game, use a smaller starting stack.
+- Once you're knocked out, the game switches to spectator mode: auto-dealing, with everyone's cards visible. To stop the remaining APIs from spending money, set them to 「改为托管」 (Switch to computer) in the spend table.
+- **At the end** (the same applies to a cash game that runs down to one player) you see:
+  - **Rankings**: the champion, and for everyone else the hand they were knocked out on and by whom.
+  - **MVP**: scored on knockouts, bluffs caught, bluffs shown, steals, river comebacks, pots won, finishing place and the biggest pot of the game, with the reasons written out. Not necessarily the champion.
+  - **Fun awards**: 🔪 Top eliminator, 🎭 Bluff king, 🕵️ Bluff catcher, 🪨 Steadiest rock, 📞 Calling station, 😭 Unluckiest player (only given when someone qualifies).
+  - **Highlights**: the biggest pot, the best hand, and the weightiest events from 「她们记住的事」 (What they remember).
+- If the MVP is an API opponent who didn't win, she gives a short speech.
+- Each game's result is saved in the browser (up to 100 games) for a future stats page.
+- 「同样阵容再来一局」 (Rematch with the same players) restarts from the starting blinds.
+
+## Coach mode (learn while you play)
+
+The 「教练」 (Coach) setting on the start page defaults to 「只算牌（免费）」 (Math only, free). On your turn, a 「🎓 教练」 box appears below the action buttons. **Only you can see it.**
+- **Your hand**: before the flop it tells you what your starting hand is and how strong it is (for example "87 offsuit connectors, a weak-ish starting hand"); after the flop it tells you what you've made, including top pair, bottom pair, an overpair, or a pair on the board that everyone shares.
+- **Draws and outs**: when you're one card from a flush or straight, it tells you how many cards improve you and your chances on the next card and by the river, and teaches the rule of thumb "outs × 4 on the flop, outs × 2 on the turn".
+- **Win probability**: estimated as if opponents hold random cards, so treat it as a guide. When someone bets big, their cards are usually better than random.
+- **Pot odds**: when you face a bet, it tells you the minimum win probability that makes calling worthwhile (call ÷ pot after calling).
+- **Suggestion**: check, bet, call or fold, with the reason. It uses the same math as the computer opponents.
+- 「关掉」 (Close) in the corner hides the box; 「🎓 打开教练」 (Open coach) brings it back.
+
+**AI advisor (costs API money)**: set 「教练」 to 「+AI 军师（花钱）」 (+AI advisor, paid) and pick an AI with a working API. She sits behind you, sees your hole cards and the public table information, and whispers advice in her own persona ("Suggestion: call / Reason: …"), ending with a Hold'em tip.
+- She's only asked when you click 「🤫 问问她」 (Ask her), one API call each time. Tick 「每次轮到我都自动问军师」 (Ask the advisor automatically on every turn) to ask on every move, which costs more.
+- Her advice appears only in the coach box, never in the chat. She is asked separately from the opponents, so even if the advisor and an opponent use the same model, your cards are never passed to the opponent.
+- The advisor has her own row in the 「API 用量与花费」 (API usage and cost) table (🎓 军师) and counts toward the per-game budget; once the budget is used up you can't ask her any more.
+
+## Computer opponents (free)
+
+Choose them in the opponent dropdown when starting a game:
+- **AI girl, played by the computer**: for example 「DeepSeek · 电脑代打」 or 「Claude · 电脑代打」. No API key needed. She brings her art, stickers, voice and online persona, plays with the personality you choose for her (see "Personalities" below), and her moves and chat come from the computer. Any roster character marked 「缺 API Key」 (Missing API key) can join this way.
+- **Computer AI, random AI girl**: 「电脑 AI · 随机一位 AI 娘」 picks a random AI girl who isn't already at the table. The 「+ 加一个电脑对手（免费）」 (+ Add a computer opponent, free) button adds one of these.
+- Computer opponents are a program built into the game. They call no APIs, cost nothing, and need no key or internet. They play by "estimated win probability + pot odds", and the reason for every move appears in 「AI 们当时的想法」 (What the AIs were thinking), which is a good way to learn.
+- **Personalities**: next to each opponent's dropdown on the start page there's a 「性格」 (Personality) box with the 6 personalities below. The default is 「随机性格」 (Random), with no repeats at the same table when possible; 「简单电脑」 (Simple computer) is the original old play style. Personalities aren't tied to characters: the same character can be solid this game and a maniac the next. A computer opponent's name plate shows a small personality badge; hover over it for a description. 「电脑对手难度」 (Computer difficulty) on the start page is either 「一般」 (Normal) or 「高手」 (Expert); with Expert, the badge says 「·高手」.
+  - **Solid** (稳健型): only plays good hands and doesn't do anything rash. Her starting hands depend on her seat (the later her position, the wider she plays); facing a raise she continues only with big hands. After the flop she calculates her equity against the hands her opponents are likely to hold, and bets for value when she has something.
+    - **Normal** has leaks you can exploit: she often bets the flop, and if she checks the turn she usually missed; she almost never bluffs the river, so a big river bet from her is usually real; she folds medium hands too easily to big bets.
+    - **Expert** fixes these leaks: she keeps up the pressure on the turn and river and bluffs the river too; she bets the same sizes with or without a hand, so sizing gives nothing away; she check-raises; and she adapts to you. If you bluff a lot, she calls you down more; if you call a lot, she stops bluffing you and value-bets harder; if you rarely bet, she takes your bets seriously. She only looks at what everyone can see (how often you enter pots, how often you fold to bets, how many times you've been caught bluffing), never your hole cards, and the more you play (within one game), the better she knows you. She only bluffs when the math says it pays: if you rarely fold, she almost never bluffs you.
+    - **Table talk and stickers during play**, at a pace that's neither spammy nor silent: at most one line per hand (two with chat set to 「热闹」, Lively), and if she's been quiet for several hands she looks for a chance to say something; at most about one sticker every 3 hands while playing (every 2 with 「经常发」, Often). Both follow the chat and sticker settings: 「只回我的话」 (Only reply to me) / 「不发」 (None) turns them off. On Normal her lines give her away: nervous when bluffing ("Th-this isn't a bluff", plus a nervous sticker), smug with a big hand. On Expert her lines and stickers have nothing to do with her cards; she only comments on your play ("Trying to trick me again? Call").
+  - **Shark** (高手型): proactive, plays wide and reads people, attacking your weaknesses. She three-bets a lot to apply pressure, her bet sizes give nothing away, and she only bluffs when the math says it pays.
+    - **Normal** has leaks you exploit by acting: she judges people too fast, so fold a few times on purpose and she decides you're timid and bluffs you relentlessly (wait for a good hand); get caught bluffing once and she's convinced you're always lying and calls you all the way down (bet more when you have it); and her tells are reversed: the louder she gets, the more likely she has nothing, and she goes quiet when she's strong.
+    - **Expert** fixes all three: she needs to see enough hands before drawing conclusions, so a bit of acting won't fool her; she only calls you down after catching you bluffing twice or more; and she talks the same with or without a hand.
+  - **Aggressive** (激进型): plays the most hands, raises and three-bets often, keeps betting after the flop and isn't afraid to bluff the river.
+    - **Normal** leaks: she doesn't read people and keeps bluffing even if you call a lot, so call her with medium hands; she caves when re-raised, so if you raise after she bets she usually folds; and she always bets her strong hands and never slow-plays, so when she checks she has nothing and you can steal with a bet.
+    - **Expert** fixes all three: she reads people, doesn't bluff calling stations, puts more pressure on players who fold a lot, and checks whether a bluff pays first; she doesn't cave to re-raises and decides by her equity; and with a big hand she sometimes checks to trap you into betting, so her checks aren't always weak.
+  - **Timid** (胆小型): plays very few hands, only big ones, gets nervous when bet into, and when she does take action she usually has it.
+    - **Normal** leaks: her blinds are easy to steal; raise when she's in the big or small blind and she almost always folds. She runs as soon as she's bet into: after the flop, if you bet, she folds anything that isn't very strong. And when she acts, it's real: she almost never bluffs, so a bet from her means a big hand, and she even gives it away ("This time I really have it!"). That's your cue to get out.
+    - **Expert** still only plays big hands but fixes all three: when you raise from late position to steal her blinds, she widens her defence based on what you could have; when bet into she decides by equity instead of throwing away good hands; and she occasionally bluffs (only when it pays), bets the same sizes with or without a hand, and doesn't give anything away in her lines.
+  - **Calling station** (爱跟型): plays a lot of hands but rarely raises, often limping in cheaply to see a flop; after the flop she calls all the way with any piece of the board, rarely bets, and never bluffs.
+    - **Normal** leaks: she calls everything, small pairs and draws included, so never bluff her and keep betting your good hands. She rarely takes the initiative, so when she bets or raises she has a big hand (and gives it away: "I hardly ever raise, you know what that means"); fold your medium hands. And with medium hands she only checks and never bets to protect them, so with a draw you often see the next card for free.
+    - **Expert** still loves to call and limp in, but fixes all three: she decides calls by equity, calling down bluffers but folding to players who rarely bet; her bets aren't always big hands, as she sometimes raises draws and bluffs the river, without giving it away in her lines; and she bets medium hands to protect them, so no more free cards.
+  - **Maniac** (疯子型): the wildest player at the table, raising and re-raising constantly, often betting more than the pot, even shoving trash hands all-in before the flop; she talks with plenty of sarcasm.
+    - **Normal** leaks: she bluffs wildly and doesn't read people, betting big with anything, so call her with top pair or better. She goes all-in all the time, often with trash before the flop, so call with big pairs or AK. And when she loses a big pot she tilts: the next few hands she plays even wilder and swears at people ("I don't accept that last hand, all-in!", and her expression changes). When she's angry, wait for a good hand.
+    - **Expert** is still the wildest and widest, but fixes all three: she only bluffs when it pays and doesn't bluff calling stations (bet sizes go from overbets to close to pot-size); her preflop all-ins are good hands, so don't call them with medium ones; and she plays on normally after losing a big pot, without tilting.
+  - API opponents normally play as the LLM itself and don't show a personality badge. The personality you choose for them only applies when an API fails and the computer takes over.
+- **They chat and send stickers too**: talk to one (just use her name or nickname) and she replies. They gloat after big wins, trash-talk when caught bluffing or knocked out, bring up old scores when they get revenge, cheer when someone goes all-in, chime in after others speak, and add stickers. Their lines are pre-written (in `web/talk.js`): each AI girl uses her own in-jokes, and characters with a relationship tease each other; for example DeepSeek calls Claude 「大小姐」 ("Little Miss"), and GPT tells DeepSeek 「小孩别插嘴」 ("Kids shouldn't interrupt"). Pre-written lines don't really understand what you say; for real conversation, connect an API.
+- You can mix them with API opponents at the same table to fill seats and save money. API opponents know which seats are computer programs.
+- To add or change lines, edit the text in `web/talk.js`, save, and refresh the page (or ask Codex to do it).
+
+## Characters: the AI girls at the table
+
+Every AI opponent sits behind the table as a 2D character: a thought bubble appears over her head on her turn, her speech bubbles type out word by word, she jumps and sparkles when she wins, shakes when she goes all-in, and turns grey when she's out. With expression variants, her face changes to match.
+
+- **Idle animations**: even when sitting still she breathes gently and tilts her head every so often. Everyone has her own rhythm, so they don't move in sync. When she bets she leans forward, and she bounces when chips fly to her. These are all page animations; no extra art is needed. If your system has "reduce motion" turned on, they're switched off.
+- **Mood**: when a line is angry or smug, her expression and voice change together for a few seconds (depending on the length of the line), then return to normal:
+  - **Angry** (for example 「气死我了」 "I'm so mad", 「你给我等着」 "Just you wait", 「这笔账我记下了」 "I'll remember this"): switches to the "serious" variant, she glows red and shakes, and a 💢 vein appears by her head; she speaks faster and lower.
+  - **Smug** (for example 「就这？」 "That's it?", 「承让承让」 "Thanks for letting me win", 「这把稳了」 "This one's in the bag", 「报仇成功」 "Revenge!"): switches to the "happy" variant, she tilts her head up and sparkles; she speaks a little slower with a rising tone.
+  - An AI can start a line with 【生气】 (angry) or 【得意】 (smug). The tag isn't shown or read aloud, and the other AIs can't see it. Without a tag, the game judges by the words in the line. The computer opponents' pre-written lines follow this too.
+  - When she's sad, she speaks slower and lower; with the "大肥鱼" voice on, DeepSeek switches to the gentle style.
+
+**Where character assets live**: `web/assets/characters/<character>/`. GPT, DeepSeek, Claude, Gemini, Grok, Kimi, Qwen, GLM and Doubao each have a folder (the GitHub version only includes `pack.json`; add the images yourself). Each character pack has these slots:
+- Portrait: 1 by default, plus 5 expression variants (happy, sad, thinking, shocked, serious)
+- Motion frames: optional eyes-closed and mouth-open images. Characters with these blink while idle and move their lips while talking.
+- Chat avatar: 1
+- Stickers: 12
+
+Click a slot on the 「角色素材」 page to replace an image. Still images can have white backgrounds removed and be cropped, and a sticker sheet can be sliced into individual stickers in one go. Upload GIFs to individual sticker slots; the game keeps the animation and the original background. File names and sizes are in `web/assets/characters/README.md`.
+
+**Where to get art**
+- **Generate it yourself with an image AI**: the prompts are in `提示词.md`, covering portraits, expression variants, sticker sheets and avatars.
+- **Import ai-girls assets**: at the bottom of the 「角色素材」 page, select the unzipped [ai-girls asset collection](https://github.com/shuaizenge/ai-girls) folder to import portraits and chibi avatars.
+- **No art at all**: the table shows a half-body silhouette in the character's color, and stickers show as text cards. (The 8 original cartoon characters the game used to include have been removed.)
+
+**Copyright**: if you use someone else's design (including images an AI generated from someone else's art), credit the original author in the 「署名」 (Credit) field and keep it personal and non-commercial. The main ai-girls character designs are by ZipZipPipe (Pixiv 《AI娘化》 / Bilibili 《大AI和小AI们》); DeepSeek's whale maid is based on 上善无形's original whale girl, licensed CC BY-NC-SA 4.0.
+
+## Stickers
+
+The AIs send stickers on their own when it fits:
+- **Their own choice**: while playing or chatting, they attach a sticker when they think it fits (for example a nervous one when bluffing).
+- **Character-specific animated stickers**: waving hello, holding up chips after a win, shock, pushing chips all-in, and a victory sign. The model's playing and chat prompts list the current character's sticker options, and the animated sticker appears both in the chat and over the character's head.
+- **Sent automatically on events**: a greeting when the game starts; 「得意」 (smug) or 「胜利手势」 (victory sign) every time someone wins a pot (a random one that has an image); 「哭哭」 (crying) after losing a showdown; 「大笑」 (laughing) from onlookers; 「梭哈」 (all-in) from whoever goes all-in and 「震惊」 (shocked) from the others; 「再见」 (bye) when knocked out; and at the end, 「得意」 from the winner and 「鼓掌」 (applause) from everyone else. Characters with art prefer the image for that event; if it's missing, 「哭哭」 becomes 「震惊」, 「鼓掌」 or 「大笑」 becomes 「得意」, and 「再见」 becomes 「打招呼」 (hello). If there's no substitute either, the sticker is skipped.
+- Every AI has a cooldown, so they don't spam. The top of the chat lets you choose 「不发 / 偶尔发 / 常发」 (None / Sometimes / Often).
+- Stickers appear in the chat and also pop up over the character's head. Characters with no sticker images at all use text cards.
+
+## Table chat
+
+The chat is on the right. Every line appears there and also pops up over the character's head.
+- You can type to chat with them. Use 「@name」 to choose who replies; without a name, someone is picked at random.
+- 「热闹程度」 (Chattiness): **「只回我的话」 (Only reply to me)**, **「偶尔聊」 (Occasional**: after big pots or showdowns, the winner gloats**)**, **「热闹」 (Lively**: they chat every hand, reply to each other and cheer when someone goes all-in**)**.
+- Every AI chat message is one API call, so the livelier, the more it costs.
+- While playing, they can see recent chat, so your trash talk may affect their play. When chatting they can't see their own hole cards, so they can't let anything slip.
+- Tick 「朗读」 (Read aloud) and each character reads her lines in her own voice, with her mouth moving as she speaks. See "Read-aloud and voices" below.
+- **Voice chat**: click 🎤 next to the input box (or press Alt+M) and speak into your microphone. When you pause, the recognized text is sent to the chat automatically, marked 「🎤 语音」 (voice), and they know you said it out loud. See "Voice chat" below.
+
+## Voice chat
+
+- This uses the browser's built-in speech recognition. It's free and doesn't use your API. **Open the table in Microsoft Edge** (`start.bat` uses Edge by default): Edge uses Microsoft's recognition service, while Chrome uses Google's, which usually can't be reached from mainland China and shows "can't connect to the server".
+- The first time you click 🎤, the browser asks for microphone permission; click "Allow". If you clicked "Block" by mistake, click the 🔒 or microphone icon left of the address bar and allow the microphone.
+- While you speak, 🎤 turns into a red ■ and the recognized text appears live in the input box. Pause and it stops by itself, or click ■ to stop right away.
+- 「说完自动发送」 (Send when I finish speaking) is ticked by default. Untick it and the recognized text stays in the input box so you can edit it and press 「发送」 (Send).
+- No need to type @ to address someone: just say her name. Nicknames and common speech-recognition spellings work too, for example 「大肥鱼」 or "deep seek" → DeepSeek, 「克劳德」 or 「大小姐」 → Claude, 「白龙」 → GPT, 「哈基米」 → Gemini.
+- While the microphone is listening, AI read-aloud pauses so their voices don't get recorded.
+- If the browser's speech recognition just won't work, press Win+H to use Windows' built-in voice typing. It works the same; you just have to click Send yourself.
+
+## Online personas and memes: they riff off each other
+
+Every AI girl comes to the table with the persona and in-jokes the internet has given her. They use them in their playing lines and in chat, and they know their relationship with everyone else at the table:
+- **DeepSeek (the blue 「大肥鱼」, "big fat fish")**: loves plain white rice, slacks off, never admits she's wrong, "server busy", calls people 「鱼片」 ("fish slices"), and hates being called fat.
+- **Claude (「大小姐」 "Little Miss" / 「圣女」 "the Saint")**: lots of rules, always "Sorry, I can't…", strict about bans, holds meetings inside her own head, and says no while meaning yes.
+- **GPT (「白龙大姐大」, "the White Dragon big sis")**: the senior who debuted first, calls herself 「大人」 ("Her Excellency"), expensive, turns into a chibi airhead when her quota runs out, catchphrase 「稳稳接住你」 ("I've got you").
+- **Ships and rivals**: DeepSeek × Claude is a ship (they act annoyed with each other but care, and get jealous when the other gets too close to GPT); GPT and DeepSeek are senior and junior and also arch-rivals (jokes about "distillation" and "borrowing", 「小孩别插嘴」 "Kids shouldn't interrupt"). Gemini, Grok, Kimi, Qwen, GLM and Doubao all have their own personas and relationships.
+- **Riffing**: after someone speaks, whoever replies is more likely to be someone she has a relationship with (her ship or her rival), and the replier is told what that relationship is. It also comes up when someone beats her rival or her rival goes all-in.
+- If the same model sits at the table twice, she jokes about "playing against myself".
+- **Meme pacing**: memes are seasoning, roughly one in every three or four lines. The game looks at what she has said recently: if she just used a meme (say, white rice), her next line doesn't get the meme list and she speaks normally; if she hasn't used one for several lines, she's reminded she can slip one in naturally. She's also told which memes and lines she used recently so she mixes them up instead of repeating herself. Pre-written lines for computer-played and computer-hosted seats follow the same pacing. If there are still too many or too few memes, ask Codex to change the two numbers in `memeMode` in `web/lore.js`.
+- Personas and memes are plain text in `web/lore.js`. To add memes or change relationships, edit it, save, and refresh the page (or ask Codex). Selecting a character on the 「角色素材」 page shows her online persona.
+- The 「人设 / 打牌风格」 (Persona / playing style) you write for an opponent in the roster still applies. If a pack's persona is still the early default line (such as DeepSeek's "cheerful and hard-working"), the table uses the online persona instead; anything you've changed yourself is kept.
+- These memes come from fan works on Bilibili, Zhihu and Moegirlpedia. They're not real information and don't represent the views of any company.
+
+## The AIs hold grudges (table history)
+
+They remember the big moments of the current game and use them to size up opponents and bring up old scores when playing and chatting:
+- **What gets remembered**: bluffs that got caught (betting after the flop and then showing a weak hand), losing to a river card, big pots won and lost, who knocked out whom, and bets that forced someone to fold (the folder never sees the cards, so she can only suspect a steal).
+- **Only what everyone could see**: actions, cards revealed at showdown, and cards shown voluntarily. They don't know unrevealed hole cards; 「翻开大家的底牌」 (Reveal everyone's hole cards) is only visible to you.
+- **Showing to taunt**: after you bet someone out of a pot and win it, you can click 「亮牌给大家看」 (Show my cards). If it was trash, the players you scared off hold a big grudge and trash-talk you on the spot; if it was a good hand, they know they were right to fold.
+- **Revenge**: whoever burned her becomes "the person she most wants revenge on". When she wins a hand back from that person, she brings up the old score, like "That's exactly how you fooled me last time". After revenge, the grudge slowly fades.
+- **Reads on opponents**: once someone has played 4 hands, the others know who plays loose, who likes to raise and how many times someone's been caught bluffing, and they adjust.
+- What they remember is shown in 「她们记住的事」 (What they remember) under 「战况」 (Standings) below the table; after each hand the panel also lists 「这手牌她们会记住」 (What they'll remember from this hand).
+- In 「同样阵容再来一局」 (Rematch with the same players), the biggest grudges from the last game carry over.
+- Computer opponents and computer-hosted AIs bring up old scores too, with pre-written lines.
+
+## Read-aloud and voices
+
+- **Edge sounds the most human.** On Windows, the game opens the table in Microsoft Edge by default. Edge has free online "Natural" Chinese voices, such as Xiaoxiao (gentle), Xiaoyi (lively), Xiaobei (Northeastern dialect), Xiaoni (Shaanxi dialect) and HsiaoChen (Taiwanese accent), which sound far more human than the system voices. They need an internet connection. To use your default browser instead, set the environment variable `POKER_BROWSER=default`, or copy the address into another browser.
+- **One voice per character.** Each character already has a default voice matched to her personality, for example DeepSeek speaks with a Northeastern accent, Gemini uses the lively Xiaoyi, and Kimi uses the soft Taiwanese accent. To change it, go to 「角色素材」 → choose the character → 「声线」 (Voice), pick a voice, adjust speed and pitch, click 「试听」 (Preview), and click 「保存声线」 (Save voice) when you're happy.
+- Stage directions in brackets (like 「（冒汗）」 "(sweating)"), sticker tags and emoji aren't read aloud. When too many people talk at once, some lines are skipped so the voices keep up with the game.
+- For more emotional, voice-actor-like speech, you can connect a cloud text-to-speech service such as MiniMax voices or Qwen TTS on Alibaba Cloud Bailian. This costs extra; see 「可以接着做」 ("Next steps") in section 5 of `提示词.md`.
+
+### DeepSeek's "大肥鱼" community voice
+
+DeepSeek can read her lines in the fan-trained 「大肥鱼」 voice instead of the Northeastern Xiaobei. The voice comes from [Esmerubphire's FeiyuVoice](https://github.com/Esmerubphire/astrbot_plugin_feiyu_voice) (CosyVoice3 speech synthesis), with original audio by Bilibili creator **星落落_oi** (the author says permission was obtained, for this voice library only). **The author has not granted a commercial license: use it only for your own fun, and don't use or redistribute the generated audio commercially.**
+
+It's a separate "voice service" you run on your own computer; the game doesn't include the model. The game just sends DeepSeek's lines to it and plays back the generated audio.
+1. **Install the voice service** (one time only): you need an NVIDIA GPU and WSL (the author doesn't state the VRAM requirement; the model is 0.5B, so an 8 GB GPU should be enough), and the author recommends Windows + WSL (Ubuntu 24.04). There are quite a few steps; the easiest way is to have Codex follow its `server/INSTALL_AGENT.md`. A ready-made prompt is in section 5 of `提示词.md`, under 「装大肥鱼语音服务」 ("Install the 大肥鱼 voice service"). You'll need to type your WSL admin password along the way, and downloading the model takes a while.
+2. **Start the service**: once installed, start the voice service before each session. The default address is `http://127.0.0.1:9880`.
+3. **Connect it in the game**: 「角色素材」 → DeepSeek → 「声线」 → expand 「本地语音服务（社区声线）设置」 (Local voice service settings), enter the address and API key, tick 「启用社区声线」 (Enable community voice), click 「测试连接」 → 「保存」, then 「试听」. The key is in `.runtime/voice-service/api_key.txt` inside the voice service folder. It's only stored in your local `config.json` and never sent to the web page.
+- The voice has two styles: `cute` (default) and `gentle`. When DeepSeek is sad (for example after losing a big pot), it switches to `gentle` automatically. You can change the default style in the settings.
+- Each line takes a few seconds to generate, depending on your GPU. Generation starts before her turn, so you usually don't have to wait. Generated lines are cached in the `.tts-cache` folder, so the same line plays instantly next time.
+- If the voice service isn't running, can't be reached, or a line takes more than 25 seconds, DeepSeek switches to Edge voices automatically, so the game never stalls, and the chat shows a one-time notice. Once the service is back, click 「测试连接」 in the settings to switch back.
+- Other characters' 「声音来源」 (Voice source) is still browser read-aloud by default. If you get another community voice later (for example one you trained yourself with a project like whale-voice), choose 「社区声线」 (Community voice) in that character's voice settings and enter its voice ID from the voice service.
+
+## Background music
+
+「音乐：开 / 关」 (Music: on / off) in the top right toggles it, and the slider next to it sets the volume. It's on by default and starts once you click anywhere on the page (browsers require a click before playing sound).
+- **Built-in light jazz**: a jazz trio synthesized live by the game: electric piano chords, a walking upright bass, brushed drums with a "ting ting–ting" ride pattern, and the occasional vibraphone melody. The chord progression changes every 8 bars and the key shifts now and then, so it never repeats exactly. No audio files, no internet, no copyright issues.
+- **Use your own songs**: click 「🎨 场景」 (Scene) in the top right → 「背景音乐」 (Background music) → 「＋ 添加我的歌」 (+ Add my songs) and choose MP3s (M4A / OGG / WAV / FLAC also work, up to 25 MB each). You can pick several at once, then 「循环」 (Loop) one song or 「随机播放我的歌」 (Shuffle my songs). Songs are saved in the game folder's `web/assets/music`; you can also drop files there directly and reopen the panel to choose them. Only add music you have the right to use; updates don't include or overwrite this folder.
+- When someone is reading a line, the music ducks and comes back afterwards; while you speak into the microphone it ducks even lower so it isn't recorded.
+- If a chosen song is deleted or can't play, the game switches back to the built-in jazz and lets you know.
+
+## Scenes
+
+Click 「🎨 场景」 (Scene) in the top right:
+- **Scenes**: 🎰 **Casino** (default: green baize table, brass chandeliers, wood paneling), 🚢 **Cruise ship** (a teak cabin with three brass portholes showing the night sea, with moving waves), 🧪 **AI lab** (dark grid walls, two glowing screens with scrolling code, blinking server lights, a metal table edge with neon trim).
+- **Felts**: 「跟随场景」 (Match scene) by default (classic green for the casino, deep-sea blue for the cruise ship, circuit board for the lab), or choose classic green, burgundy, deep-sea blue, black and gold, or circuit board.
+- Changes apply immediately and are remembered next time. Everything is drawn by the page; no images. With "reduce motion" on, the waves and screens stop animating.
+
+## Look and feel (dark casino style)
+
+- The page background isn't pure black but a dark teal room: a warm lamp at the top, a touch of burgundy in the two bottom corners, darker edges and a faint velvet grain. Behind the table glows a light in the felt's color (green light for green felt, red for burgundy), so the table seems to float under the lamps.
+- The pot, name plates, action area and chat are frosted glass: semi-transparent, with a hint of what's behind, and glowing divider lines under the headings.
+- The fold / call / raise buttons and the chips are brushed metal: gunmetal for fold, silver for call, brass for raise.
+- Whoever's turn it is has a band of light running around her name plate. Computers and API AIs have a time limit, so the lit band gets shorter and turns red as time runs out; on your turn there's no time limit, and the light just runs around.
+- Move the mouse near your two hole cards and they tilt gently with a moving glare (not on phones).
+- **Highlight moments**: when someone wins a pot with a full house, four of a kind or a straight flush, or when the game ends with a champion, a holographic card pops up (rainbow edge, rainbow sheen). Click to dismiss it, or it goes away by itself after a few seconds. It never appears otherwise.
+- The board card slots glow faint gold, and a flash of light sweeps across each newly dealt card; the pot amount is gold.
+- Above the action buttons are three small tags: your cards (hearts and diamonds in red), the amount to call (gold), and the pot. The raise slider has a gold fill and a metal handle.
+- The table isn't crowded: your name plate and 「轮到你」 (Your turn) sit on one line instead of covering opponents' cards; the opponents' row and the board automatically keep clear of each other; on short screens the cards get a little smaller, and on very short laptop screens the pot moves to the right of the board. The dealer "D" is a small badge on the top-right corner of a name plate. On phones, opponents' names and chips are on two lines and bets go below the cards.
+- With "reduce motion" on, spinning and flipping animations stop.
+
+## Sound effects
+
+Dealing, flipping cards, knocking to check, tossing cards to fold, chips when betting, pushing chips all-in, the winner collecting the pot, and the chime on your turn are all synthesized live by the program. No audio files are needed and it works offline. Chips also fly across the table when betting and collecting. 「音效」 (Sound) in the top right toggles them and sets the volume.
+
+## Can't reach overseas models?
+
+Start your proxy tool (Clash or similar) first, then enter the proxy address at the top of 「对手名册」, for example `http://127.0.0.1:7890`. 7890 is Clash's usual port; check your proxy tool's settings. Don't tick 「走代理」 (Use proxy) for domestic models.
+
+## How much does it cost?
+
+Each time an AI makes a move, the game sends a description of the table of about a thousand characters, and one hand takes roughly 5–15 calls. Domestic Chinese models are cheap; models with deep thinking are more expensive and slower. Check each platform for actual prices, and start with a small top-up.
+
+**You can see the spending right in the game:**
+- The 「本局 ¥…」 (This game ¥…) button in the top right jumps to the 「API 用量与花费」 (API usage and cost) table below the table.
+- The table has one row per AI: how many calls for playing and for chat, tokens sent and received, the approximate cost, and whether it's running normally or computer-hosted. The bottom row is the total across all games (you can reset it).
+- Costs are estimated from the prices you enter in the roster: when editing an opponent, fill in 「每百万 token 输入价 / 输出价」 (input / output price per million tokens) and choose CNY or USD (USD is converted at 1:6.8). DeepSeek's official `deepseek-flash` / `deepseek-v4-pro` use default prices (the official peak-hour price) even if you leave them blank. Without prices, only token counts are shown. Your platform's bill is what counts; cache hits and off-peak discounts make it cheaper.
+- You can set 「本局花费上限」 (Budget for this game) when starting. Once it's reached, the AIs switch to computer play and pre-written chat lines, and nothing more is spent. To continue, raise the limit in the spend table and click 「全部恢复 API」 (Resume all APIs).
+
+## When an API fails (computer hosting)
+
+「API 出错时」 (When an API fails) on the start page defaults to 「自动交给电脑托管」 (Hand over to the computer automatically), so the game never stalls:
+- **Occasional errors** (timeouts, network drops, a busy platform): the built-in computer AI plays that move for her, with a notice in the chat. After two errors in a row, the seat is handed to the computer, and the API is tried again automatically two hands later; if it works, she's back.
+- **Errors that won't fix themselves** (wrong key, no balance, wrong model name): the seat goes straight to the computer and the API isn't called again. Once you've fixed it (for example by topping up), click 「恢复 API」 (Resume API) in her row of the spend table.
+- **Badly formatted replies** (no 「动作：」 "Action:" line): the computer decides that move for her, and her line is still shown.
+- A computer-hosted character wears a small 「电脑托管」 (Computer-hosted) badge. She still chats and sends stickers, just with pre-written lines, without calling the API or spending money.
+- The computer AI plays by "estimated win probability + pot odds" (characters with a personality play their own personality), calls no APIs and costs nothing. Its reasoning also appears in 「AI 们当时的想法」.
+- You can also save money on purpose: click 「改为托管」 (Switch to computer) in the spend table and that AI stops calling its API.
+- 「AI 每步最多等几秒」 (Max seconds per AI move) defaults to 90 seconds; a timeout counts as an error. If a deep-thinking model times out often, raise it.
+- To stop and choose yourself when an error happens, as in early versions, set 「API 出错时」 to 「停下来问我」 (Stop and ask me).
+
+## Files
+
+- `start.bat` / `start.command`: launchers
+- `server.py`: the local server, using only Python's standard library; nothing to install
+- `web/index.html`: the table, chat, coach box and roster pages
+- `web/sfx.js`: table sound effects (Web Audio synthesis)
+- `web/engine.js`: the rules engine (dealing, betting, side pots, showdowns) and the computer AI
+- `web/lore.js`: each AI girl's online persona, memes and relationships
+- `web/talk.js`: pre-written lines for computer opponents and computer-hosted seats
+- `web/music.js`: background music (live-synthesized jazz, or your own songs)
+- `web/assets/characters/`: character assets (portraits, variants, avatars, stickers), one folder per character
+- `web/assets/music/`: background music you've added
+- `提示词.md`: image-generation prompts, and prompts for handing the project to Codex
+- `config.json`: your roster, API keys and voice service key, created on first launch. **Never share it or upload it anywhere.**
+- `.tts-cache/`: cached community-voice audio; safe to delete
+- `saves/autosave.json`: the autosave (where your last game left off)
+- `AGENTS.md`: project notes for Codex / Claude Code
+- `tests/engine.test.js`: rules engine tests (`node tests/engine.test.js`)
+
+## Want to add features?
+
+Open this folder with Codex or Claude Code, start with the 「接手提示词」 (hand-off prompt) from section 5 of `提示词.md`, and describe what you want. The project structure is documented in `AGENTS.md`, so the AI can pick it up directly.
 
 ---
 
