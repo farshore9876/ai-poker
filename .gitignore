@@ -1,0 +1,23 @@
+# 你的对手名册和所有 API Key（第一次启动时自动生成）—— 千万不能上传
+config.json
+config.tmp
+
+# 存档（里面有所有人的底牌）、语音缓存、你自己加的背景音乐
+saves/
+.tts-cache/
+web/assets/music/
+
+# AI 娘图片：版权归原作者，只放在自己电脑上
+web/assets/characters/**/*.png
+web/assets/characters/**/*.jpg
+web/assets/characters/**/*.jpeg
+web/assets/characters/**/*.webp
+web/assets/characters/**/*.gif
+
+# Python 缓存和系统垃圾文件
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
