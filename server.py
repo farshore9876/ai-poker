@@ -42,6 +42,86 @@ COACH_SYSTEM_EN = "You are a patient, witty Texas Hold'em coach sitting behind t
 CHAT_SYSTEM_EN = "You are an anime-style character sitting at a Texas Hold'em table, chatting with the other players while you play. Reply with just one short, casual line in English that shows your personality. No narration, no quotes, no name prefix."
 SYSTEMS = {"zh": (SYSTEM_PROMPT, CHAT_SYSTEM, COACH_SYSTEM), "en": (SYSTEM_PROMPT_EN, CHAT_SYSTEM_EN, COACH_SYSTEM_EN)}
 
+# 英文模式下的出错信息：网页请求带 X-Lang: en 时，send_json 把 "error" 换成英文。
+# 左边是中文原文（{0} {1} 是会变的部分），右边是英文；加新的出错信息时这里也加一条。
+ERR_EN = [
+    ("config.json 读不了（{0}）。可以删掉它，重启后会重新生成默认名册。", "Can't read config.json ({0}). You can delete it; a default roster is created on the next start."),
+    ("语音服务地址要以 http:// 开头，比如 http://127.0.0.1:9880", "The voice service address must start with http://, e.g. http://127.0.0.1:9880"),
+    ("声线 ID 和风格只能用英文、数字、- 和 _", "Voice ID and style may only use letters, digits, - and _"),
+    ("语音服务的 API Key 不对。它在语音服务文件夹的 .runtime/voice-service/api_key.txt 里。", "Wrong API key for the voice service. It's in .runtime/voice-service/api_key.txt in the voice service folder."),
+    ("语音服务出错（HTTP {0}）：{1}", "Voice service error (HTTP {0}): {1}"),
+    ("语音服务出错（HTTP {0}）", "Voice service error (HTTP {0})"),
+    ("语音服务太久没回应（可能在排队生成，或者显卡忙）。", "The voice service took too long to respond (it may be queued, or the GPU is busy)."),
+    ("连不上语音服务 {0}：先把语音服务开起来（{1}）", "Can't reach the voice service {0}: start the voice service first ({1})"),
+    ("语音服务返回的不是 JSON，地址是不是填错了？", "The voice service didn't return JSON. Is the address wrong?"),
+    ("还没填语音服务地址", "No voice service address yet"),
+    ("没有要念的字", "Nothing to read aloud"),
+    ("声线 ID 或风格不对", "Wrong voice ID or style"),
+    ("语音服务没返回任务编号，版本可能对不上。", "The voice service returned no job ID; the versions may not match."),
+    ("语音生成失败：{0}", "Voice generation failed: {0}"),
+    ("语音生成超过 {0} 秒还没好。", "Voice generation took more than {0} seconds."),
+    ("语音服务返回的不是 WAV 声音。", "The voice service didn't return WAV audio."),
+    ("HTTP {0}（Key 不对或没开通）：{1}", "HTTP {0} (wrong key, or the service isn't activated): {1}"),
+    ("HTTP {0}（余额不足，去平台充值）：{1}", "HTTP {0} (out of credit; top up on the platform): {1}"),
+    ("HTTP {0}（没权限，或这个地区不让用）：{1}", "HTTP {0} (no permission, or not available in this region): {1}"),
+    ("HTTP {0}（模型名或接口地址不对，试试「获取模型列表」）：{1}", "HTTP {0} (wrong model name or endpoint; try \"Get model list\"): {1}"),
+    ("HTTP {0}（请求太频繁或额度用完了）：{1}", "HTTP {0} (too many requests, or quota used up): {1}"),
+    ("HTTP {0}：{1}", "HTTP {0}: {1}"),
+    ("{0} 等了 {1} 秒没回复（超时）", "{0} didn't reply within {1} seconds (timeout)"),
+    ("国外模型需要开代理，可在「对手名册」顶部填代理地址。", "Overseas models need a proxy; set the proxy address at the top of the Roster."),
+    ("检查网络，或试试勾上「走代理」。", "Check your network, or try ticking \"Use proxy\"."),
+    ("本地模型没启动？先打开 Ollama。", "Local model not running? Start Ollama first."),
+    ("连不上 {0}：{1}。{2}", "Can't reach {0}: {1}. {2}"),
+    ("{0} 返回的不是 JSON：{1}", "{0} didn't return JSON: {1}"),
+    ("这是「手动转述」座位，不走 API。", "This is a manual-relay seat; it doesn't use an API."),
+    ("还没填接口地址（base_url）。", "No endpoint address (base_url) yet."),
+    ("{0} 还没填 API Key。", "{0} has no API key yet."),
+    ("这个对手", "This opponent"),
+    ("还没填模型名，点「获取模型列表」挑一个。", "No model name yet; click \"Get model list\" and pick one."),
+    ("返回格式看不懂：{0}", "Couldn't understand the response: {0}"),
+    ("模型返回了空内容（可能思考把 token 用完了，可在 config.json 给它加大 max_tokens）。", "The model returned nothing (thinking may have used up its tokens; raise max_tokens for it in config.json)."),
+    ("角色文件夹名只能用英文、数字、- 和 _", "Character folder names may only use letters, digits, - and _"),
+    ("不认识的素材位：{0}", "Unknown asset slot: {0}"),
+    ("图片格式不支持，请用 PNG / JPG / WEBP / GIF", "Unsupported image format; use PNG / JPG / WEBP / GIF"),
+    ("图片太大（超过 25MB）", "Image too large (over 25 MB)"),
+    ("GIF 文件格式有误", "Invalid GIF file"),
+    ("存档内容不对", "Invalid save data"),
+    ("存档太大", "Save too large"),
+    ("文件名不能用 \\ / : * ? \" < > | 这些字符，也不能太长", "File names can't contain \\ / : * ? \" < > | and can't be too long"),
+    ("只支持 mp3 / m4a / aac / ogg / wav / flac / webm", "Only mp3 / m4a / aac / ogg / wav / flac / webm are supported"),
+    ("读不了这个文件", "Can't read this file"),
+    ("文件太大（一首最多 25 MB）", "File too large (25 MB per song at most)"),
+    ("文件太小，不像是一首歌", "File too small to be a song"),
+    ("名字不合法", "Invalid name"),
+    ("请求太大", "Request too large"),
+    ("名册里找不到这个对手，可能被删了。", "This opponent isn't in the roster; it may have been deleted."),
+    ("未知接口", "Unknown endpoint"),
+]
+_ERR_EXACT, _ERR_PATS = {}, []
+for _zh, _en in ERR_EN:
+    if "{0}" not in _zh:
+        _ERR_EXACT[_zh] = _en
+        continue
+    _parts = re.split(r"(\{\d\})", _zh)
+    _ERR_PATS.append((re.compile("^" + "".join("(.*?)" if re.fullmatch(r"\{\d\}", x) else re.escape(x) for x in _parts) + "$", re.S),
+                      [int(x[1]) for x in _parts if re.fullmatch(r"\{\d\}", x)], _en, len(re.sub(r"\{\d\}", "", _zh))))
+_ERR_PATS.sort(key=lambda x: -x[3])
+_HAN = re.compile("[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]")  # 汉字或全角标点
+
+
+def err_en(msg, depth=0):
+    """把服务器的中文出错信息换成英文；套不上的部分（平台原样返回的错误等）保持原样。"""
+    if not isinstance(msg, str) or depth > 3 or not _HAN.search(msg):
+        return msg
+    if msg in _ERR_EXACT:
+        return _ERR_EXACT[msg]
+    for rx, idx, en, _n in _ERR_PATS:
+        m = rx.match(msg)
+        if m:
+            vals = {n: err_en(m.group(k + 1), depth + 1) for k, n in enumerate(idx)}
+            return re.sub(r"\{(\d)\}", lambda x: vals.get(int(x.group(1)), x.group(0)), en)
+    return msg
+
 DEFAULT_CONFIG = {
     "proxy": "",
     "models": [
@@ -671,6 +751,8 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def send_json(self, obj, code=200):
+        if isinstance(obj, dict) and isinstance(obj.get("error"), str) and self.headers.get("X-Lang") == "en":
+            obj = dict(obj, error=err_en(obj["error"]))  # 英文模式：出错信息换成英文
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")

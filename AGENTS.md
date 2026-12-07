@@ -80,6 +80,7 @@
   - 词典源文件在 `tools/i18n/dict/*.txt`（每行 `中文 ||| English`，英文里 `\n` = 换行，开头结尾的空格会保留；`x` 开头的文件不核对「在代码里」）。改完跑 `cd tools/i18n && node extract.js ../../web/index.html index.html.json && node extract.js ../../web/engine.js engine.js.json && node build.js`（extract 需要 typescript）；`build.js` 会报出对不上的词条和 `T()` 缺的键，`node build.js "" 1` 列出 index.html 还没翻的。
   - 引擎日志带结构化字段 `{act, amt, allIn}`，电脑对手（`actsOf`）和音效（`actKind`）读这些，不解析文字；`parseReply` / `parseCoach` 同时认中文和英文格式（`Action:` / `Line:` / `Reason:` / `Sticker:` / `Advice:`）。
   - `lore.js` 的 `LORE_EN` / `LORE_RULES_EN`、`talk.js` 的 `GEN_EN` / `PACK_EN` / `REL_EN` / `STYLE_EN` 是英文版，结构和中文版一一对应；加中文台词或梗时英文版也要加。
+  - 服务器出错信息：网页的请求都带 `X-Lang` 头（`api()`、`/api/tts`），`server.py` 的 `send_json` 在 `X-Lang: en` 时用 `err_en()` 按 `ERR_EN` 表把 `error` 换成英文（`{0}` 是会变的部分，嵌套的提示也会一起换）。新加 `ApiError` 时 `ERR_EN` 也要加一条。
   - 英文模式：座位名按词典换（`enName`，`x-names.txt`：千问 → Qwen 等）；朗读用 `VOICE_PREF_EN` 的英文 Edge 声音，社区声线（中文）不用；语音识别 `en-US`。
 
 ## 约定

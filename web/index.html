@@ -787,7 +787,7 @@ async function api(path, body) {
   let response;
   if (body && path === '/api/ask') body = Object.assign({ lang: I18N.lang }, body); // 英文模式：服务器用英文系统提示词
   try {
-    response = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    response = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Lang': I18N.lang }, body: JSON.stringify(body) } : { headers: { 'X-Lang': I18N.lang } }); // X-Lang：服务器按语言给出错信息
   } catch (e) {
     return { error: '连不上游戏的本地服务器。请双击 start.bat，打开启动窗口显示的网址。' };
   }
@@ -1347,7 +1347,7 @@ async function fetchTTS(text, voice, style) {
   if (ttsUrls.has(k)) return ttsUrls.get(k);
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
   try {
-    const r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice, style }), signal: ctl.signal });
+    const r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Lang': I18N.lang }, body: JSON.stringify({ text, voice, style }), signal: ctl.signal });
     if (!(r.headers.get('Content-Type') || '').startsWith('audio/')) { const j = await r.json().catch(() => ({})); const e = new Error(j.error || '语音服务没返回声音'); e.kind = j.kind; throw e; }
     const url = URL.createObjectURL(await r.blob());
     ttsUrls.set(k, url);
@@ -1996,7 +1996,7 @@ const costOf = (u, pr) => pr ? (u.in * pr.in + u.out * pr.out) / 1e6 * (pr.cur =
 const fmtY = x => !x ? '¥0' : x < 0.01 ? '¥' + x.toFixed(4) : x < 1 ? '¥' + x.toFixed(3) : '¥' + x.toFixed(2);
 const fmtTok = n => EN ? (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k' : String(n || 0)) : n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + '万' : String(n || 0);
 const overBudget = () => !!(g && g.opts.budget > 0 && spend.gid === g.id && spend.total >= g.opts.budget);
-const shortErr = e => { const s = String(e || ''); const k = s.indexOf('：'); return k > 0 && k <= 40 ? s.slice(0, k) : s.slice(0, 60); };
+const shortErr = e => { const s = String(e || ''), k = EN ? s.indexOf(': ') : s.indexOf('：'); return k > 0 && k <= (EN ? 70 : 40) ? s.slice(0, k) : s.slice(0, EN ? 80 : 60); }; // 英文出错信息更长，冒号是半角
 function spendRow(i) {
   if (spend.gid !== g.id) Object.assign(spend, { gid: g.id, total: 0, by: {}, over: false });
   return spend.by[i] || (spend.by[i] = { calls: 0, chats: 0, fails: 0, in: 0, out: 0, cost: 0, est: false, priced: true });
