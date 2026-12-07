@@ -1,0 +1,4 @@
+千问 ||| Qwen
+智谱 ||| GLM
+豆包 ||| Doubao
+网页版ChatGPT ||| ChatGPT (web)

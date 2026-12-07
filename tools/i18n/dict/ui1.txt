@@ -1,0 +1,224 @@
+AI 德州扑克 · 本地版 ||| AI Texas Hold'em · Local Edition
+挑几个 AI，开一桌 ||| Pick a few AIs and start a table
+牌桌 ||| Table
+对手名册 ||| Roster
+角色素材 ||| Character assets
+页面 ||| Pages
+音乐：开 ||| Music: on
+音效：开 ||| Sound: on
+🎨 场景 ||| 🎨 Scene
+本局 ¥0 ||| This game ¥0
+暂停 ||| Pause
+撤销一步 ||| Undo
+新开一局 ||| New game
+背景音乐 ||| Background music
+音乐音量 ||| Music volume
+音效音量 ||| Sound volume
+看每个 AI 用了多少 API ||| See how much API each AI used
+场景和背景音乐 ||| Scene and background music
+底池 ||| Pot
+立绘署名 · 详见角色素材页 ||| Art credits · see the Character assets page
+牌桌群聊 ||| Table chat
+只回我的话 ||| Only reply to me
+偶尔聊 ||| Occasional
+热闹 ||| Lively
+聊天热闹程度 ||| Chattiness
+不发表情包 ||| No stickers
+偶尔发表情 ||| Some stickers
+常发表情 ||| Lots of stickers
+表情包频率 ||| Sticker frequency
+朗读 ||| Read aloud
+发送 ||| Send
+和她们说点什么…（@名字 点名） ||| Say something… (@name to pick who answers)
+对着麦克风说话（快捷键 Alt+M） ||| Talk into the microphone (shortcut Alt+M)
+点 🎤 直接说话，说完停一下就会发出去。每条 AI 聊天都会调用一次 API。 ||| Click 🎤 and just talk; pause when you're done and it's sent. Every AI chat message is one API call.
+说完自动发送 ||| Send when I finish speaking
+本手记录 ||| This hand
+战况 ||| Standings
+她们记住的事 ||| What they remember
+（AI 们会拿来翻旧账） ||| (the AIs bring these up later)
+API 用量与花费 ||| API usage and cost
+本局花费上限 ||| Budget for this game
+元 ||| CNY
+（0 = 不限；到了上限，AI 们改由电脑托管、暂停闲聊） ||| (0 = no limit; once reached, the computer takes over the AIs and chat pauses)
+本局花费上限（元） ||| Budget for this game (CNY)
+全部恢复 API ||| Resume all APIs
+花费按「对手名册」里填的价格估算（DeepSeek 官方模型留空时用默认价），美元按 1 美元 ≈ 6.8 元折算；缓存命中、闲时折扣会更便宜，以平台账单为准。 ||| Costs are estimated from the prices in the Roster (official DeepSeek models use default prices if left blank). USD is converted at 1 USD ≈ 6.8 CNY. Cache hits and off-peak discounts are cheaper; your platform's bill is what counts.
+每一条就是一个能上桌的 AI。想换对手，就在这里加一条，开局时选它。API Key 只存在你电脑的 config.json 里。 ||| Each entry is an AI that can sit at the table. To add an opponent, add an entry here and pick it when starting a game. API keys are only stored in config.json on your computer.
+代理地址（只给勾了「走代理」的国外模型用；留空 = 跟随系统代理） ||| Proxy address (only for overseas models with "Use proxy" ticked; blank = system proxy)
+例如 http://127.0.0.1:7890 ||| e.g. http://127.0.0.1:7890
+保存代理设置 ||| Save proxy
++ 添加对手 ||| + Add opponent
+每个角色是 ||| Each character is a folder in
+里的一个文件夹，里面留好了立绘、表情差分、群聊头像和 12 个表情包的位置。点空格子上传（会自动去白底、裁切），或者直接把图片按规定的文件名放进文件夹，然后刷新网页。 ||| with slots for a portrait, expression variants, a chat avatar and 12 stickers. Click an empty slot to upload (white backgrounds are removed and images cropped automatically), or put images with the expected file names into the folder and refresh the page.
+一键导入 ai-girls 素材库 ||| Import the ai-girls collection in one click
+打开 ||| Open
+，点绿色的「Code」→「Download ZIP」。 ||| , click the green "Code" → "Download ZIP".
+右键压缩包 →「全部解压缩」。 ||| Right-click the zip → "Extract All".
+点下面的按钮，选中解压出来的文件夹（ai-girls-main）。立绘和 Q 版会放进对应角色的格子里。 ||| Click the button below and select the extracted folder (ai-girls-main). Portraits and chibi avatars go into the matching characters' slots.
+选择 ai-girls 文件夹 ||| Choose the ai-girls folder
+版权：这些立绘归原作者所有，请保留署名，只用于个人非商业用途。主要角色设计来自 ZipZipPipe（Pixiv《AI娘化》/ B 站《大AI和小AI们》）；DeepSeek 鲸娘女仆基于上善无形的原创鲸娘，协议为 CC BY-NC-SA 4.0。 ||| Copyright: these portraits belong to their original authors. Keep the credits and use them only for personal, non-commercial purposes. The main character designs are by ZipZipPipe (Pixiv 《AI娘化》 / Bilibili 《大AI和小AI们》); DeepSeek's whale maid is based on 上善无形's original whale girl, licensed CC BY-NC-SA 4.0.
+素材整理：ai-girls · 角色设计：ZipZipPipe · 供个人非商业使用 ||| Assets: ai-girls · Character design: ZipZipPipe · Personal, non-commercial use
+素材整理：ai-girls · 原设：上善无形 · DeepSeek 鲸娘女仆设计：ZipZipPipe · CC BY-NC-SA 4.0 ||| Assets: ai-girls · Original design: 上善无形 · DeepSeek whale maid design: ZipZipPipe · CC BY-NC-SA 4.0
+需要代理 + 外币卡充值。 ||| Needs a proxy (from mainland China) and a foreign-currency card.
+需要代理；AI Studio 的 Key 有免费额度。模型名点「获取模型列表」挑。 ||| Needs a proxy (from mainland China); AI Studio keys have a free tier. Pick a model with "Fetch model list".
+国内直连，便宜，推荐先用它试。 ||| Direct connection from China, cheap. Recommended to try first.
+通义千问（阿里云百炼） ||| Qwen (Alibaba Cloud Bailian)
+国内直连。 ||| Direct connection from China.
+Kimi（月之暗面） ||| Kimi (Moonshot AI)
+智谱 GLM ||| Zhipu GLM
+豆包（火山方舟） ||| Doubao (Volcengine Ark)
+国内直连；模型名填方舟控制台里的模型 ID。 ||| Direct connection from China; use the model ID from the Ark console as the model name.
+需要代理。模型名点「获取模型列表」挑。 ||| Needs a proxy (from mainland China). Pick a model with "Fetch model list".
+硅基流动（很多开源模型） ||| SiliconFlow (many open-source models)
+国内直连，一个 Key 能用很多开源模型。 ||| Direct connection from China; one key for many open-source models.
+OpenRouter（一个 Key 调几百个模型） ||| OpenRouter (one key, hundreds of models)
+需要代理；模型名形如 openai/…、google/…、anthropic/… ||| Needs a proxy (from mainland China); model names look like openai/…, google/…, anthropic/…
+Ollama（本地模型，免费） ||| Ollama (local models, free)
+先装 Ollama 并拉取模型，不用 Key。8G 显存跑 7–8B 的模型比较合适。 ||| Install Ollama and pull a model first; no key needed. 7–8B models suit an 8 GB GPU.
+其他（OpenAI 兼容接口） ||| Other (OpenAI-compatible API)
+大多数平台都兼容 OpenAI 格式，填它文档里的 base_url 即可。 ||| Most platforms are OpenAI-compatible; use the base_url from their docs.
+手动转述（网页版 AI，不花 API 钱） ||| Manual relay (chat-app AI, no API cost)
+轮到它时你复制提示词去网页版问，再把回复贴回来。接口地址填网页地址就行。 ||| On its turn, copy the prompt into the chat app and paste the reply back. Use the web page address as the endpoint.
+DeepSeek 官方高峰价 ||| DeepSeek official peak price
+电脑 AI ||| Computer AI
+随机性格 ||| Random personality
+稳健型 ||| Solid
+高手型 ||| Shark
+激进型 ||| Aggressive
+胆小型 ||| Timid
+爱跟型 ||| Calling station
+疯子型 ||| Maniac
+简单电脑（老打法） ||| Simple computer (old style)
+·高手 ||| ·Expert
+{0} · {1}难度：{2}。{3} ||| {0} · {1}: {2}. {3}
+高手 ||| Expert
+一般 ||| Normal
+比一般难度多会： ||| Compared with Normal, she also:
+破绽： ||| Leaks: 
+打招呼 ||| Hello
+嗨~ ||| Hi~
+得意 ||| Smug
+赢麻了 ||| Winning!
+大笑 ||| LOL
+哈哈哈 ||| Hahaha
+哭哭 ||| Crying
+呜呜 ||| Waaah
+震惊 ||| Shocked
+啊？！ ||| What?!
+思考 ||| Thinking
+嗯… ||| Hmm…
+梭哈 ||| All-in
+梭哈！ ||| All in!
+心虚 ||| Nervous
+（冒汗） ||| (sweating)
+无语 ||| Speechless
+挑衅 ||| Taunt
+就这？ ||| That's it?
+鼓掌 ||| Applause
+厉害 ||| Nice!
+再见 ||| Bye
+溜了 ||| I'm out
+胜利手势 ||| Victory
+赢啦！ ||| I won!
+开心（赢了） ||| Happy (won)
+难过（输了） ||| Sad (lost)
+认真（全下） ||| Serious (all-in)
+眨眼（闭眼） ||| Blink (eyes closed)
+说话（张嘴） ||| Talking (mouth open)
+接着上一局：第 {0} 手{1}。 ||| Continuing the last game: hand {0}{1}.
+（锦标赛第 {0} 级） ||| (tournament level {0})
+刚刚 ||| just now
+{0} 分钟前 ||| {0} min ago
+{0} 小时前 ||| {0} h ago
+上一局还没打完 ||| Last game unfinished
+{0}存的 · 第 {1} 手{2} · 还剩 {3} 人：{4}{5} ||| Saved {0} · hand {1}{2} · {3} players left: {4}{5}
+继续上一局 ||| Continue last game
+不要了 ||| Discard
+· 锦标赛 ||| · tournament
+· 你已经出局了 ||| · you're out
+· 你在观战 ||| · you're watching
+连不上游戏的本地服务器。请双击 start.bat，打开启动窗口显示的网址。 ||| Can't reach the game's local server. Double-click start.bat and open the address shown in the console window.
+本地服务器返回异常（HTTP {0}）。请核对启动窗口显示的网址。 ||| The local server returned an error (HTTP {0}). Check the address shown in the console window.
+玩家 ||| Player
+你的网络人设（{0}）：{1} ||| Your online persona ({0}): {1}
+你身上的梗（挑着用，不用每次都用）：{0} ||| Your running jokes (pick and choose, not every time): {0}
+{0}：另一个你，可以吐槽"我打我自己" ||| {0}: another you; you can joke about "playing against myself"
+{0}她的梗：{1} ||| {0}Her jokes: {1}
+桌上其他人和你的关系： ||| Your relationships with the others at the table:
+你上一两句刚玩过梗{0}，这句像正常人一样说话，不要玩梗。 ||| You just used a joke in your last line or two{0}. This time talk like a normal person, no jokes.
+你有一阵没玩梗了，这句可以自然地带一个梗，别硬塞{0}。 ||| You haven't used a joke in a while. You can slip one in naturally this time, but don't force it{0}.
+，也别再用{0} ||| , and don't reuse {0}
+这句玩不玩梗都行{0}。 ||| A joke is optional this time{0}.
+；要玩就换一个，别再用{0} ||| ; if you use one, pick a different one, not {0}
+已出局 ||| Out
+赢 {0}{1} ||| Won {0}{1}
+弃牌 ||| Fold
+全下 ||| All-in
+轮到你 ||| Your turn
+等你转述 ||| Waiting for relay
+已暂停 ||| Paused
+思考中… ||| Thinking…
+锦标赛 · 第 ||| Tournament · level
+级 · 盲注 ||| · blinds
+· 第 {0} 手升到 {1}/{2} ||| · up to {1}/{2} at hand {0}
+电脑托管中： ||| Computer-hosted: 
+开局后可以在这里和她们聊天。 ||| Once the game starts, you can chat with them here.
+出牌时 ||| while playing
+🎤 语音 ||| 🎤 voice
+还没人说话。试试在下面打字，或者 @ 某个 AI。 ||| Nobody has spoken yet. Type below, or @ one of the AIs.
+晓晓 · 温柔 ||| Xiaoxiao · gentle
+晓伊 · 活泼 ||| Xiaoyi · lively
+晓北 · 东北话 ||| Xiaobei · Northeastern dialect
+晓妮 · 陕西话 ||| Xiaoni · Shaanxi dialect
+曉臻 · 台湾腔 ||| HsiaoChen · Taiwanese accent
+曉雨 · 台湾腔 ||| HsiaoYu · Taiwanese accent
+曉曼 · 粤语 ||| HiuMaan · Cantonese
+曉佳 · 粤语 ||| HiuGaai · Cantonese
+云希 · 男声 ||| Yunxi · male
+云健 · 男声 ||| Yunjian · male
+云扬 · 男声播音 ||| Yunyang · male newsreader
+云夏 · 男孩 ||| Yunxia · boy
+雲哲 · 台湾男声 ||| YunJhe · Taiwanese male
+雲龍 · 粤语男声 ||| WanLung · Cantonese male
+慧慧 · 系统 ||| Huihui · system
+瑶瑶 · 系统 ||| Yaoyao · system
+康康 · 系统男声 ||| Kangkang · system male
+社区声线「大肥鱼」（要先在你电脑上开好本地语音服务）；没开的时候用东北话晓北 ||| Community voice "大肥鱼" (start the local voice service on your computer first); falls back to Xiaobei (Northeastern dialect) when it's off
+已启用，但现在连不上 ||| Enabled, but can't connect right now
+已启用 ||| Enabled
+没启用 ||| Not enabled
+语音服务没返回声音 ||| The voice service returned no audio
+语音服务 25 秒没生成好 ||| The voice service didn't finish within 25 seconds
+连不上 ||| can't connect
+社区声线用不了（{0}），先用 Edge 语音代替。语音服务好了以后，去「角色素材」→ 声线 →「测试连接」就会恢复。 ||| The community voice isn't available ({0}); using Edge voices for now. Once the voice service is back, go to Character assets → Voice → Test connection to switch back.
+自动（按角色推荐） ||| Auto (recommended for the character)
+这个浏览器不支持朗读。 ||| This browser doesn't support read-aloud.
+★ 是更像真人的在线自然语音（要联网）。不同角色选不同的声音、再调一点语速和音调，就能区分开。 ||| ★ marks online natural voices that sound more human (need internet). Give each character a different voice and tweak speed and pitch to tell them apart.
+当前浏览器只有系统自带的机械语音。 ||| This browser only has robotic system voices.
+用 Microsoft Edge 打开游戏网址 ||| Open the game address in Microsoft Edge
+，就能用晓晓、晓伊、晓北（东北话）等免费的自然语音。 ||| to get free natural voices.
+{0} 刚说：「{1}」。{2}接她的话茬说一句，可以接梗、互怼，或者护着她。 ||| {0} just said: "{1}". {2}Reply to her in one line: riff on the joke, trade jabs, or stick up for her.
+（你和她：{0}） ||| (you and her: {0})
+（人类玩家） ||| (human player)
+（电脑程序） ||| (computer program)
+（出局） ||| (out)
+你是「{0}」，坐在一张 {1} 人德州扑克牌桌边，同桌有：{2}。 ||| You are "{0}", sitting at a {1}-player Texas Hold'em table with: {2}.
+你的人设：{0} ||| Your persona: {0}
+局面（公开信息）：第 {0} 手，{1}，公共牌 {2}，底池 {3}。筹码：{4}。 ||| Table (public info): hand {0}, {1}, board {2}, pot {3}. Chips: {4}.
+还没发 ||| not dealt yet
+最近一手：{0} ||| Latest hand: {0}
+最近的聊天记录： ||| Recent chat:
+你自己最近说过：{0}。这句换个说法，别重复同样的话和梗。 ||| You recently said: {0}. Say it differently this time; don't repeat the same lines or jokes.
+现在：{0} ||| Now: {0}
+只回一句话，不超过 40 个字。像真人在牌桌上随口说话：短句、口语，可以带语气词（哈、啧、嘛、呗、哎），可以调侃、吐槽、互怼、套话；不要书面语，不要排比和总结，不要客套；不要透露或暗示具体底牌；不要带名字前缀和引号。真在生气或得意时，可以在最前面加【生气】或【得意】，你的表情和语气会跟着变，平时不用加。 ||| Reply with one line in English, at most about 20 words. Talk like a real person at a poker table: short, casual, with interjections (ha, ugh, meh, c'mon); you can tease, complain, trade jabs or fish for info. No formal writing, no lists or summaries, no pleasantries; don't reveal or hint at your exact hole cards; no name prefix or quotes. When you're really angry or smug, you may start with 【生气】 (angry) or 【得意】 (smug) and your face and voice will change; normally leave it out.
+跟谁有旧账可以翻出来说（比如「上把你就是这么骗我的」），说具体哪一手更像真人；但别每句都翻旧账。 ||| If you have a score to settle with someone, you can bring it up (like "that's exactly how you fooled me last time"); mentioning the specific hand sounds more real. But don't bring up old scores every time.
+如果很合适，可以在句末加上 [表情:标签] 顺便发一个表情包（可选：{0}），大多数时候不要加。 ||| If it really fits, you can end with [sticker:label] to send a sticker (options: {0}); most of the time, don't.
+⚠ {0}：{1}。这局先交给电脑托管（出牌和聊天都不再调用它的 API）；处理好以后，在下面「API 用量与花费」里点「恢复 API」。 ||| ⚠ {0}: {1}. The computer takes over for this game (no more API calls for moves or chat). Once fixed, click "Resume API" under "API usage and cost" below.
+{0} 没接上话：{1} ||| {0} couldn't reply: {1}
+{0} 在群里{1}：「{2}」{3}。{4} ||| In the chat, {0} {1}: "{2}"{3}. {4}
+对着麦克风喊 ||| shouted into the mic
+说 ||| said
+（是在跟你说） ||| (talking to you)
+前面已经有人回了，你也说一句。 ||| Someone already replied; you say something too.
+回应一句。 ||| Reply in one line.

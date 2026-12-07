@@ -1,0 +1,255 @@
+{0} 从 {1} 手里赢回一手，报了{2}的仇 ||| {0} won a hand back from {1}, revenge for {2}
+上一局 ||| last game
+第 ||| hand
+手 ||| 
+你这手从 {0} 手里赢回来了！你一直记着这笔账：{1}。翻旧账说一句，有种「上把你就是这么对我的，这把还你」的感觉。 ||| You just won this hand back from {0}! You've been holding this grudge: {1}. Bring it up in one line, something like "that's what you did to me last time, now we're even".
+你刚被 {0} 打出局了（{1}）。说一句临别的话，可以记仇。 ||| {0} just knocked you out ({1}). Say a parting line; you can hold a grudge.
+刚才这手：{0}。你就是 {1}，吃了亏。说一句，可以放狠话、说你记住了。 ||| Last hand: {0}. You are {1}, and you got burned. Say one line; you can threaten them or say you'll remember this.
+刚才这手：{0}。你被他下注逼得弃了牌，怀疑他在偷鸡。说一句，可以试探他。 ||| Last hand: {0}. Their bet forced you to fold and you suspect a steal. Say one line; you can poke at them.
+你赢下了整桌比赛，所有人都被你淘汰了！说一句获胜感言。 ||| You won the whole game and knocked everyone out! Say one line as a victory speech.
+比赛结束了，你虽然没拿冠军，但被评为本场 MVP（{0}）。说一句。 ||| The game is over. You didn't win, but you were named MVP ({0}). Say one line.
+你刚赢下了这一手（{0}）。{1}说一句。 ||| You just won this hand ({0}). {1}Say one line.
+输给你的有 {0}（你和她：{1}）。 ||| You beat {0} (you and her: {1}).
+你在这一手摊牌输了（{0}）。说一句。 ||| You lost this hand at showdown ({0}). Say one line.
+{0} 刚刚亮牌给大家看：{1}——他刚才是在诈唬，你被他吓得弃牌了！说一句，记住这笔账。 ||| {0} just showed everyone: {1}. It was a bluff, and you got scared into folding! Say one line, and remember this.
+{0} 亮牌：{1}，原来是诈唬，你也被骗了。说一句。 ||| {0} showed: {1}. It was a bluff, and you fell for it too. Say one line.
+{0} 亮牌：{1}，他刚才是真有好牌，你弃牌弃对了。说一句。 ||| {0} showed: {1}. They really had it, so you were right to fold. Say one line.
+{0} 刚刚全下了！{1}说一句。 ||| {0} just went all-in! {1}Say one line.
+连接本地服务器… ||| Connecting to the local server…
+读取对手名册 ||| Loading the roster
+电脑 AI · 随机一位 AI 娘（免费） ||| Computer AI · random AI girl (free)
+AI 娘 · 电脑代打（免费，不调用 API） ||| AI girl played by the computer (free, no API)
+{0} · 电脑代打 ||| {0} · computer-played
+对手名册（接 API） ||| Roster (API)
+（缺 Key 或模型名） ||| (missing key or model name)
+开一桌 ||| Start a table
+我也上桌（不勾 = 观战，看 AI 互相厮杀） ||| I'm playing too (untick to watch the AIs battle it out)
+你的名字 ||| Your name
+对手（{0} 个，整桌 {1} 人，最多 6 人） ||| Opponents ({0}; {1} at the table, 6 max)
++ 再加一个对手 ||| + Add another opponent
++ 加一个电脑对手（免费） ||| + Add a computer opponent (free)
+同一个模型可以选两次，自己打自己。「加一个电脑对手」随机来一个原创角色；想指定谁上桌，就在下拉框里选「XX · 电脑代打」。电脑代打不调用 API，打法按她的性格来。 ||| You can pick the same model twice to play against itself. "Add a computer opponent" brings a random AI girl; to choose who sits down, pick "XX · computer-played" in the dropdown. Computer-played seats don't call any API and play by their personality.
+起始筹码 ||| Starting chips
+小盲 ||| Small blind
+大盲 ||| Big blind
+比赛形式 ||| Format
+现金桌：盲注不变 ||| Cash game: fixed blinds
+锦标赛：会升盲 ||| Tournament: rising blinds
+升盲速度 ||| Blind speed
+电脑对手难度 ||| Computer difficulty
+一般（有破绽，摸清了能赢） ||| Normal (has leaks you can exploit)
+高手（会读你的打法） ||| Expert (reads your play)
+AI 出牌前停顿（秒） ||| AI pause before acting (s)
+群聊热闹程度 ||| Chattiness
+偶尔聊（大底池/摊牌后） ||| Occasional (after big pots / showdowns)
+热闹（每手都聊，会多花 API） ||| Lively (chat every hand, uses more API)
+表情包 ||| Stickers
+不发 ||| None
+偶尔发 ||| Sometimes
+经常发 ||| Often
+API 出错时 ||| When an API fails
+自动交给电脑托管 ||| Hand over to the computer automatically
+停下来问我 ||| Stop and ask me
+AI 每步最多等几秒 ||| Max seconds per AI move
+本局花费上限（元，0 = 不限） ||| Budget for this game (CNY, 0 = no limit)
+教练 ||| Coach
+军师用哪个 AI ||| Advisor AI
+观战时显示所有底牌（上帝视角） ||| Show all hole cards when watching (god view)
+观战时自动发下一手 ||| Auto-deal when watching
+我在桌上时也自动发下一手 ||| Auto-deal when I'm seated
+开局 ||| Start
+上桌必填，比如：小明 ||| Required to play, e.g. Alex
+盲注一直不变 ||| Blinds never change
+盲注每隔几手涨一级，输光出局 ||| Blinds rise every few hands; lose all your chips and you're out
+只对有性格的电脑对手有效（开局时在每个对手旁边选性格；选「简单电脑」的还是老打法），其他电脑对手还是老打法 ||| Only applies to computer opponents with a personality (chosen next to each opponent; "Simple computer" keeps the old style)
+每手打完停几秒让你看结果，然后自动发下一手；想多看一会儿就点「先别发」 ||| After each hand, pause a few seconds to show the result, then deal the next hand; click "Hold" to look longer
+名册里还没有接好 API 的 AI，可以先让 AI 娘「电脑代打」：免费、不用 Key，她们照样用自己的形象、声线和梗上桌，出牌和聊天由电脑代劳（聊天是现成台词）。想让她们真正用大模型思考、接你的话，去「对手名册」填一个 API Key（推荐 DeepSeek：国内直连、便宜）。 ||| No AI in your roster has a working API yet, so the AI girls can be played by the computer: free, no key needed. They still bring their looks, voices and jokes, while the computer handles moves and chat (pre-written lines). To have them really think with an LLM and answer you, add an API key in the Roster (DeepSeek is cheap and reachable from China).
+去对手名册 ||| Go to Roster
+移除 ||| Remove
+对手 {0} ||| Opponent {0}
+对手 {0} 的性格 ||| Opponent {0}'s personality
+电脑代打时按这个性格出牌。接 API 的对手平时是大模型自己在打，只有出错交给电脑托管时才用 ||| Computer-played seats use this personality. API opponents normally play as the LLM itself; this is only used when an error hands the seat to the computer
+快：每 5 手 ||| Fast: every 5 hands
+标准：每 8 手 ||| Standard: every 8 hands
+慢：每 12 手 ||| Slow: every 12 hands
+关 ||| Off
+只算牌（免费） ||| Math only (free)
++AI 军师（花钱） ||| +AI advisor (paid)
+（名册里还没有接好 API 的 AI） ||| (no AI in your roster has a working API yet)
+教练：轮到你时显示牌型、听牌、胜率、底池赔率和算牌建议，只有你看得到。{0} ||| Coach: on your turn, shows your hand, draws, win probability, pot odds and a suggestion. Only you can see it.{0}
+「AI 军师」会坐在你身后，看着你的底牌小声出主意（点一下问一次，每次调用一次 API）；她和桌上的对手是分开问的，不会把你的牌告诉别人。 ||| The "AI advisor" sits behind you, looks at your hole cards and whispers advice (one API call each time you ask). She's asked separately from the opponents and never tells anyone your cards.
+锦标赛：筹码输光就出局，最后剩下的人赢，盲注每隔几手涨一级。结束后有排名、MVP、趣味奖项和高光时刻。用电脑对手模拟，4–6 人桌大约 20–60 手打完，升盲越快越短；真 AI 打法不一样，会有出入。 ||| Tournament: lose all your chips and you're out; the last player standing wins, and the blinds rise every few hands. At the end you get rankings, an MVP, fun awards and highlights. In simulations with computer opponents, a 4–6 player table finishes in about 20–60 hands (faster blinds, shorter games); real AIs play differently, so it varies.
+每次轮到我都自动问军师（更费钱） ||| Ask the advisor automatically on every turn (costs more)
+{0} · 电脑代打，不调用 API ||| {0} · computer-played, no API
+电脑 AI · 不调用 API ||| Computer AI · no API
+先在「你的名字」里填一个名字再开局（牌桌和群聊里会这样叫你）。 ||| Enter a name in "Your name" before starting (that's what they'll call you at the table and in the chat).
+至少要两个人才能开局。 ||| You need at least two players to start.
+第 {0} 手开始 ||| Hand {0} begins
+最小 ||| Min
+½ 池 ||| ½ pot
+1 池 ||| Pot
+加注金额 ||| Raise amount
+加注到 ||| Raise to
+下注 ||| Bet
+过牌 ||| Check
+跟注 {0}{1} ||| Call {0}{1}
+（全下） |||  (all-in)
+轮到你了 ||| Your turn
+你的牌 ||| Your cards
+前面没人下注，可以过牌 ||| No bet yet, you can check
+需要跟注 ||| To call
+轮到 {0}，去网页版问问它 ||| {0}'s turn: go ask it in the chat app
+① 复制提示词发给它 ||| ① Copy the prompt and send it
+底牌已用 Base64 加密，别去解码哦。 ||| The hole cards are Base64-encoded. No peeking!
+复制提示词 ||| Copy prompt
+复制不了？点这里手动选中复制 ||| Can't copy? Click here to select it manually
+② 把它的回复整段粘贴进来 ||| ② Paste its whole reply here
+执行 ||| Apply
+或者直接点它选的动作 ||| or just click the move it chose
+动作：加注到 120&#10;台词：…… ||| Action: raise to 120&#10;Line: …
+打开网页 ↗ ||| Open the web page ↗
+{0} 出错了 ||| {0} ran into an error
+重试 ||| Retry
+这一步让电脑替它出 ||| Let the computer play this move
+交给电脑托管 ||| Hand over to the computer
+本局改成手动转述 ||| Switch to manual relay for this game
+不想每次出错都停下来？开局时把「API 出错时」选成「自动交给电脑托管」。 ||| Don't want to stop at every error? Set "When an API fails" to "Hand over to the computer automatically" when starting a game.
+下一个出牌的是 {0}。 ||| Next to act: {0}.
+继续 ||| Continue
+{0} 正在算牌 ||| {0} is thinking it over
+电脑 AI：不调用 API、不花钱，{0}。 ||| Computer AI: no API, no cost; {0}.
+{0}。按位置和起手牌决定玩不玩，再按对手可能拿的牌算胜率出牌 ||| {0}. Decides whether to play by position and starting hand, then plays by equity against the hands opponents likely hold
+按估算胜率和底池赔率出牌 ||| plays by estimated win probability and pot odds
+正在重新连接 API… ||| Reconnecting to the API…
+由电脑托管出牌 ||| The computer is playing for her
+连上了就回到 AI 出牌，连不上继续由电脑托管。 ||| If it connects, the AI plays again; otherwise the computer keeps playing.
+托管原因： ||| Reason: 
+{0} 正在思考 ||| {0} is thinking
+{0} · 国外模型或会深度思考的模型可能要等十几秒；超过 {1} 秒没回复会{2}。 ||| {0} · overseas or deep-thinking models can take 10+ seconds; with no reply after {1} seconds, it will {2}.
+停下来问你 ||| stop and ask you
+由电脑替它出 ||| let the computer play
+🏆 {0}：{1} 夺冠！ ||| 🏆 {0}: {1} wins!
+一共打了 {0} 手{1}。{2}{3} ||| {0} hands played{1}. {2}{3}
+锦标赛结束 ||| Tournament over
+整桌结束 ||| Game over
+，打到第 {0} 级（盲注 {1}/{2}） ||| , up to level {0} (blinds {1}/{2})
+人类守住了尊严。 ||| Humanity's honor is intact.
+这局一共调用 API {0} 次，花费约 {1}{2}。 ||| This game made {0} API calls, costing about {1}{2}.
+（有模型没填价格，没算进去） ||| (some models have no price set and aren't included)
+{0} 筹码 ||| {0} chips
+第 {0} 手出局{1} ||| Out on hand {0}{1}
+，被 {0} 淘汰 ||| , knocked out by {0}
+本场 MVP：{0} ||| MVP: {0}
+高光时刻 ||| Highlights
+{0} 拿下底池 {1} ||| {0} takes the pot of {1}
+摊牌！ ||| Showdown!
+这手牌她们会记住 ||| What they'll remember from this hand
+AI 们当时的想法 ||| What the AIs were thinking
+同样阵容再来一局 ||| Rematch with the same players
+换对手 ||| Change opponents
+发下一手 ||| Next hand
+等她们聊完就自动发牌… ||| Dealing as soon as they finish talking…
+几秒后自动发下一手 ||| Next hand in a few seconds
+先别发 ||| Hold
+这一手先不自动发，你看完了自己点「发下一手」 ||| Don't auto-deal this time; click "Next hand" when you're done looking
+亮牌给大家看 ||| Show my cards
+亮给牌桌上所有人看。是诈唬的话，被你吓跑的人会记仇 ||| Show everyone at the table. If it was a bluff, the players you scared off will hold a grudge
+翻开大家的底牌 ||| Reveal everyone's hole cards
+「翻开大家的底牌」只有你自己看得到；「亮牌给大家看」她们也看得到，会记住。 ||| "Reveal everyone's hole cards" is only visible to you; "Show my cards" is seen by everyone, and they'll remember it.
+再点一次：删掉这个存档 ||| Click again to delete this save
+{0} 亮牌：{1} ||| {0} shows: {1}
+{0} 交给电脑托管。{1} ||| {0} is now played by the computer. {1}
+处理好以后在下面「API 用量与花费」里点「恢复 API」。 ||| Once fixed, click "Resume API" under "API usage and cost" below.
+第 {0} 手会自动再试 API。 ||| The API will be tried again on hand {0}.
+已选中，按 Ctrl+C 复制 ||| Selected; press Ctrl+C to copy
+已复制 ✓ 去粘贴给 ||| Copied ✓ Now paste it to
+识别为：{0}{1}{2} ||| Understood as: {0}{1}{2}
+台词：「 ||| Line: "
+执行： ||| Do: 
+[发了表情包：{0}] ||| [sent a sticker: {0}]
+（对着麦克风喊的） ||| (shouted into the mic)
+⏫ 盲注升到 {0}/{1}（锦标赛第 {2} 级） ||| ⏫ Blinds up to {0}/{1} (tournament level {2})
+锦标赛升盲了，盲注涨到 {0}/{1}。你现在有 {2} 筹码（{3} 个大盲）。说一句。 ||| The tournament blinds just went up to {0}/{1}. You have {2} chips ({3} big blinds). Say one line.
+💰 本局 API 已经花了 {0}，到了上限 {1}。接下来 AI 们由电脑托管出牌，闲聊暂停；想继续用 API，就在下面「API 用量与花费」里调高上限，再点「全部恢复 API」。 ||| 💰 This game's API spending has reached {0}, the limit of {1}. From now on the computer plays for the AIs and chat pauses. To keep using APIs, raise the limit under "API usage and cost" below and click "Resume all APIs".
+；第 {0} 手自动再试 API ||| ; the API will be retried on hand {0}
+；处理好后点「恢复 API」 ||| ; click "Resume API" once fixed
+你手动设的 ||| set by you
+本局花费到上限了 ||| this game's budget is used up
+{0} 的 API 还是不通（{1}），继续电脑托管，第 {2} 手再试。 ||| {0}'s API still isn't working ({1}); the computer keeps playing, retrying on hand {2}.
+⚠ {0}：{1}。这局先交给电脑托管；处理好以后，在下面「API 用量与花费」里点「恢复 API」。 ||| ⚠ {0}: {1}. The computer takes over for this game. Once fixed, click "Resume API" under "API usage and cost" below.
+⚠ {0} 连着 {1} 次没回上（{2}），先交给电脑托管，第 {3} 手自动再试 API。 ||| ⚠ {0} failed to reply {1} times in a row ({2}); the computer takes over and the API will be retried on hand {3}.
+⚠ {0} 的 API 出错（{1}），这一步电脑替它出。 ||| ⚠ {0}'s API failed ({1}); the computer plays this move.
+累计（{0} 起，所有牌局）：{1}；合计 ||| Total (since {0}, all games): {1}; overall
+清零 ||| Reset
+开局后这里显示每个 AI 调用了几次 API、用了多少 token、大概花了多少钱。 ||| Once the game starts, this shows how many API calls each AI made, how many tokens it used and roughly how much it cost.
+本局约 {0} · 调用 {1} 次 · {2} token{3} ||| This game ≈ {0} · {1} calls · {2} tokens{3}
+· 上限 {0} ||| · limit {0}
+状态 ||| Status
+出牌 / 聊天（次） ||| Moves / chat (calls)
+token 发出 / 收到 ||| Tokens sent / received
+花费 ||| Cost
+手动转述 ||| Manual relay
+不花 API 钱 ||| No API cost
+内置电脑 AI ||| Built-in computer AI
+免费 ||| Free
+电脑托管中 ||| Computer-hosted
+正常 ||| OK
+刚才出错 {0} 次 ||| {0} recent errors
+平台没返回用量，按字数估的 ||| The platform didn't report usage; estimated from text length
+没填价格 ||| No price
+去名册填价格 ||| Set a price in the Roster
+恢复 API ||| Resume API
+改为托管 ||| Switch to computer
+不再调用这个 AI 的 API，由电脑替它出牌 ||| Stop calling this AI's API and let the computer play for it
+失败 {0} 次 ||| {0} failed
+🎓 军师 {0} ||| 🎓 Advisor {0}
+坐在你身后 ||| sitting behind you
+只给你出主意 ||| advises only you
+{0} 次{1} ||| {0} calls{1}
+本局 {0} ||| This game {0}
+（电脑托管） ||| (computer-hosted)
+🎓 打开教练（帮你算胜率、出主意） ||| 🎓 Open coach (odds and advice)
+加注 ||| Raise
+跟注 ||| Call
+两可 ||| Either way
+🎓 教练 ||| 🎓 Coach
+只有你看得到 ||| only you can see this
+关掉 ||| Close
+🃏 你的牌： ||| 🃏 Your hand: 
+🎯 {0}有 ||| 🎯 {0}
+张牌能让你的牌变大，下一张中的概率约 {0}{1} ||| cards improve your hand; chance on the next card ≈ {0}{1}
+（口诀：翻牌圈 outs×4，转牌圈 outs×2） ||| (rule of thumb: outs × 4 on the flop, outs × 2 on the turn)
+，到河牌约 {0} ||| , by the river ≈ {0}
+📊 胜率约 ||| 📊 Win probability ≈
+（对 {0} 个还没弃牌的对手，按随机牌估算；有人下大注时，她们的牌通常更好） ||| (vs {0} opponents still in, assuming random cards; when someone bets big, their cards are usually better)
+💰 跟注 {0} 去争 {1} 的底池，胜率至少要 ||| 💰 Calling {0} to win a pot of {1} needs a win probability of at least
+才划算 ||| to be worth it
+（底池赔率 = 跟注 ÷ 跟完后的底池） ||| (pot odds = call ÷ pot after calling)
+🤖 算牌建议： ||| 🤖 Suggestion: 
+AI 军师：开局时选的 AI 现在用不了，去「对手名册」检查一下。 ||| AI advisor: the AI you chose isn't available right now. Check the Roster.
+{0} 在你耳边想…… ||| {0} is thinking in your ear…
+{0} 小声说： ||| {0} whispers:
+{0} 没回上：{1} ||| {0} didn't answer: {1}
+再问一次 ||| Ask again
+{0} 坐在你身后。 ||| {0} is sitting behind you.
+🤫 问问 {0} ||| 🤫 Ask {0}
+（电脑 AI） ||| (computer AI)
+✅ {0} 的 API 恢复了，回到牌桌。 ||| ✅ {0}'s API is back; she's back at the table.
+（回复格式没认出来，电脑替它决定） ||| (couldn't read the reply format; the computer decided for it)
+还没开始。 ||| Not started yet.
+出局 ||| Out
+开局后这里显示筹码排名。 ||| Chip rankings appear here once the game starts.
+诈唬被抓、河牌反超、大底池、谁把谁打出局……打几手就会记在这里。你靠诈唬赢了以后点「亮牌给大家看」，被吓跑的人也会记仇。 ||| Bluffs caught, river comebacks, big pots, who knocked out whom… After a few hands they show up here. If you win with a bluff and click "Show my cards", the players you scared off will hold a grudge too.
+第 {0} 手 · {1} 人桌 · {2}盲注 {3}/{4}{5} ||| Hand {0} · {1} players · {2}blinds {3}/{4}{5}
+锦标赛第 {0} 级 · ||| Tournament level {0} ·
+· 观战中 ||| · watching
+再点一次确认 ||| Click again to confirm
+皇家同花顺 ||| Royal flush
+同花顺 ||| Straight flush
+四条 ||| Four of a kind
+葫芦 ||| Full house
+高光时刻 · 大牌 ||| Highlight · big hand
+高光时刻 · 整局冠军 ||| Highlight · champion
+冠军 ||| Champion
+筹码 ||| chips
+点一下收起 ||| Click to close

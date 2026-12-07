@@ -6,7 +6,7 @@
 - `server.py`：本地 HTTP 服务器（**只用 Python 标准库**，不要引入 pip 依赖）。负责托管 `web/`、读写 `config.json`（对手名册 + API Key），并替网页调用模型 API。只监听 127.0.0.1。
   - `GET /api/config`：名册（不含 Key，只有 `has_key` / `key_hint` / `ready`）
   - `POST /api/config`：保存名册；某条的 `api_key` 为空 = 保留原 Key
-  - `POST /api/ask {model_id, prompt, mode?, timeout?}`（`mode`：不填 = 出牌，`chat` = 闲聊，`coach` = 教练军师） → `{text, ms, usage}` 或 `{error, kind, usage?}`
+  - `POST /api/ask {model_id, prompt, mode?, timeout?, lang?}`（`mode`：不填 = 出牌，`chat` = 闲聊，`coach` = 教练军师；`lang: "en"` = 用英文系统提示词 `SYSTEMS['en']`，网页的 `api()` 会自动带上） → `{text, ms, usage}` 或 `{error, kind, usage?}`
     - `usage = {in, out, cached, est}`：从各家返回的 usage 字段读 token 数（`read_usage`）；平台没返回时按字数粗估，`est: true`。
     - `kind`：`"fatal"`（401/402/403/404、没填 Key/模型名，自己不会好）或 `"temp"`（超时、断网、429、5xx 等）。出错前已经花掉的 token（如返回空内容）也会带 `usage`。
     - `timeout`：网页传来的「AI 每步最多等几秒」，服务器限制在 15–300 秒。
@@ -72,6 +72,15 @@
 - 情绪联动：`readMood(text)` 去掉开头的【生气】【得意】【开心】【难过】【震惊】标签，没标签时用 `SMUG_RE` / `ANGRY_RE` 判断；`addChat(who, text, kind, sticker, mood)` 和 `doAct` 都会先去掉标签（标签不能写进 `g.log`，别的 AI 不该看到）。`setMood(i, mood, text)` 写进 `moodState`，几秒后自动恢复；`exprFor(i)` 在出局之后、其他状态之前先看 `moodNow(i)`。`EXPR_VAR`：angry → fierce（「认真」差分），smug → happy。朗读语气在 `moodVoice(vc, mood)` / `MOOD_TONE` 里调。出牌提示词（engine.js 的「台词」那行）和闲聊提示词里都告诉了模型可以加这两个标签。
 - 社区声线（本地语音服务，目前只有 DeepSeek 的「大肥鱼」）：`server.py` 的 `voice_cfg / public_voice / save_voice / voice_http / voice_test / tts`。配置存在 `config.json` 的 `voice_service: {enabled, base_url, api_key, voice, style}`，`/api/config` 只回 `has_key` / `key_hint`，**不要把 Key 发到网页**；保存名册时要保留 `voice_service`。接口是 FeiyuVoice 的：`POST /v1/speech {voice, text, style}` → 202 `{id}`，轮询 `GET /v1/jobs/{id}` 到 `status == "success"`（`failed` / `interrupted` 算失败），再 `GET /v1/jobs/{id}/audio` 拿 WAV；鉴权 `Authorization: Bearer <key>`；本机地址不走代理（`_LOCAL_OPENER`）。游戏接口：`POST /api/tts {text, voice?, style?}` 直接回 `audio/wav`，出错回 `{error, kind}`；`POST /api/voice/test`、`POST /api/voice/save`。生成过的句子按 sha1 缓存在 `.tts-cache/`（最多 400 句，不要打包、不要提交）。网页：`VOICE_PREF[id].svc = {voice, style}` 表示这个角色有社区声线；每个角色的 `pack.json` `voice` 里可以有 `engine: auto|browser|service`、`sv`（声线 ID）、`style`；`svcFor(p)` 决定用不用社区声线。朗读改成了排队播放（`speechQ` / `runSpeech` / `stopSpeech`），一次只说一个人；社区声线的那句在入队时就开始 `fetchTTS`；连着失败两次或遇到 fatal 错误就设 `svcDown`，本局改用 Edge 语音，群聊只提示一次。「测试连接」或「保存」会清掉 `svcDown`。角色难过时（`exprFor(i) === 'sad'`）风格用 `gentle`。这个声线作者没给商用许可，界面和 README 里要保留来源署名（Esmerubphire / FeiyuVoice，原始音频来自 B 站 UP 主 星落落_oi）。
 - `提示词.md`：GPT 生图提示词，它的表情包顺序必须和 `STICKERS` 保持一致。
+
+- 中英切换（`web/i18n.js` + `web/i18n-en.js`）：
+  - 中文是原文，写在代码里；英文在词典 `I18N_EN` 里，按「中文原文」查。语言存在 `localStorage['ai-poker-lang']`，`I18N.set('en' | 'zh')` 切换后刷新页面；页面加载后语言不变，所以 `engine.js` / `lore.js` / `talk.js` 在加载时就按语言挑好文字。
+  - 页面上的字不用改代码：英文模式下 `i18n.js` 用 MutationObserver 把能查到的中文换成英文（整句相同，或者能套上 `{0}` 模板的句子）。AI 和玩家说的话不翻：群聊气泡的 `<p>` 和 `.bubble` 带 `data-noi18n`。
+  - 拼出来要发给 AI、进日志或朗读的文字用 `T('中文 {0}', 值)`（index.html 和 engine.js 里都有 `T`；engine.js 在 Node 测试里没有 `I18N`，`T` 退回中文）。`T()` 的第一个参数必须和词典的键一字不差。两种语言直接写在代码里时用 `LL('中文', 'English')`（engine.js 里用 `EN ? … : …`）。拼接标点用 `SEP` / `COMMA` / `SEMI`。
+  - 词典源文件在 `tools/i18n/dict/*.txt`（每行 `中文 ||| English`，英文里 `\n` = 换行，开头结尾的空格会保留；`x` 开头的文件不核对「在代码里」）。改完跑 `cd tools/i18n && node extract.js ../../web/index.html index.html.json && node extract.js ../../web/engine.js engine.js.json && node build.js`（extract 需要 typescript）；`build.js` 会报出对不上的词条和 `T()` 缺的键，`node build.js "" 1` 列出 index.html 还没翻的。
+  - 引擎日志带结构化字段 `{act, amt, allIn}`，电脑对手（`actsOf`）和音效（`actKind`）读这些，不解析文字；`parseReply` / `parseCoach` 同时认中文和英文格式（`Action:` / `Line:` / `Reason:` / `Sticker:` / `Advice:`）。
+  - `lore.js` 的 `LORE_EN` / `LORE_RULES_EN`、`talk.js` 的 `GEN_EN` / `PACK_EN` / `REL_EN` / `STYLE_EN` 是英文版，结构和中文版一一对应；加中文台词或梗时英文版也要加。
+  - 英文模式：座位名按词典换（`enName`，`x-names.txt`：千问 → Qwen 等）；朗读用 `VOICE_PREF_EN` 的英文 Edge 声音，社区声线（中文）不用；语音识别 `en-US`。
 
 ## 约定
 - AI 回复格式是约定好的：`动作：…` / `台词：…` / `理由：…`，由 `parseReply` 解析。改提示词时要同步改解析，并跑测试。

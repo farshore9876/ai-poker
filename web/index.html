@@ -555,7 +555,7 @@ h1{background:linear-gradient(180deg,#ffffff,#f3e2b0);-webkit-background-clip:te
 <header class="top">
   <div><h1>AI 德州扑克 · 本地版</h1><p class="sub" id="sub">挑几个 AI，开一桌</p></div>
   <nav class="tabs" aria-label="页面"><button class="tab on" type="button" data-view="table">牌桌</button><button class="tab" type="button" data-view="roster">对手名册</button><button class="tab" type="button" data-view="assets">角色素材</button></nav>
-  <div class="tools"><span class="sfx"><button class="btn ghost" id="bgmBtn" type="button" title="背景音乐">音乐：开</button><input type="range" id="bgmVol" min="0" max="1" step="0.05" aria-label="音乐音量"></span><span class="sfx"><button class="btn ghost" id="sfxBtn" type="button">音效：开</button><input type="range" id="sfxVol" min="0" max="1" step="0.05" aria-label="音效音量"></span><button class="btn ghost" id="sceneBtn" type="button" aria-expanded="false" aria-controls="scenePop">🎨 场景</button><button class="btn ghost" id="spendBtn" type="button" hidden title="看每个 AI 用了多少 API">本局 ¥0</button><button class="btn ghost" id="pause" type="button" hidden>暂停</button><button class="btn ghost" id="undo" type="button">撤销一步</button><button class="btn ghost" id="newgame" type="button">新开一局</button><div class="scenepop" id="scenePop" hidden role="dialog" aria-label="场景和背景音乐"></div></div>
+  <div class="tools"><span class="sfx"><button class="btn ghost" id="bgmBtn" type="button" title="背景音乐">音乐：开</button><input type="range" id="bgmVol" min="0" max="1" step="0.05" aria-label="音乐音量"></span><span class="sfx"><button class="btn ghost" id="sfxBtn" type="button">音效：开</button><input type="range" id="sfxVol" min="0" max="1" step="0.05" aria-label="音效音量"></span><button class="btn ghost" id="sceneBtn" type="button" aria-expanded="false" aria-controls="scenePop">🎨 场景</button><button class="btn ghost" id="spendBtn" type="button" hidden title="看每个 AI 用了多少 API">本局 ¥0</button><button class="btn ghost" id="pause" type="button" hidden>暂停</button><button class="btn ghost" id="undo" type="button">撤销一步</button><button class="btn ghost" id="newgame" type="button">新开一局</button><button class="btn ghost" id="langBtn" type="button" data-noi18n title="中文 / English"></button><div class="scenepop" id="scenePop" hidden role="dialog" aria-label="场景和背景音乐"></div></div>
 </header>
 <main>
   <div id="view-table">
@@ -629,6 +629,8 @@ h1{background:linear-gradient(180deg,#ffffff,#f3e2b0);-webkit-background-clip:te
     </section>
   </div>
 </main>
+<script src="i18n-en.js"></script>
+<script src="i18n.js"></script>
 <script src="engine.js"></script>
 <script src="lore.js"></script>
 <script src="talk.js"></script>
@@ -637,6 +639,9 @@ h1{background:linear-gradient(180deg,#ffffff,#f3e2b0);-webkit-background-clip:te
 <script>
 {
 const $ = id => document.getElementById(id);
+const T = I18N.T, LL = I18N.L, EN = I18N.en; // 中英切换（web/i18n.js）
+const SEP = EN ? ', ' : '、', SEMI = EN ? '; ' : '；', COMMA = EN ? ', ' : '，'; // 拼接用的标点
+const enName = n => (EN && n ? I18N.tr(n) : n); // 英文模式下的座位名：千问 → Qwen（词典 x-names.txt）
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'ai-poker-local-v2', CHATKEY = 'ai-poker-chat-v2';
 const COLORS = ['#f1ede2', '#58c4a0', '#e48a5e', '#8197ff', '#e6c34a', '#d77fc5', '#6fc6e8', '#b6d46a', '#f08f9c'];
@@ -662,7 +667,7 @@ const PRESETS = {
 const PRICE_BOOK = { 'deepseek-flash': { in: 2, out: 8, cur: 'CNY', note: 'DeepSeek 官方高峰价' }, 'deepseek-v4-pro': { in: 9, out: 27, cur: 'CNY', note: 'DeepSeek 官方高峰价' } };
 const USD_CNY = 6.8, SPENDKEY = 'ai-poker-spend-v1';
 // 电脑对手：不在名册里、不调用 API、不花钱。随机挑一位 AI 娘来电脑代打（以前的 8 个原创 SVG 角色已删掉），打法按性格来（engine.js 的 botDecide）
-const BOT_ID = '__bot', BOT_MODEL = { id: BOT_ID, name: '电脑 AI', provider: 'bot', api: 'bot', model: '', base_url: '', ready: true };
+const BOT_ID = '__bot', BOT_MODEL = { id: BOT_ID, name: LL('电脑 AI', 'Computer AI'), provider: 'bot', api: 'bot', model: '', base_url: '', ready: true };
 // AI 娘电脑代打时的打法：按网络人设来（Grok 莽、Claude 稳……）
 const PACK_AGGR = { gpt: 1.05, claude: 0.85, gemini: 1.2, deepseek: 1.1, grok: 1.45, kimi: 0.8, qwen: 1, glm: 0.9, doubao: 1.15 };
 // 有性格的电脑对手（engine.js 的 STYLES，新打法）：按素材包 id。没写进来的继续用上面 PACK_AGGR 的老打法
@@ -680,7 +685,7 @@ const brainOf = p => ({ aggr: (p && p.aggr) || 1, style: styleOf(p), level: leve
 // 性格的名字和说明，给座位牌子、开局页用
 const styleName = st => STYLES[st] ? STYLES[st].label : '';
 const styleBadge = st => styleName(st) + (levelOf() === 'expert' && STYLES[st] && STYLES[st].expert ? '·高手' : ''); // 座位牌子上的字
-const styleTip = st => { const S = STYLES[st]; if (!S) return ''; const ex = levelOf() === 'expert' && S.expert; return `${S.label} · ${ex ? '高手' : '一般'}难度：${S.tip}。${ex ? '比一般难度多会：' + S.strongPts.join('；') : '破绽：' + S.weak.join('；')}`; };
+const styleTip = st => { const S = STYLES[st]; if (!S) return ''; const ex = levelOf() === 'expert' && S.expert; return `${S.label} · ${ex ? '高手' : '一般'}难度：${S.tip}。${ex ? T('比一般难度多会：') + LL('', ' ') + S.strongPts.join(SEMI) : T('破绽：') + S.weak.join(SEMI)}`; };
 const PROVIDER_PACK = { openai: 'gpt', anthropic: 'claude', gemini: 'gemini', deepseek: 'deepseek', kimi: 'kimi', qwen: 'qwen', zhipu: 'glm', doubao: 'doubao', xai: 'grok' };
 const IMPORT_MAP = { gpt: 'gpt', chatgpt: 'gpt', openai: 'gpt', claude: 'claude', gemini: 'gemini', deepseek: 'deepseek', kimi: 'kimi', glm: 'glm', zhipu: 'glm', qwen: 'qwen', doubao: 'doubao', seed: 'doubao', seedance: 'doubao', grok: 'grok' };
 const STICKERS = [
@@ -692,6 +697,7 @@ const STICKERS = [
 const VICTORY_STICKER = { key: 'victory', label: '胜利手势', text: '赢啦！' };
 const STICKER_SLOTS = [...STICKERS, VICTORY_STICKER];
 const STK = Object.fromEntries(STICKER_SLOTS.map(x => [x.key, x]));
+const stickerEn = x => I18N.tr(x.label).replace(/\s*\(.*$/, ''); // 英文标签（词典里的翻译）
 const STICKER_FALLBACK = { cry: 'shock', clap: 'smug', laugh: 'smug', bye: 'hello' };
 const WIN_CHAT_EVENTS = new Set(['win', 'bigwin', 'champion', 'revenge']);
 const VARIANTS = [
@@ -771,14 +777,15 @@ function applySave(d, quiet) {
 function resumeCard() {
   const d = resumeOffer; if (!resumable(d)) return '';
   const gg = d.g, ago = Math.max(0, Date.now() - (d.at || 0)), mins = Math.round(ago / 60000);
-  const when = mins < 1 ? '刚刚' : mins < 60 ? `${mins} 分钟前` : mins < 1440 ? `${Math.round(mins / 60)} 小时前` : new Date(d.at).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const when = mins < 1 ? '刚刚' : mins < 60 ? `${mins} 分钟前` : mins < 1440 ? `${Math.round(mins / 60)} 小时前` : new Date(d.at).toLocaleString(EN ? 'en-US' : 'zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const live = gg.players.filter(p => !p.out), me = gg.players.find(p => p.kind === 'human');
-  return `<div class="resume"><div><b>上一局还没打完</b><p class="hint" style="margin:4px 0 0">${when}存的 · 第 ${gg.handNo} 手${gg.opts && gg.opts.tour ? ' · 锦标赛' : ''} · 还剩 ${live.length} 人：${live.map(p => esc(p.name) + ' ' + p.chips).join('、')}${me ? `${me.out ? ' · 你已经出局了' : ''}` : ' · 你在观战'}</p></div>
+  return `<div class="resume"><div><b>上一局还没打完</b><p class="hint" style="margin:4px 0 0">${when}存的 · 第 ${gg.handNo} 手${gg.opts && gg.opts.tour ? ' · 锦标赛' : ''} · 还剩 ${live.length} 人：${live.map(p => esc(p.name) + ' ' + p.chips).join(SEP)}${me ? `${me.out ? ' · 你已经出局了' : ''}` : ' · 你在观战'}</p></div>
     <div class="row" style="gap:8px;flex-wrap:nowrap"><button class="btn pri" type="button" id="resumeGo">继续上一局</button><button class="btn ghost sm" type="button" id="resumeDrop">不要了</button></div></div>`;
 }
 const saveChat = () => { try { localStorage.setItem(CHATKEY, JSON.stringify(chatLog.slice(-200))); } catch (e) {} };
 async function api(path, body) {
   let response;
+  if (body && path === '/api/ask') body = Object.assign({ lang: I18N.lang }, body); // 英文模式：服务器用英文系统提示词
   try {
     response = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
   } catch (e) {
@@ -799,7 +806,7 @@ function botModel(id) {
   const v = String(id).slice(BOT_ID.length + 1);
   if (v.startsWith('@')) return BOT_MODEL; // 以前的原创角色（已删掉）：老设置里还留着的话，当成随机 AI 娘
   const pk = packById(v);
-  return pk ? Object.assign({}, BOT_MODEL, { id, name: pk.meta.name || pk.id, pack: pk.id }) : null;
+  return pk ? Object.assign({}, BOT_MODEL, { id, name: enName(pk.meta.name || pk.id), pack: pk.id }) : null;
 }
 const modelById = id => (typeof id === 'string' && (id === BOT_ID || id.startsWith(BOT_ID + ':'))) ? botModel(id) : roster.models.find(m => m.id === id);
 // 没接 API 时默认的三个对手：DeepSeek、Claude、GPT 电脑代打；素材包不够就用随机 AI 娘补
@@ -820,7 +827,7 @@ function refreshSeats() {
 const isSpect = () => g && !g.players.some(p => p.kind === 'human' && !p.out); // 你出局以后也算观战：自动发牌、看所有人的牌
 const humanIdx = () => g ? g.players.findIndex(p => p.kind === 'human') : -1;
 const castIdx = () => g ? g.players.map((p, i) => i).filter(i => g.players[i].kind !== 'human') : [];
-const userName = () => (setup && setup.myName) || '玩家';
+const userName = () => (setup && setup.myName) || LL('玩家', 'Player');
 
 /* ---------- character visuals ---------- */
 function looksOf(m, k) {
@@ -846,36 +853,36 @@ function loreFor(i, full) {
   if (!g || !g.players[i]) return '';
   const p = g.players[i], me = LORE[p.packId], lines = [], rels = [], st = memeState(i), rest = st.mode === 'rest';
   if (me) {
-    lines.push(`你的网络人设（${me.who}）：${me.persona}`);
+    lines.push(T('你的网络人设（{0}）：{1}', me.who, me.persona));
     if (!rest) {
       const fresh = me.memes.filter(m => !st.used.some(u => m.includes(u)));
       const pool = (fresh.length >= 3 ? fresh : me.memes).slice().sort(() => Math.random() - .5).slice(0, full ? 5 : 3);
-      lines.push(`你身上的梗（挑着用，不用每次都用）：${pool.join('；')}`);
+      lines.push(T('你身上的梗（挑着用，不用每次都用）：{0}', pool.join(SEMI)));
     }
   }
   g.players.forEach(q => {
     if (q.idx === i || q.out) return;
-    if (me && q.packId === p.packId) { rels.push(`${q.name}：另一个你，可以吐槽"我打我自己"`); return; }
+    if (me && q.packId === p.packId) { rels.push(T('{0}：另一个你，可以吐槽"我打我自己"', q.name)); return; }
     const L = LORE[q.packId]; if (!L) return;
     const rel = (me && me.rel && me.rel[q.packId]) || '';
     if (!rel && (!full || rest)) return;
-    rels.push(`${q.name}（${L.who}）：${rel}${full && !rest ? `${rel ? '。' : ''}她的梗：${L.memes.slice().sort(() => Math.random() - .5).slice(0, 3).join('、')}` : ''}`);
+    rels.push(LL(`${q.name}（${L.who}）：${rel}`, `${q.name} (${L.who}): ${rel}`) + (full && !rest ? T('{0}她的梗：{1}', rel ? LL('。', '. ') : '', L.memes.slice().sort(() => Math.random() - .5).slice(0, 3).join(SEP)) : ''));
   });
-  if (rels.length) lines.push('桌上其他人和你的关系：', ...rels.map(r => '- ' + r));
+  if (rels.length) lines.push(T('桌上其他人和你的关系：'), ...rels.map(r => '- ' + r));
   if (!lines.length) return '';
   lines.push(LORE_RULES);
   if (me) {
-    const usedTxt = st.used.length ? `「${st.used.join('、')}」` : '';
-    lines.push(rest ? `你上一两句刚玩过梗${usedTxt ? `（${usedTxt}）` : ''}，这句像正常人一样说话，不要玩梗。`
-      : st.mode === 'nudge' ? `你有一阵没玩梗了，这句可以自然地带一个梗，别硬塞${usedTxt ? `，也别再用${usedTxt}` : ''}。`
-      : `这句玩不玩梗都行${usedTxt ? `；要玩就换一个，别再用${usedTxt}` : ''}。`);
+    const usedTxt = st.used.length ? LL(`「${st.used.join(SEP)}」`, `"${st.used.join(SEP)}"`) : '';
+    lines.push(rest ? T('你上一两句刚玩过梗{0}，这句像正常人一样说话，不要玩梗。', usedTxt ? LL(`（${usedTxt}）`, ` (${usedTxt})`) : '')
+      : st.mode === 'nudge' ? T('你有一阵没玩梗了，这句可以自然地带一个梗，别硬塞{0}。', usedTxt ? T('，也别再用{0}', usedTxt) : '')
+      : T('这句玩不玩梗都行{0}。', usedTxt ? T('；要玩就换一个，别再用{0}', usedTxt) : ''));
   }
   return lines.join('\n');
 }
 // a 怎么看 b（取第一句，放进接话的提示里）
 function relOf(a, b) {
   const A = LORE[g.players[a].packId], r = A && A.rel && A.rel[g.players[b].packId];
-  return r ? r.split(/[。；]/)[0] : '';
+  return r ? r.split(/[。；]|[.;] /)[0] : '';
 }
 // 挑一个人来接话：有关系（CP、对手）的人更容易被挑中
 function pickPartner(i, cands) {
@@ -999,16 +1006,18 @@ function dealSounds() {
   for (let k = 0; k < n; k++) setTimeout(() => SFX.deal(), 650 + k * 85);
   setTimeout(() => SFX.chips(2), 700 + n * 85);
 }
-function lastEntryFor(i) { for (let k = g.log.length - 1; k >= 0; k--) if (g.log[k].who === i) return g.log[k].text; return ''; }
+function lastEntryFor(i) { for (let k = g.log.length - 1; k >= 0; k--) if (g.log[k].who === i) return g.log[k]; return null; }
+// 这一步是什么动作：新存档记在 act 上；老存档只有文字，按中英文关键词认
+const actKind = e => !e ? '' : e.act || (/弃牌|fold/i.test(e.text) ? 'fold' : /过牌|check/i.test(e.text) ? 'check' : /跟注|call/i.test(e.text) ? 'call' : /加注到|下注|raise|bet/i.test(e.text) ? 'raise' : '');
 function actionFx(i, before) {
-  const p = g.players[i], text = lastEntryFor(i), bb = g.opts.bb || 20;
+  const p = g.players[i], kind = actKind(lastEntryFor(i)), bb = g.opts.bb || 20;
   const nowAllIn = p.allIn && !before.wasAllIn;
   const added = Math.max(0, p.total - before.total);
   if (nowAllIn) SFX.allin();
-  else if (/弃牌/.test(text)) SFX.fold();
-  else if (/过牌/.test(text)) SFX.check();
-  else if (/跟注/.test(text)) SFX.chips(Math.min(6, 2 + Math.round(Math.log2(Math.max(1, added / bb)))));
-  else if (/加注到|下注/.test(text)) SFX.chips(Math.min(9, 4 + Math.round(Math.log2(Math.max(1, added / bb)))));
+  else if (kind === 'fold') SFX.fold();
+  else if (kind === 'check') SFX.check();
+  else if (kind === 'call') SFX.chips(Math.min(6, 2 + Math.round(Math.log2(Math.max(1, added / bb)))));
+  else if (kind === 'raise' || kind === 'bet') SFX.chips(Math.min(9, 4 + Math.round(Math.log2(Math.max(1, added / bb)))));
   const streetChanged = g.street !== before.street || g.handNo !== before.hand;
   if (added > 0 && !streetChanged) {
     flyChips(before.plate, betCenter(i), added, 0);
@@ -1048,7 +1057,7 @@ function buildStage() {
   stageKey = key;
   const idx = castIdx();
   $('cast').style.setProperty('--n', Math.max(1, idx.length)); $('mats').style.setProperty('--n', Math.max(1, idx.length));
-  $('cast').innerHTML = idx.map(i => { const p = g.players[i]; return `<div class="slot${p.art ? ' img' : ''}" id="slot${i}" style="${idleVars(p, i)}"><div class="cwrap"><div class="cw">${charHTML(p, 's' + i + '_' + g.handNo)}</div><div class="moodfx"><span class="ang">${ANGER}</span></div><div class="think"><i></i><i></i><i></i></div><div class="bubble" id="bub${i}"></div><div class="stk" id="stk${i}"></div></div></div>`; }).join('');
+  $('cast').innerHTML = idx.map(i => { const p = g.players[i]; return `<div class="slot${p.art ? ' img' : ''}" id="slot${i}" style="${idleVars(p, i)}"><div class="cwrap"><div class="cw">${charHTML(p, 's' + i + '_' + g.handNo)}</div><div class="moodfx"><span class="ang">${ANGER}</span></div><div class="think"><i></i><i></i><i></i></div><div class="bubble" id="bub${i}" data-noi18n></div><div class="stk" id="stk${i}"></div></div></div>`; }).join('');
   initPortraitFrames($('cast'));
   $('mats').innerHTML = idx.map(i => `<div class="mat" id="mat${i}"></div>`).join('');
   $('credit').hidden = !g?.players.some(p => p.credit);
@@ -1061,16 +1070,18 @@ function idleVars(p, i) {
 }
 /* ---------- 情绪联动：台词生气 / 得意时，表情差分和朗读语气一起变 ---------- */
 // AI 可以在台词前面加【生气】【得意】；没加就按台词里的词判断。标签不会显示，也不会念出来
-const MOOD_TAGS = { 生气: 'angry', 愤怒: 'angry', 恼火: 'angry', 气: 'angry', 得意: 'smug', 嘚瑟: 'smug', 嚣张: 'smug', 骄傲: 'smug', 开心: 'happy', 难过: 'sad', 伤心: 'sad', 震惊: 'shock' };
-const MOOD_TAG_RE = new RegExp(`^\\s*[【\\[（(]\\s*(${Object.keys(MOOD_TAGS).join('|')})\\s*[】\\]）)]\\s*`);
+const MOOD_TAGS = { angry: 'angry', mad: 'angry', smug: 'smug', happy: 'happy', sad: 'sad', shocked: 'shock', 生气: 'angry', 愤怒: 'angry', 恼火: 'angry', 气: 'angry', 得意: 'smug', 嘚瑟: 'smug', 嚣张: 'smug', 骄傲: 'smug', 开心: 'happy', 难过: 'sad', 伤心: 'sad', 震惊: 'shock' };
+const MOOD_TAG_RE = new RegExp(`^\\s*[【\\[（(]\\s*(${Object.keys(MOOD_TAGS).join('|')})\\s*[】\\]）)]\\s*`, 'i');
+const SMUG_RE_EN = /\b(haha+|hehe|too easy|easy money|told you|called it|thanks for the chips|gg ez|get rekt|still got it|we're even|payback)\b/i;
+const ANGRY_RE_EN = /\b(damn|ugh+|you'll pay|remember this|not fair|unbelievable|how dare|i'm coming for you|watch your back|this isn't over)\b/i;
 const SMUG_RE = /(哈哈|嘿嘿|就这|稳了|小意思|不过如此|早说了|早就说|承让|拿来吧你|赢麻|手下败将|太嫩|还嫩|服不服|乖乖|谢谢老板|笑纳|轻轻松松|易如反掌|看我的|还得练|不堪一击|算对了|站在我这边|风水轮流转|报仇成功|算清了|这把还你|👑|😏|😎|🤭)/;
 const ANGRY_RE = /(气死|可恶|混蛋|欺人太甚|给我等着|等着瞧|走着瞧|有你好看|别得意|凭什么|不服|太过分|过分了|烦死|恼火|岂有此理|算你狠|气炸|记住了|记下了|这笔账|你完了|💢|😡|😠|🤬)/;
 function readMood(text) {
   let t = String(text || ''), mood = null;
   const m = t.match(MOOD_TAG_RE);
-  if (m) { mood = MOOD_TAGS[m[1]]; t = t.slice(m[0].length); }
-  else if (SMUG_RE.test(t)) mood = 'smug';
-  else if (ANGRY_RE.test(t)) mood = 'angry';
+  if (m) { mood = MOOD_TAGS[m[1]] || MOOD_TAGS[m[1].toLowerCase()]; t = t.slice(m[0].length); }
+  else if (SMUG_RE.test(t) || SMUG_RE_EN.test(t)) mood = 'smug';
+  else if (ANGRY_RE.test(t) || ANGRY_RE_EN.test(t)) mood = 'angry';
   return { text: t.trim(), mood };
 }
 let moodState = {};
@@ -1177,7 +1188,7 @@ function renderChat() {
       const sticker = stickerHTML(p, c.sticker);
       return sticker ? `<li class="msg">${av}<div class="mb stkm" style="--c:${color}"><b>${esc(c.name)}</b><div class="stkbox">${sticker}</div></div></li>` : '';
     }
-    return `<li class="msg${me ? ' me' : ''}">${av}<div class="mb" style="--c:${color}"><b>${esc(c.name)}</b>${c.kind === 'act' ? '<span class="k">出牌时</span>' : c.kind === 'voice' ? '<span class="k v">🎤 语音</span>' : ''}<p>${esc(c.text)}</p></div></li>`;
+    return `<li class="msg${me ? ' me' : ''}">${av}<div class="mb" style="--c:${color}"><b>${esc(c.name)}</b>${c.kind === 'act' ? '<span class="k">出牌时</span>' : c.kind === 'voice' ? '<span class="k v">🎤 语音</span>' : ''}<p data-noi18n>${esc(c.text)}</p></div></li>`;
   }).join('') || '<li class="msg sys"><p>还没人说话。试试在下面打字，或者 @ 某个 AI。</p></li>';
   box.scrollTop = box.scrollHeight;
 }
@@ -1198,8 +1209,9 @@ function popSticker(i, key) {
 }
 function stickerKey(raw) {
   const t = String(raw || '').trim();
-  if (!t || /^(无|没有|不发|不用|none|no|null|-)$/i.test(t)) return null;
-  const s = STICKERS.find(x => t.includes(x.label)) || STICKERS.find(x => t.toLowerCase().includes(x.key));
+  if (!t || /^(无|没有|不发|不用|none|no|null|n\/a|-)$/i.test(t)) return null;
+  const lo = t.toLowerCase();
+  const s = STICKERS.find(x => t.includes(x.label)) || STICKERS.find(x => lo.includes(stickerEn(x).toLowerCase())) || STICKERS.find(x => lo.includes(x.key));
   return s ? s.key : null;
 }
 function sendSticker(i, key, force) {
@@ -1216,7 +1228,7 @@ function maybeSticker(i, key, what) { if (!g || !g.players[i]) return false; con
 function stickerLabels(p) {
   if (!g || (g.opts.stk || 'some') === 'off') return null;
   const illustrated = STICKERS.filter(s => p && p.stickers && p.stickers[s.key]);
-  return (illustrated.length ? illustrated : STICKERS).map(s => s.label);
+  return (illustrated.length ? illustrated : STICKERS).map(s => EN ? stickerEn(s) : s.label);
 }
 function showBubble(i, text) {
   const el = $('bub' + i); if (!el) return;
@@ -1254,21 +1266,33 @@ const VOICE_PREF = {
   doubao: { want: ['Xiaoyi'], rate: 1.05, pitch: 1.16 },
   grok: { want: ['Xiaoyi', 'Xiaobei'], rate: 1.14, pitch: 0.92 }
 };
+// 英文模式：每个角色一种英文 Edge 自然语音（Aria、Sonia……）；社区声线是中文的，英文模式下不用
+const VOICE_PREF_EN = {
+  gpt: { want: ['Aria', 'Jenny'], rate: 1.02, pitch: 1.0 },
+  claude: { want: ['Sonia', 'Libby', 'Aria'], rate: 0.97, pitch: 1.0 },
+  gemini: { want: ['Ana', 'Jenny'], rate: 1.08, pitch: 1.08 },
+  deepseek: { want: ['Jenny', 'Aria'], rate: 1.04, pitch: 1.04 },
+  kimi: { want: ['Michelle', 'Natasha'], rate: 0.95, pitch: 0.98 },
+  qwen: { want: ['Emma', 'Clara'], rate: 1.0, pitch: 0.97 },
+  glm: { want: ['Natasha', 'Libby'], rate: 1.06, pitch: 0.92 },
+  doubao: { want: ['Clara', 'Ana'], rate: 1.03, pitch: 1.12 },
+  grok: { want: ['Ava', 'Libby', 'Michelle'], rate: 1.12, pitch: 0.94 }
+};
 let voices = [];
 const isNatural = v => /natural|neural|online/i.test(v.name);
 const voiceLabel = v => { const hit = VOICE_INFO.find(([k]) => v.name.includes(k)); return (isNatural(v) ? '★ ' : '') + (hit ? hit[1] : v.name); };
 function loadVoices() {
   try {
-    voices = speechSynthesis.getVoices().filter(v => /^(zh|cmn|yue)/i.test(v.lang) && !/undefined/i.test(v.name))
+    voices = speechSynthesis.getVoices().filter(v => (EN ? /^en/i : /^(zh|cmn|yue)/i).test(v.lang) && !/undefined/i.test(v.name))
       .sort((a, b) => isNatural(b) - isNatural(a) || a.name.localeCompare(b.name));
   } catch (e) { voices = []; }
   fillVoiceSelect();
 }
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-const prefOf = p => VOICE_PREF[p && p.packId] || {};
+const prefOf = p => (EN ? VOICE_PREF_EN : VOICE_PREF)[p && p.packId] || {};
 let svcDown = '';   // 本局语音服务连不上时的原因；连不上就先用 Edge 语音，不反复卡着等
 const svcState = () => (roster.voice_service || {}).enabled ? (svcDown ? '<span class="st-off">已启用，但现在连不上</span>' : '<span class="st-ok">已启用</span>') : '没启用';
-const svcOn = () => !!(roster.voice_service && roster.voice_service.enabled) && !svcDown;
+const svcOn = () => !EN && !!(roster.voice_service && roster.voice_service.enabled) && !svcDown; // 社区声线只会说中文
 // 这个角色用不用社区声线：engine = auto（有社区声线就用）/ browser / service
 function svcFor(p) {
   const cfg = (p && p.voice) || {}, pref = prefOf(p), eng = cfg.engine || 'auto';
@@ -1281,21 +1305,21 @@ function voiceFor(p, idx) {
   const cfg = (p && p.voice) || {}, pref = prefOf(p);
   let v = cfg.name ? voices.find(x => x.name === cfg.name) : null;
   if (!v) for (const kw of pref.want || []) { v = voices.find(x => isNatural(x) && x.name.includes(kw)); if (v) break; }
-  if (!v) { const nat = voices.filter(x => isNatural(x) && /zh-CN/i.test(x.lang)); v = nat.length ? nat[idx % nat.length] : voices[idx % Math.max(1, voices.length)]; }
+  if (!v) { const nat = voices.filter(x => isNatural(x) && (EN ? /en-US/i : /zh-CN/i).test(x.lang)); v = nat.length ? nat[idx % nat.length] : voices[idx % Math.max(1, voices.length)]; }
   const seatPitch = 0.92 + ((idx * 37) % 5) * 0.06;
   return { v: v || null, rate: +cfg.rate || pref.rate || 1.04, pitch: +cfg.pitch || pref.pitch || (v && isNatural(v) ? 1 : seatPitch), svc: svcFor(p) };
 }
 function speakable(text) {
   return String(text || '')
     .replace(/[\[【][^\]】]*[\]】]/g, '')
-    .replace(/[（(][^）)]{0,12}[）)]/g, '')
+    .replace(EN ? /[（(][^）)]{0,30}[）)]/g : /[（(][^）)]{0,12}[）)]/g, '') // 括号里的动作（推墨镜）不念
     .replace(/\p{Extended_Pictographic}/gu, '')
     .replace(/[~～]+/g, '～').replace(/\.{3,}|…+/g, '……').replace(/[!！]{2,}/g, '！').replace(/[?？]{2,}/g, '？')
     .trim();
 }
 function sayWith(text, voice, onStart, onEnd) {
   const u = new SpeechSynthesisUtterance(text);
-  if (voice.v) { u.voice = voice.v; u.lang = voice.v.lang; } else u.lang = 'zh-CN';
+  if (voice.v) { u.voice = voice.v; u.lang = voice.v.lang; } else u.lang = EN ? 'en-US' : 'zh-CN';
   u.rate = voice.rate; u.pitch = voice.pitch;
   u.onstart = () => onStart && onStart();
   u.onend = u.onerror = () => onEnd && onEnd();
@@ -1395,36 +1419,36 @@ function chainFrom(job, line) {
   if (!job.chain || Math.random() >= job.chain) return;
   const o = talkers(job.i); if (!o.length) return;
   const p = g.players[job.i], k = pickPartner(job.i, o), rel = relOf(k, job.i);
-  queueChat(k, `${p.name} 刚说：「${line}」。${rel ? `（你和她：${rel}）` : ''}接她的话茬说一句，可以接梗、互怼，或者护着她。`, { ev: 'chain', to: job.i });
+  queueChat(k, T('{0} 刚说：「{1}」。{2}接她的话茬说一句，可以接梗、互怼，或者护着她。', p.name, line, rel ? T('（你和她：{0}）', rel) + LL('', ' ') : ''), { ev: 'chain', to: job.i });
 }
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function chatPrompt(i, trig) {
   const p = g.players[i];
   const pers = personaOf(p);
   const labels = stickerLabels(p);
-  const others = g.players.filter(q => q.idx !== i).map(q => q.name + (q.kind === 'human' ? '（人类玩家）' : q.kind === 'bot' ? '（电脑程序）' : '')).join('、');
+  const others = g.players.filter(q => q.idx !== i).map(q => q.name + (q.kind === 'human' ? LL('（人类玩家）', ' (human player)') : q.kind === 'bot' ? LL('（电脑程序）', ' (computer program)') : '')).join(SEP);
   const memory = memoryFor(g, i, 5), lore = loreFor(i, true), mine = memeState(i).recent;
-  const stacks = g.players.map(q => `${q.name} ${q.chips}${q.out ? '（出局）' : ''}`).join('，');
+  const stacks = g.players.map(q => `${q.name} ${q.chips}${q.out ? LL('（出局）', ' (out)') : ''}`).join(COMMA);
   const recent = chatLog.filter(c => c.who !== 'sys' && (c.text || c.sticker)).slice(-12).map(chatLineText).join('\n');
   return [
-    `你是「${p.name}」，坐在一张 ${g.players.length} 人德州扑克牌桌边，同桌有：${others}。`,
-    pers ? `你的人设：${pers}` : '',
+    T('你是「{0}」，坐在一张 {1} 人德州扑克牌桌边，同桌有：{2}。', p.name, g.players.length, others),
+    pers ? T('你的人设：{0}', pers) : '',
     lore,
-    `局面（公开信息）：第 ${g.handNo} 手，${STREET_NAMES[g.street] || ''}，公共牌 ${g.board.length ? g.board.map(cardText).join(' ') : '还没发'}，底池 ${potTotal(g)}。筹码：${stacks}。`,
-    g.lastSummary ? `最近一手：${g.lastSummary}` : '',
+    T('局面（公开信息）：第 {0} 手，{1}，公共牌 {2}，底池 {3}。筹码：{4}。', g.handNo, STREET_NAMES[g.street] || '', g.board.length ? g.board.map(cardText).join(' ') : T('还没发'), potTotal(g), stacks),
+    g.lastSummary ? T('最近一手：{0}', g.lastSummary) : '',
     tourLine(g),
     memory,
-    recent ? `最近的聊天记录：\n${recent}` : '',
-    mine.length ? `你自己最近说过：${mine.map(t => `「${t}」`).join('')}。这句换个说法，别重复同样的话和梗。` : '',
-    `现在：${trig}`,
-    '只回一句话，不超过 40 个字。像真人在牌桌上随口说话：短句、口语，可以带语气词（哈、啧、嘛、呗、哎），可以调侃、吐槽、互怼、套话；不要书面语，不要排比和总结，不要客套；不要透露或暗示具体底牌；不要带名字前缀和引号。真在生气或得意时，可以在最前面加【生气】或【得意】，你的表情和语气会跟着变，平时不用加。',
-    memory ? '跟谁有旧账可以翻出来说（比如「上把你就是这么骗我的」），说具体哪一手更像真人；但别每句都翻旧账。' : '',
-    labels ? `如果很合适，可以在句末加上 [表情:标签] 顺便发一个表情包（可选：${labels.join('、')}），大多数时候不要加。` : ''
+    recent ? T('最近的聊天记录：') + '\n' + recent : '',
+    mine.length ? T('你自己最近说过：{0}。这句换个说法，别重复同样的话和梗。', mine.map(t => LL(`「${t}」`, ` "${t}"`)).join('')) : '',
+    T('现在：{0}', trig),
+    T('只回一句话，不超过 40 个字。像真人在牌桌上随口说话：短句、口语，可以带语气词（哈、啧、嘛、呗、哎），可以调侃、吐槽、互怼、套话；不要书面语，不要排比和总结，不要客套；不要透露或暗示具体底牌；不要带名字前缀和引号。真在生气或得意时，可以在最前面加【生气】或【得意】，你的表情和语气会跟着变，平时不用加。'),
+    memory ? T('跟谁有旧账可以翻出来说（比如「上把你就是这么骗我的」），说具体哪一手更像真人；但别每句都翻旧账。') : '',
+    labels ? T('如果很合适，可以在句末加上 [表情:标签] 顺便发一个表情包（可选：{0}），大多数时候不要加。', labels.join(SEP)) : ''
   ].filter(Boolean).join('\n');
 }
 function cleanLine(t, name) {
   let s = String(t || '').split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
-  s = s.replace(/^(台词|回复|回答)\s*[:：]\s*/, '').replace(new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[:：]\\s*'), '');
+  s = s.replace(/^(台词|回复|回答|line|reply)\s*[:：]\s*/i, '').replace(new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[:：]\\s*'), '');
   s = s.replace(/^[「“"'『]+|[」”"'』]+$/g, '').trim();
   return s.slice(0, 80);
 }
@@ -1464,8 +1488,8 @@ async function runChatQueue() {
       panelKey = ''; render();
     } else if (r.error) addChat('sys', `${p.name} 没接上话：${r.error.slice(0, 60)}`);
     else {
-      const sm = String(r.text || '').match(/[\[【]\s*表情\s*[:：]\s*([^\]】]+)[\]】]/);
-      const line = cleanLine(String(r.text || '').replace(/[\[【]\s*表情\s*[:：][^\]】]*[\]】]/g, ''), p.name);
+      const sm = String(r.text || '').match(/[\[【]\s*(?:表情|sticker)\s*[:：]\s*([^\]】]+)[\]】]/i);
+      const line = cleanLine(String(r.text || '').replace(/[\[【]\s*(?:表情|sticker)\s*[:：][^\]】]*[\]】]/gi, ''), p.name);
       const sticker = sm && stickerKey(sm[1]);
       if (sticker && (sticker !== 'smug' || !WIN_CHAT_EVENTS.has(job.ev))) setTimeout(() => sendSticker(job.i, sticker), 1200);
       if (line) {
@@ -1479,15 +1503,15 @@ async function runChatQueue() {
 }
 // 叫名字：大小写、空格不敏感，还认外号和语音识别常见的写法（「大肥鱼」「克劳德」「deep seek」）
 const SPOKEN_ALIAS = {
-  deepseek: ['deepseek', '迪普西克', '深度求索', '大肥鱼', '肥鱼', '鲸鱼娘', '小鲸鱼'],
-  claude: ['claude', '克劳德', '克劳迪', '小c', '大小姐'],
-  gpt: ['gpt', 'chatgpt', '鸡皮踢', '白龙', '龙娘'],
-  gemini: ['gemini', '杰米尼', '哈基米', '双子座'],
-  grok: ['grok', '格罗克', '格洛克'],
-  kimi: ['kimi', '月之暗面'],
-  qwen: ['qwen', '千问', '通义'],
-  glm: ['glm', '智谱', '狐娘'],
-  doubao: ['doubao', '豆包', '豆姐']
+  deepseek: ['deepseek', '迪普西克', '深度求索', '大肥鱼', '肥鱼', '鲸鱼娘', '小鲸鱼', 'deep sea', 'fatfish', 'fat fish'],
+  claude: ['claude', '克劳德', '克劳迪', '小c', '大小姐', 'clawed'],
+  gpt: ['gpt', 'chatgpt', '鸡皮踢', '白龙', '龙娘', 'g p t'],
+  gemini: ['gemini', '杰米尼', '哈基米', '双子座', 'hachimi', 'jiminy'],
+  grok: ['grok', '格罗克', '格洛克', 'grock', 'groc'],
+  kimi: ['kimi', '月之暗面', 'kimmy'],
+  qwen: ['qwen', '千问', '通义', 'quinn', 'gwen', 'q when'],
+  glm: ['glm', '智谱', '狐娘', 'g l m'],
+  doubao: ['doubao', '豆包', '豆姐', 'dough bow', 'doe bao', 'do bao']
 };
 const normName = t => String(t || '').toLowerCase().replace(/[\s·・._\-@，,。！!？?]+/g, '');
 function calls(text, p) {
@@ -1506,7 +1530,7 @@ function onUserChat(text, voice) {
     const n = g.opts.chat === 'lots' ? 2 : 1, real = all.filter(i => !isLocalTalker(i)), pool = real.length ? real : all;
     targets = pool.slice().sort(() => Math.random() - .5).slice(0, n);
   }
-  targets.slice(0, 3).forEach((i, k) => queueChat(i, `${userName()} 在群里${voice ? '对着麦克风喊' : '说'}：「${text}」${targets.length === 1 || calls(text, g.players[i]) ? '（是在跟你说）' : ''}。${k ? '前面已经有人回了，你也说一句。' : '回应一句。'}`, { user: named, ev: 'reply', named: named || targets.length === 1, to: humanIdx() >= 0 ? humanIdx() : undefined, chain: g.opts.chat === 'lots' ? .35 : .15 }));
+  targets.slice(0, 3).forEach((i, k) => queueChat(i, T('{0} 在群里{1}：「{2}」{3}。{4}', userName(), voice ? T('对着麦克风喊') : LL('说', 'said'), text, targets.length === 1 || calls(text, g.players[i]) ? LL('（是在跟你说）', ' (talking to you)') : '', k ? T('前面已经有人回了，你也说一句。') : T('回应一句。')), { user: named, ev: 'reply', named: named || targets.length === 1, to: humanIdx() >= 0 ? humanIdx() : undefined, chain: g.opts.chat === 'lots' ? .35 : .15 }));
 }
 function sendVictoryStickers() {
   if ((g.opts.stk || 'some') === 'off') return;
@@ -1547,40 +1571,40 @@ function onHandEnd(fresh) {
     const gr = grudges(g, w, g.handNo).find(x => !r.won[x.who] && g.players[x.who].total > g.opts.bb);
     if (gr) { revenge = { w, t: gr.who, why: gr.ev[gr.ev.length - 1] }; break; }
   }
-  if (revenge) { pushMemory(g, [{ t: 'revenge', a: revenge.w, v: revenge.t, w: 2, text: `${N(revenge.w)} 从 ${N(revenge.t)} 手里赢回一手，报了${revenge.why.prev ? '上一局' : '第' + revenge.why.h + '手'}的仇` }]); save(); renderLower(); }
+  if (revenge) { pushMemory(g, [{ t: 'revenge', a: revenge.w, v: revenge.t, w: 2, text: T('{0} 从 {1} 手里赢回一手，报了{2}的仇', N(revenge.w), N(revenge.t), revenge.why.prev ? LL('上一局', 'last game') : LL('第' + revenge.why.h + '手', 'hand ' + revenge.why.h)) }]); save(); renderLower(); }
   if (!chatOn()) return;
   let said = false;
   if (revenge && !g.over) {
-    queueChat(revenge.w, `你这手从 ${N(revenge.t)} 手里赢回来了！你一直记着这笔账：${revenge.why.text}。翻旧账说一句，有种「上把你就是这么对我的，这把还你」的感觉。`, { chain: freq === 'lots' ? .7 : .4, ev: 'revenge', to: revenge.t });
+    queueChat(revenge.w, T('你这手从 {0} 手里赢回来了！你一直记着这笔账：{1}。翻旧账说一句，有种「上把你就是这么对我的，这把还你」的感觉。', N(revenge.t), revenge.why.text), { chain: freq === 'lots' ? .7 : .4, ev: 'revenge', to: revenge.t });
     said = true;
   }
   // 吃了大亏（诈唬被抓、被反超、被打出局）的人放句狠话
   const hurt = fresh.filter(e => e.w >= 3 && e.v >= 0 && kind(e.v) !== 'human');
   if (hurt.length && (!said || freq === 'lots')) {
     const e = hurt[0];
-    const trig = e.t === 'bust' ? `你刚被 ${N(e.a)} 打出局了（${e.text}）。说一句临别的话，可以记仇。` : `刚才这手：${e.text}。你就是 ${N(e.v)}，吃了亏。说一句，可以放狠话、说你记住了。`;
+    const trig = e.t === 'bust' ? T('你刚被 {0} 打出局了（{1}）。说一句临别的话，可以记仇。', N(e.a), e.text) : T('刚才这手：{0}。你就是 {1}，吃了亏。说一句，可以放狠话、说你记住了。', e.text, N(e.v));
     queueChat(e.v, trig, { allowOut: true, ev: e.t === 'bust' ? 'bust' : 'hurt', to: e.a });
     said = true;
   }
   // 被下注逼得弃牌、对方又没亮牌：怀疑被偷鸡
   const pz = fresh.find(e => e.t === 'pressure' && kind(e.v) !== 'human');
-  if (pz && !said && Math.random() < (freq === 'lots' ? .6 : .3)) { queueChat(pz.v, `刚才这手：${pz.text}。你被他下注逼得弃了牌，怀疑他在偷鸡。说一句，可以试探他。`, { ev: 'pressure', to: pz.a }); said = true; }
+  if (pz && !said && Math.random() < (freq === 'lots' ? .6 : .3)) { queueChat(pz.v, T('刚才这手：{0}。你被他下注逼得弃了牌，怀疑他在偷鸡。说一句，可以试探他。', pz.text), { ev: 'pressure', to: pz.a }); said = true; }
   if (said && freq !== 'lots' && !g.over) return;
   const winners = Object.keys(r.won || {}).map(Number).filter(i => g.players[i].kind !== 'human');
   const big = r.type === 'showdown' || potTotal(g) >= g.opts.bb * 10;
   if (g.over) {
-    if (g.players[g.winner].kind !== 'human') queueChat(g.winner, '你赢下了整桌比赛，所有人都被你淘汰了！说一句获胜感言。', { chain: .8, ev: 'champion' });
+    if (g.players[g.winner].kind !== 'human') queueChat(g.winner, T('你赢下了整桌比赛，所有人都被你淘汰了！说一句获胜感言。'), { chain: .8, ev: 'champion' });
     const res = tourneyResult(g);
-    if (res.mvp.idx !== g.winner && g.players[res.mvp.idx].kind !== 'human') queueChat(res.mvp.idx, `比赛结束了，你虽然没拿冠军，但被评为本场 MVP（${res.mvp.why}）。说一句。`, { allowOut: true, ev: 'mvp' });
+    if (res.mvp.idx !== g.winner && g.players[res.mvp.idx].kind !== 'human') queueChat(res.mvp.idx, T('比赛结束了，你虽然没拿冠军，但被评为本场 MVP（{0}）。说一句。', res.mvp.why), { allowOut: true, ev: 'mvp' });
     return;
   }
   if (!winners.length || (freq === 'some' && !big)) return;
   const summary = g.lastSummary;
   const beat = r.type === 'showdown' ? r.shown.find(k => !r.won[k] && relOf(winners[0], k)) : undefined;
-  queueChat(winners[0], `你刚赢下了这一手（${summary}）。${beat != null ? `输给你的有 ${g.players[beat].name}（你和她：${relOf(winners[0], beat)}）。` : ''}说一句。`, { chain: freq === 'lots' ? .7 : .3, ev: potTotal(g) >= g.opts.bb * 20 ? 'bigwin' : 'win', to: beat != null ? beat : (r.type === 'showdown' ? r.shown.find(k => !r.won[k]) : undefined) });
+  queueChat(winners[0], T('你刚赢下了这一手（{0}）。{1}说一句。', summary, beat != null ? T('输给你的有 {0}（你和她：{1}）。', g.players[beat].name, relOf(winners[0], beat)) + LL('', ' ') : ''), { chain: freq === 'lots' ? .7 : .3, ev: potTotal(g) >= g.opts.bb * 20 ? 'bigwin' : 'win', to: beat != null ? beat : (r.type === 'showdown' ? r.shown.find(k => !r.won[k]) : undefined) });
   if (freq === 'lots' && r.type === 'showdown') {
     const losers = r.shown.filter(i => !(r.won && r.won[i]) && g.players[i].kind !== 'human');
-    if (losers.length) queueChat(pick(losers), `你在这一手摊牌输了（${summary}）。说一句。`, { allowOut: true, ev: 'lose', to: winners[0] });
+    if (losers.length) queueChat(pick(losers), T('你在这一手摊牌输了（{0}）。说一句。', summary), { allowOut: true, ev: 'lose', to: winners[0] });
   }
 }
 function reactToShow(evt) {
@@ -1589,9 +1613,9 @@ function reactToShow(evt) {
   const vs = (evt.vs || []).filter(v => g.players[v] && !g.players[v].out && g.players[v].kind !== 'human');
   if (!vs.length) return;
   if (evt.t === 'showbluff') {
-    queueChat(vs[0], `${userName()} 刚刚亮牌给大家看：${cards}——他刚才是在诈唬，你被他吓得弃牌了！说一句，记住这笔账。`, { chain: .6, ev: 'showbluff' });
-    if (vs[1] != null && Math.random() < .6) queueChat(vs[1], `${userName()} 亮牌：${cards}，原来是诈唬，你也被骗了。说一句。`, { ev: 'showbluff' });
-  } else queueChat(vs[0], `${userName()} 亮牌：${cards}，他刚才是真有好牌，你弃牌弃对了。说一句。`, { ev: 'showgood' });
+    queueChat(vs[0], T('{0} 刚刚亮牌给大家看：{1}——他刚才是在诈唬，你被他吓得弃牌了！说一句，记住这笔账。', userName(), cards), { chain: .6, ev: 'showbluff' });
+    if (vs[1] != null && Math.random() < .6) queueChat(vs[1], T('{0} 亮牌：{1}，原来是诈唬，你也被骗了。说一句。', userName(), cards), { ev: 'showbluff' });
+  } else queueChat(vs[0], T('{0} 亮牌：{1}，他刚才是真有好牌，你弃牌弃对了。说一句。', userName(), cards), { ev: 'showgood' });
 }
 function onAllIn(i) {
   const others = g.players.filter(p => p.idx !== i && !p.folded && !p.out).map(p => p.idx);
@@ -1600,7 +1624,7 @@ function onAllIn(i) {
   maybeSticker(i, 'allin', 'allin');
   const nh = others.filter(k => g.players[k].kind !== 'human');
   if (nh.length) setTimeout(() => maybeSticker(pick(nh), 'shock', 'shock'), 1300);
-  if (g.opts.chat === 'lots' && Math.random() < .6) { const o = talkers(i).filter(k => others.includes(k)); if (o.length) { const k = pickPartner(i, o), rel = relOf(k, i); queueChat(k, `${g.players[i].name} 刚刚全下了！${rel ? `（你和她：${rel}）` : ''}说一句。`, { ev: 'allinReact', to: i }); } }
+  if (g.opts.chat === 'lots' && Math.random() < .6) { const o = talkers(i).filter(k => others.includes(k)); if (o.length) { const k = pickPartner(i, o), rel = relOf(k, i); queueChat(k, T('{0} 刚刚全下了！{1}说一句。', g.players[i].name, rel ? T('（你和她：{0}）', rel) + LL('', ' ') : ''), { ev: 'allinReact', to: i }); } }
 }
 
 /* ---------- setup ---------- */
@@ -1619,7 +1643,7 @@ function setupPanel() {
     const girls = packs.filter(pk => pk.portrait || LORE[pk.id]);
     return o(BOT_ID, '电脑 AI · 随机一位 AI 娘（免费）')
       + (girls.length ? `<optgroup label="AI 娘 · 电脑代打（免费，不调用 API）">${girls.map(pk => o(`${BOT_ID}:${pk.id}`, `${pk.meta.name || pk.id} · 电脑代打`)).join('')}</optgroup>` : '')
-      + `<optgroup label="对手名册（接 API）">${roster.models.map(m => o(m.id, m.name + (m.ready ? '' : '（缺 Key 或模型名）'), !m.ready)).join('')}</optgroup>`;
+      + `<optgroup label="对手名册（接 API）">${roster.models.map(m => o(m.id, enName(m.name) + (m.ready ? '' : LL('（缺 Key 或模型名）', ' (missing key or model name)')), !m.ready)).join('')}</optgroup>`;
   };
   const total = setup.opps.length + (setup.me ? 1 : 0);
   return `${resumeCard()}<h2>开一桌</h2>
@@ -1681,7 +1705,7 @@ function botSeat(k, usedPacks, m) {
     return Object.assign({ id: 'ai' + k, kind: 'bot', modelId: m.id, persona: '', modelLabel: `${m.name} · 电脑代打，不调用 API`, link: '', color: COLORS[(k + 1) % COLORS.length], name: m.name, aggr: PACK_AGGR[m.pack] || 1 }, looksOf(m, k));
   }
   // 一个素材包都没有：用通用剪影，名字就叫「电脑 AI」
-  return Object.assign({ id: 'ai' + k, kind: 'bot', modelId: BOT_ID, persona: '', modelLabel: '电脑 AI · 不调用 API', link: '', color: COLORS[(k + 1) % COLORS.length], name: '电脑 AI', aggr: 1 }, looksOf(BOT_MODEL, k));
+  return Object.assign({ id: 'ai' + k, kind: 'bot', modelId: BOT_ID, persona: '', modelLabel: '电脑 AI · 不调用 API', link: '', color: COLORS[(k + 1) % COLORS.length], name: LL('电脑 AI', 'Computer AI'), aggr: 1 }, looksOf(BOT_MODEL, k));
 }
 function startGame() {
   readSetup(); save();
@@ -1699,7 +1723,7 @@ function startGame() {
       seats.push(st); return;
     }
     used[m.name] = (used[m.name] || 0) + 1;
-    seats.push(Object.assign(seatFrom(m, k), { name: used[m.name] > 1 ? `${m.name}${used[m.name]}` : m.name, style: styles[n] }));
+    seats.push(Object.assign(seatFrom(m, k), { name: enName(used[m.name] > 1 ? `${m.name}${used[m.name]}` : m.name), style: styles[n] }));
   });
   if (seats.length < 2) { notice = '至少要两个人才能开局。'; render(); return; }
   newTable(seats, setup);
@@ -1902,7 +1926,8 @@ function bindPanel(relayFor) {
   }
 }
 // 聊天记录给 AI 看：表情包写成「[发了表情包：得意]」，她们也能接
-const chatLineText = c => `${c.name}：${c.kind === 'sticker' ? `[发了表情包：${(STK[c.sticker] || {}).label || c.sticker}]` : c.text}${c.kind === 'voice' ? '（对着麦克风喊的）' : ''}`;
+const chatLineText = c => EN ? `${c.name}: ${c.kind === 'sticker' ? `[sent a sticker: ${STK[c.sticker] ? stickerEn(STK[c.sticker]) : c.sticker}]` : c.text}${c.kind === 'voice' ? ' (shouted into the mic)' : ''}`
+  : `${c.name}：${c.kind === 'sticker' ? `[发了表情包：${(STK[c.sticker] || {}).label || c.sticker}]` : c.text}${c.kind === 'voice' ? '（对着麦克风喊的）' : ''}`;
 const recentChatLines = () => chatLog.filter(c => (c.kind === 'chat' || c.kind === 'voice' || c.kind === 'sticker') && c.who !== 'sys').slice(-8).map(chatLineText);
 function push() { undoStack.push(JSON.stringify(g)); if (undoStack.length > 60) undoStack.shift(); }
 function doAct(a, talk, sticker) {
@@ -1935,12 +1960,12 @@ function afterDeal() {
   handEndStickers(ob); onHandEnd(fresh);
 }
 function onBlindsUp(b) {
-  addChat('sys', `⏫ 盲注升到 ${b.sb}/${b.bb}（锦标赛第 ${b.level} 级）`);
+  addChat('sys', T('⏫ 盲注升到 {0}/{1}（锦标赛第 {2} 级）', b.sb, b.bb, b.level));
   setTimeout(() => SFX.turn(), 250);
   const lv = $('lvl'); if (lv) { lv.classList.remove('up'); void lv.offsetWidth; lv.classList.add('up'); }
   if (g.opts.chat === 'lots' && Math.random() < .5) {
     const o = talkers(-1);
-    if (o.length) { const k = pick(o), c = g.players[k].chips; queueChat(k, `锦标赛升盲了，盲注涨到 ${b.sb}/${b.bb}。你现在有 ${c} 筹码（${Math.round(c / b.bb)} 个大盲）。说一句。`, { ev: 'blinds' }); }
+    if (o.length) { const k = pick(o), c = g.players[k].chips; queueChat(k, T('锦标赛升盲了，盲注涨到 {0}/{1}。你现在有 {2} 筹码（{3} 个大盲）。说一句。', b.sb, b.bb, c, Math.round(c / b.bb)), { ev: 'blinds' }); }
   }
 }
 // 每局结束存一份结果，以后做战绩页用
@@ -1969,7 +1994,7 @@ function priceOf(m) {
 }
 const costOf = (u, pr) => pr ? (u.in * pr.in + u.out * pr.out) / 1e6 * (pr.cur === 'USD' ? USD_CNY : 1) : 0;
 const fmtY = x => !x ? '¥0' : x < 0.01 ? '¥' + x.toFixed(4) : x < 1 ? '¥' + x.toFixed(3) : '¥' + x.toFixed(2);
-const fmtTok = n => n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + '万' : String(n || 0);
+const fmtTok = n => EN ? (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k' : String(n || 0)) : n >= 10000 ? (n / 10000).toFixed(n >= 100000 ? 0 : 1) + '万' : String(n || 0);
 const overBudget = () => !!(g && g.opts.budget > 0 && spend.gid === g.id && spend.total >= g.opts.budget);
 const shortErr = e => { const s = String(e || ''); const k = s.indexOf('：'); return k > 0 && k <= 40 ? s.slice(0, k) : s.slice(0, 60); };
 function spendRow(i) {
@@ -1988,7 +2013,7 @@ function trackUsage(i, r, mode) {
     spend.total += c;
     const a = spendAll.by[p.modelId] || (spendAll.by[p.modelId] = { name: '', calls: 0, in: 0, out: 0, cost: 0 });
     a.name = m ? m.name : p.name; a.calls++; a.in += u.in || 0; a.out += u.out || 0; a.cost += c;
-    if (!spendAll.since) spendAll.since = new Date().toLocaleDateString('zh-CN');
+    if (!spendAll.since) spendAll.since = new Date().toLocaleDateString(EN ? 'en-US' : 'zh-CN');
   }
   saveSpend(); checkBudget(); renderSpend();
 }
@@ -2121,10 +2146,10 @@ function coachHTML(i) {
   const cls = { raise: 'good', call: 'good', check: 'mid', fold: 'bad', either: 'mid' }[m.advice.act];
   let h = `<div class="coach"><h3>🎓 教练 <span class="hint" style="font-weight:400">只有你看得到</span><button class="btn sm ghost" type="button" id="coachOff" style="margin-left:auto">关掉</button></h3>`;
   h += `<div class="cl">🃏 你的牌：<b>${esc(m.hand)}</b>${m.tier ? `（${m.tier}）` : ''}</div>`;
-  if (m.outs && m.outs.outs) h += `<div class="cl">🎯 ${m.outs.draws.length ? m.outs.draws.join('、') + '：' : ''}有 <b>${m.outs.outs}</b> 张牌能让你的牌变大，下一张中的概率约 ${pct(m.outs.next)}${g.board.length === 3 ? `，到河牌约 ${pct(m.outs.river)}` : ''} <span class="tip">（口诀：翻牌圈 outs×4，转牌圈 outs×2）</span></div>`;
+  if (m.outs && m.outs.outs) h += `<div class="cl">🎯 ${m.outs.draws.length ? m.outs.draws.join(SEP) + '：' : ''}有 <b>${m.outs.outs}</b> 张牌能让你的牌变大，下一张中的概率约 ${pct(m.outs.next)}${g.board.length === 3 ? `，到河牌约 ${pct(m.outs.river)}` : ''} <span class="tip">（口诀：翻牌圈 outs×4，转牌圈 outs×2）</span></div>`;
   h += `<div class="cl">📊 胜率约 <b>${pct(m.eq)}</b> <span class="tip">（对 ${m.nOpp} 个还没弃牌的对手，按随机牌估算；有人下大注时，她们的牌通常更好）</span></div>`;
   if (m.call) h += `<div class="cl">💰 跟注 ${m.call} 去争 ${m.pot + m.call} 的底池，胜率至少要 <b>${pct(m.need)}</b> 才划算 <span class="tip">（底池赔率 = 跟注 ÷ 跟完后的底池）</span></div>`;
-  h += `<div class="cl">🤖 算牌建议：<span class="${cls}">${actTxt}</span>，${esc(m.advice.text)}</div>`;
+  h += `<div class="cl">🤖 算牌建议：<span class="${cls}">${actTxt}</span>${COMMA}${esc(m.advice.text)}</div>`;
   if (c.mode === 'ai') h += whisperHTML();
   return h + '</div>';
 }
@@ -2169,7 +2194,7 @@ function trackCoach(m, r) {
     s.in += u.in || 0; s.out += u.out || 0; s.cost += c; s.est = s.est || !!u.est; s.priced = !!pr; spend.total += c;
     const a = spendAll.by[m.id] || (spendAll.by[m.id] = { name: m.name, calls: 0, in: 0, out: 0, cost: 0 });
     a.name = m.name; a.calls++; a.in += u.in || 0; a.out += u.out || 0; a.cost += c;
-    if (!spendAll.since) spendAll.since = new Date().toLocaleDateString('zh-CN');
+    if (!spendAll.since) spendAll.since = new Date().toLocaleDateString(EN ? 'en-US' : 'zh-CN');
   }
   saveSpend(); checkBudget(); renderSpend();
 }
@@ -2254,7 +2279,7 @@ function renderLower() {
   $('hist').innerHTML = g ? g.history.slice(0, 14).map(h => `<li>${esc(h)}</li>`).join('') : '';
   const mem = g ? (g.memory || []).slice(-8).reverse() : [];
   $('mem').innerHTML = mem.length ? mem.map(e => `<li>${esc(e.text)}</li>`).join('') : '<li class="hint">诈唬被抓、河牌反超、大底池、谁把谁打出局……打几手就会记在这里。你靠诈唬赢了以后点「亮牌给大家看」，被吓跑的人也会记仇。</li>';
-  $('sub').textContent = g ? `第 ${g.handNo} 手 · ${g.players.length} 人桌 · ${g.opts.tour ? `锦标赛第 ${g.level || 1} 级 · ` : ''}盲注 ${g.opts.sb}/${g.opts.bb}${isSpect() ? ' · 观战中' : ''}` : '挑几个 AI，开一桌';
+  $('sub').textContent = g ? `第 ${g.handNo} 手 · ${g.players.length} 人桌 · ${g.opts.tour ? `锦标赛第 ${g.level || 1} 级 · ` : ''}盲注 ${g.opts.sb}/${g.opts.bb}${isSpect() ? LL(' · 观战中', ' · watching') : ''}` : '挑几个 AI，开一桌';
   $('undo').disabled = !undoStack.length;
   $('pause').hidden = !g || g.over;
   $('pause').textContent = paused ? '继续' : '暂停';
@@ -2477,7 +2502,7 @@ function openEditor(id) {
     const r = await api('/api/models', { entry: entry() });
     if (r.error) return msg('✗ ' + esc(r.error), 'bad');
     $('eList').innerHTML = r.models.map(x => `<option value="${esc(x)}">`).join('');
-    msg(`找到 ${r.models.length} 个模型。点「模型名」输入框（或清空后输入几个字）就能挑。${r.models.length ? '<br>' + r.models.slice(0, 40).map(esc).join('、') + (r.models.length > 40 ? ' …' : '') : ''}`, 'ok');
+    msg(`找到 ${r.models.length} 个模型。点「模型名」输入框（或清空后输入几个字）就能挑。${r.models.length ? '<br>' + r.models.slice(0, 40).map(esc).join(SEP) + (r.models.length > 40 ? ' …' : '') : ''}`, 'ok');
   });
   $('eTest').addEventListener('click', async () => {
     msg('<span class="spin"></span>测试中…（会发一句很短的话，几乎不花钱）');
@@ -2536,7 +2561,7 @@ function renderAssets() {
   ed.innerHTML = `<h2>${esc(pk.meta.name || pk.id)} <span class="hint" style="font-size:14px;font-weight:400">web/assets/characters/${esc(pk.id)}/</span></h2>
   <div class="form"><label>名字<input id="pkName" maxlength="12" value="${esc(pk.meta.name || '')}"></label>
     <label style="grid-column:span 2">人设（聊天性格，名册里没写人设时用这个）<input id="pkPers" maxlength="120" value="${esc(pk.meta.personality || '')}"></label>
-    ${LORE[pk.id] ? `<p class="hint" style="grid-column:1/-1;margin:0">网络人设（${esc(LORE[pk.id].who)}）：${esc(LORE[pk.id].persona)}　梗：${esc(LORE[pk.id].memes.slice(0, 4).join('、'))}……${LEGACY_PERSONALITY.includes(pk.meta.personality) ? '上面的「人设」还是早期默认那句，牌桌上会改用网络人设。' : ''}想改梗就改 <code>web/lore.js</code>。</p>` : ''}
+    ${LORE[pk.id] ? `<p class="hint" style="grid-column:1/-1;margin:0">网络人设（${esc(LORE[pk.id].who)}）：${esc(LORE[pk.id].persona)}　梗：${esc(LORE[pk.id].memes.slice(0, 4).join(SEP))}……${LEGACY_PERSONALITY.includes(pk.meta.personality) ? '上面的「人设」还是早期默认那句，牌桌上会改用网络人设。' : ''}想改梗就改 <code>web/lore.js</code>。</p>` : ''}
     <label style="grid-column:1/-1">完整署名<textarea id="pkCredit" maxlength="160" rows="4">${esc(pk.meta.credit || '')}</textarea></label></div>
   <div class="row"><button class="btn sm" type="button" id="pkSave">保存信息</button><span class="hint" id="pkSaved"></span></div>
   <h3>立绘和表情差分</h3><p class="hint">差分应与默认立绘使用同样的画布尺寸和取景。眨眼只换眼睛，口型只换嘴。</p>
@@ -2567,9 +2592,9 @@ function renderAssets() {
   </details>
   <h3>群聊头像</h3><div class="slots" style="grid-template-columns:repeat(auto-fill,minmax(112px,140px))">${slotHTML(pk, 'avatar', '群聊头像')}</div>
   <h3>表情包（${STICKER_SLOTS.length} 个）</h3>
-  <p class="hint">点格子上传单张图片或 GIF，GIF 会保留动画和原背景。静态图集按「从左到右、从上到下」切成 ${STICKERS.map(x => x.label).join('、')}。</p>
+  <p class="hint">点格子上传单张图片或 GIF，GIF 会保留动画和原背景。静态图集按「从左到右、从上到下」切成 ${STICKERS.map(x => x.label).join(SEP)}。</p>
   <div class="row"><button class="btn sm" type="button" id="sheetBtn">导入表情包图集</button><label class="hint">行 <input id="sRows" type="number" min="1" max="6" value="3" style="width:64px;min-height:36px"></label><label class="hint">列 <input id="sCols" type="number" min="1" max="6" value="4" style="width:64px;min-height:36px"></label><label class="check" style="font-size:14px!important"><input id="sBg" type="checkbox" checked> 去白底</label></div>
-  <div class="slots">${STICKER_SLOTS.map(x => slotHTML(pk, 'sticker:' + x.key, `${x.label} · ${x.text}`)).join('')}</div>
+  <div class="slots">${STICKER_SLOTS.map(x => slotHTML(pk, 'sticker:' + x.key, `${I18N.tr(x.label)} · ${I18N.tr(x.text)}`)).join('')}</div>
   <div id="pkMsg" style="margin-top:10px"></div>
   <div class="row"><button class="btn sm ghost" type="button" id="pkDel">删除这个角色文件夹</button></div>
   <input type="file" id="pkFile" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="sheetFile" accept="image/png,image/jpeg,image/webp" hidden>`;
@@ -2596,7 +2621,7 @@ function renderAssets() {
     $('svMsg').textContent = '连接中…';
     const r = await api('/api/voice/test', svBody());
     if (r.error) { $('svMsg').innerHTML = `<span class="err">${esc(r.error)}</span>`; return; }
-    const caps = r.capabilities || {}, list = Array.isArray(caps.voices) ? caps.voices.map(x => typeof x === 'string' ? x : `${x.id || x.name}${Array.isArray(x.styles) ? '（' + x.styles.join(' / ') + '）' : ''}`).join('、') : '';
+    const caps = r.capabilities || {}, list = Array.isArray(caps.voices) ? caps.voices.map(x => typeof x === 'string' ? x : `${x.id || x.name}${Array.isArray(x.styles) ? '（' + x.styles.join(' / ') + '）' : ''}`).join(SEP) : '';
     svcDown = ''; svcFails = 0; $('svState').innerHTML = svcState();
     $('svMsg').innerHTML = `<span class="st-ok">连上了（${r.ms} 毫秒）</span>${list ? ' · 有这些声线：' + esc(list) : ''}`;
   });
@@ -2765,7 +2790,7 @@ async function importFolder(files) {
     $('impBar').style.width = `${(k + 1) / jobs.length * 100}%`; $('impTxt').textContent = `${k + 1} / ${jobs.length}`;
   }
   await afterPackChange();
-  out.innerHTML = `<p class="ok">✓ 导入了 ${ok} 张图${fail ? `（${fail} 张失败）` : ''}，放进了：${[...done].map(esc).join('、')}。</p><p class="hint">名册里的对手会按平台自动用上对应角色。取景不对的话，在上面选中角色拖滑块调整。</p>`;
+  out.innerHTML = `<p class="ok">✓ 导入了 ${ok} 张图${fail ? `（${fail} 张失败）` : ''}，放进了：${[...done].map(esc).join(SEP)}。</p><p class="hint">名册里的对手会按平台自动用上对应角色。取景不对的话，在上面选中角色拖滑块调整。</p>`;
 }
 
 function showView(v) {
@@ -2866,7 +2891,7 @@ function renderScenePop() {
   pop.querySelector('#songFile').addEventListener('change', e => uploadSongs([...e.target.files]));
   pop.querySelectorAll('[data-del-song]').forEach(b => b.addEventListener('click', async () => {
     const name = b.dataset.delSong;
-    if (!confirm(`从游戏文件夹里删掉「${name}」？`)) return;
+    if (!confirm(T('从游戏文件夹里删掉「{0}」？', name))) return;
     const r = await api('/api/music/delete', { name });
     if (r.error) { bgmMsg = r.error; } else { bgmMsg = ''; if (BGM.source === 'file:' + name) BGM.setSource('jazz'); }
     loadSongs();
@@ -2915,7 +2940,7 @@ $('spendBox').addEventListener('click', e => {
     if (overBudget()) { addChat('sys', `本局已经花了 ${fmtY(spend.total)}，到了上限 ${fmtY(g.opts.budget)}。先把上限调高（或填 0 = 不限），再点「全部恢复 API」。`); return; }
     const names = g.players.filter(p => p.host && !p.out).map(p => p.name);
     g.players.forEach(p => { if (p.host) unhostSeat(p.idx); });
-    if (names.length) addChat('sys', `${names.join('、')} 恢复用 API 出牌。`);
+    if (names.length) addChat('sys', `${names.join(SEP)} 恢复用 API 出牌。`);
   } else if (t.dataset.host) {
     const i = +t.dataset.host; hostSeat(i, '', 'manual');
     if (g.toAct === i) aiErr = '';
@@ -2929,6 +2954,8 @@ $('spendBox').addEventListener('click', e => {
 });
 $('undo').addEventListener('click', () => { if (!undoStack.length) return; g = JSON.parse(undoStack.pop()); aiKey = ''; aiErr = ''; notice = ''; reveal = false; refreshSeats(); render(); });
 $('pause').addEventListener('click', () => { paused = !paused; render(); });
+$('langBtn').textContent = EN ? '中文' : 'English';
+$('langBtn').addEventListener('click', () => { flushDiskSave(); I18N.set(EN ? 'zh' : 'en'); });
 $('newgame').addEventListener('click', () => {
   if (!confirmNew) { confirmNew = true; renderLower(); setTimeout(() => { confirmNew = false; renderLower(); }, 3000); return; }
   if (g && !g.over) { flushDiskSave(); resumeOffer = diskPayload(); }   // 点错了还能回去
@@ -2972,7 +2999,7 @@ function micStart() {
   if (!g) { micMsg('先开局，再对着牌桌喊话。', true); return; }
   stopSpeech();
   mic = new SR();
-  mic.lang = 'zh-CN'; mic.interimResults = true; mic.continuous = false; mic.maxAlternatives = 1;
+  mic.lang = EN ? 'en-US' : 'zh-CN'; mic.interimResults = true; mic.continuous = false; mic.maxAlternatives = 1;
   micBase = $('cin').value.trim(); micBase = micBase ? micBase + ' ' : ''; micText = ''; micFinal = false;
   mic.onstart = () => { micOn = true; micUI(); micMsg('正在听……说完停一下就好（再点 ■ 停止）'); };
   mic.onresult = e => {

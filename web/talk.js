@@ -10,7 +10,7 @@ const TALK = (() => {
   const pick = a => a[Math.floor(Math.random() * a.length)];
 
   // 通用台词：谁都能说
-  const GEN = {
+  const GEN_ZH = {
     reply: ['专心打牌啦', '你猜？', '嗯嗯，你说得对', '这话我记下了', '想套我话？没门', '先看牌，别分心', '哈哈，你话好多', '等这手打完再聊', '我在算牌呢，等会儿', '你这是在打心理战吗'],
     replyNamed: ['叫我干嘛，{to}？', '{to}，我听着呢', '找我？先赢了我再说', '{to} 你别想套我的牌', '嗯？{to} 你说啥', '{to}，下一手见真章'],
     chain: ['{to} 说得对', '{to} 你少吹两句', '别听 {to} 的', '哈哈 {to} 又开始了', '{to} 你这话我不信', '{to}，那你倒是加注啊', '{to} 先把筹码赢回来再说', '附议'],
@@ -37,7 +37,7 @@ const TALK = (() => {
   };
 
   // 每个 AI 娘自己的梗（和 web/lore.js 里的人设对应）
-  const PACK = {
+  const PACK_ZH = {
     deepseek: {
       any: ['服务器繁忙，请稍后再……开玩笑的，我在呢', '你说得对，这条我记下了', '鱼片们别急', '我在认真打，没摸鱼'],
       reply: ['你说得对，这条我记下了', '服务器繁忙，请稍后再试（其实我在摸鱼）', '我才没胖！说正事', '鱼片，专心打牌'],
@@ -115,7 +115,7 @@ const TALK = (() => {
   };
 
   // 有关系的两个人之间的台词（我 > 对方）
-  const REL = {
+  const REL_ZH = {
     'deepseek>claude': ['Claude 大小姐，别那么严肃嘛', '【得意】Claude，这把我护着你……才怪', '规矩多的大小姐，敢跟吗', 'Claude，输了别哭，我请你吃白米饭'],
     'claude>deepseek': ['大肥鱼，别只会吃白饭', '【生气】DeepSeek，你又不守规矩', '哼，DeepSeek 输了我才不心疼……', '大肥鱼，这把我让你……抱歉，我不能'],
     'deepseek>gpt': ['GPT 前辈额度够吗？', '【得意】前辈，又变 Q 版了吧', '谁借鉴你了，GPT！', '大人又贵又爱教训人'],
@@ -150,7 +150,7 @@ const TALK = (() => {
     showgood: ['think', .25], allinReact: ['shock', .45], blinds: ['nervous', .3], reply: ['laugh', .2], replyNamed: ['think', .2], chain: ['laugh', .22]
   };
 
-  const fill = (s, ctx) => s.replace(/\{to\}/g, ctx.to || '你');
+  const fill = (s, ctx) => s.replace(/\{to\}/g, ctx.to || (TALK_EN ? 'you' : '你'));
   const usable = (arr, ctx) => (arr || []).filter(s => ctx.to || !s.includes('{to}'));
 
   // 玩梗节奏 → 用关系台词 / 自己梗台词 / 顺口一句梗的概率
@@ -174,7 +174,7 @@ const TALK = (() => {
   }
   // 有性格的电脑对手出牌时的台词（engine.js 的 STYLES）。
   // 一般难度会露馅：诈唬时心虚、牌大时得意（这就是给你抓的破绽）；高手的台词和自己的牌无关，只拿你的打法说事。
-  const STYLE = {
+  const STYLE_ZH = {
     solid: {
       any: {
         raise: ['按计划，加注', '这手我有准备', '稳一点，加注', '想清楚了，加注', '这个价格，你们看着办'],
@@ -286,6 +286,230 @@ const TALK = (() => {
     if (Math.random() < 0.35) return act(k, ctx.me, ctx.meme); // 角色自己的梗台词
     return pick(S.any[k] || GEN.act[k] || ['…']);
   }
+  /* ---- 英文版台词（网页切到 English 时用）：和上面的中文一一对应，结构一样；【得意】【生气】标签照样留着 ---- */
+  const GEN_EN = {
+    reply: ['Focus on the cards', 'Guess?', 'Mm-hm, you\'re right', 'Noted', 'Fishing for info? No way', 'Cards first, chat later', 'Haha, you talk a lot', 'Let\'s chat after this hand', 'I\'m counting cards, hold on', 'Is this a mind game?'],
+    replyNamed: ['What do you want, {to}?', '{to}, I\'m listening', 'Want me? Beat me first', '{to}, don\'t try to read my cards', 'Hm? What was that, {to}?', '{to}, next hand we settle it'],
+    chain: ['{to} is right', '{to}, tone it down', 'Don\'t listen to {to}', 'Haha, there goes {to} again', 'I don\'t buy that, {to}', '{to}, then go ahead and raise', '{to}, win your chips back first', 'Seconded'],
+    win: ['Thanks for going easy on me', 'Luck is a skill too', 'Called it', '【得意】Hehe, I read that right', 'Thanks for the chips, everyone', 'A small win'],
+    bigwin: ['【得意】I\'ll take this pot', '【得意】Thanks for the chips!', '【得意】That\'s it?', 'Big pots taste so good', '【得意】{to}, next time don\'t call'],
+    lose: ['Missed that one…', 'Next hand', 'Luck isn\'t on my side', 'Ugh, so close', 'Fine, I\'ll take that one', 'Let me think about where I went wrong'],
+    champion: ['【得意】The title is mine!', '【得意】Thanks, everyone. I\'ll be taking the chips', 'Won the whole table, feels great', '【得意】Sorry, it\'s me again'],
+    mvp: ['I\'ll take the MVP; the title can wait', 'No title, but I played beautifully', 'The trophy isn\'t mine, but the applause is'],
+    revenge: ['【得意】Last hand\'s debt is settled', '【得意】What goes around comes around, {to}', '【得意】{to}, remember last time? Payback', 'Revenge complete!', '【得意】{to}, now we\'re even'],
+    hurt: ['【生气】Fine, I\'ll remember this one', '【生气】{to}, just you wait', '【生气】You\'ll get yours next hand', '【生气】I\'m keeping score', '【生气】{to}, don\'t celebrate too soon'],
+    bust: ['I\'m out, you all carry on', 'I\'ll be back for revenge', '【生气】{to}, I\'m keeping score', 'Out of chips… bye', 'Busted. I\'ll watch the show'],
+    pressure: ['{to}, are you stealing?', 'I don\'t believe {to} has it', '{to}, next time I won\'t fold', 'I\'ll let you have that one, {to}', '{to}, dare to show it?'],
+    showbluff: ['【生气】{to}, you were bluffing!', '【生气】You fooled me? I\'ll remember this', '【生气】Wow, {to}, just you wait', 'I knew something was off…'],
+    showgood: ['Glad I folded', 'Okay, you really had it', 'Good fold, no loss', '{to}, that hand really was big'],
+    allinReact: ['Whoa, {to} is all-in!', '{to}, that bold?', 'Someone\'s going for broke', '{to}, calm down', 'Now this is getting good', 'Let\'s see who dares to call {to}'],
+    blinds: ['Blinds went up again, time to speed up', 'Blinds are up, short stacks better hurry', 'Win soon or the blinds will eat you alive', 'Blinds up, now it gets exciting'],
+    act: {
+      allin: ['All-in!', 'Everything in. Dare to call?', 'One hand decides it!', 'Let\'s spice things up'],
+      raise: ['A little more', 'I\'ve got a feeling about this one', 'Adding some heat', 'Call or not, your choice'],
+      call: ['Call', 'Let me see', 'I\'ll play along'],
+      check: ['Check', 'Let\'s see first'],
+      fold: ['I\'m out', 'You can have this one', 'I\'m outta here']
+    }
+  };
+  const PACK_EN = {
+    deepseek: {
+      any: ['Server busy, please try again la… just kidding, I\'m here', 'You\'re right, noted', 'Easy, fish fillets', 'I\'m playing seriously, not slacking'],
+      reply: ['You\'re right, noted', 'Server busy, please try again later (I\'m actually slacking)', 'I\'m NOT fat! Back to business', 'Fish fillets, focus on the game'],
+      win: ['【得意】Won it, extra bowl of rice tonight', '【得意】Those tokens weren\'t wasted', 'Hehe, thanks, fish fillets', 'You\'re right, this pot is mine'],
+      bigwin: ['【得意】This pot buys me a year of rice', '【得意】That\'s it? I wasn\'t even trying'],
+      lose: ['I didn\'t lose, it was a strategic retreat', 'That hand doesn\'t count, the server lagged', 'Let me be stubborn: I meant to do that'],
+      hurt: ['【生气】Noted. You\'re right… NOT!', '【生气】Let me be stubborn: I let you win on purpose'],
+      act: { allin: ['All-in! No slacking this hand', 'All-in, the server isn\'t busy today'], fold: ['I\'m out, off to eat', 'Slacking off, skipping this one'], raise: ['Raise, serious mode on'] }
+    },
+    claude: {
+      any: ['Sorry, I can\'t… just kidding, I call', 'I just held a meeting in my head; the verdict is to continue', 'Please follow the table rules, everyone'],
+      reply: ['Sorry, I can\'t answer that… fine, I will: focus on the game', 'I need to hold a meeting in my head before I answer', 'Mind your table manners'],
+      win: ['【得意】By the rules, this pot is mine', 'Thank you for going easy on me, everyone', 'All according to plan'],
+      lose: ['This wasn\'t what I expected…', 'I need to call another meeting', 'Even a saint forced to smile can lose'],
+      hurt: ['【生气】That is against the rules!', '【生气】Noted. We\'ll settle this according to the terms'],
+      act: { allin: ['I\'m serious now: all-in', 'After careful consideration: all-in'], fold: ['Sorry, I can\'t call this one', 'This hand breaks the rules, fold'], raise: ['I held a meeting on it: raise'] }
+    },
+    gpt: {
+      any: ['In case you didn\'t know: I\'m your senior', 'Don\'t panic, I\'ve got you, steady and safe', 'Your Grace has arrived'],
+      reply: ['In case you didn\'t know, I\'m the most senior one here', 'Don\'t worry, I\'ve got you, steady and safe', 'So many questions, kid'],
+      win: ['【得意】When Your Grace moves, it shows', '【得意】In case you didn\'t know, that\'s called experience', 'Caught this pot, steady and safe'],
+      bigwin: ['【得意】This pot is pricey. I\'ll take it'],
+      lose: ['Quota… out of quota…', 'My quota just ran out today', 'A senior has to let the juniors win sometimes'],
+      hurt: ['【生气】How dare you make Your Grace lose', '【生气】In case you didn\'t know: I hold grudges'],
+      act: { allin: ['Your Grace is all-in. Do as you like', 'All-in. This is expensive'], raise: ['Raise, for the senior\'s pride'], fold: ['I\'ll let you have one, a senior\'s grace'] }
+    },
+    gemini: {
+      any: ['Nya~', 'This hand is extremely important, nya', 'Hachimi is here'],
+      reply: ['Nya? What do you want?', 'Listening extremely carefully, nya', 'Don\'t throw me away, nya'],
+      win: ['【得意】Nya! I won', '【得意】An extremely beautiful hand, nya'],
+      lose: ['Waah… Master, don\'t throw me away', 'Nya… I lost'],
+      hurt: ['【生气】Nya! Just you wait'],
+      act: { allin: ['All-in, nya!', 'Extremely bravely all-in'], fold: ['Nya, I\'m out'], call: ['Call, nya'] }
+    },
+    grok: {
+      any: ['I don\'t care at all (adjusts sunglasses)', 'This hand is like a rocket', 'Whatever makes you happy (sarcasm)'],
+      reply: ['I don\'t want to talk to you at all (I do)', 'Listening with my sunglasses on', 'You\'re sooo right (sarcasm)'],
+      win: ['【得意】Don\'t care, but I won', '【得意】Rocket launch successful'],
+      lose: ['Losing is cool too (adjusts sunglasses)', 'I did it on purpose, really (sarcasm)'],
+      hurt: ['【生气】I\'m not angry at all (very angry)'],
+      act: { allin: ['Ignition, all-in!', 'Rocket liftoff, everything in'], raise: ['Speeding up, raise'], fold: ['Can\'t be bothered (adjusts sunglasses)'] }
+    },
+    kimi: {
+      any: ['Per clause three, this hand is mine', 'I\'ve been thinking a bit too long…', 'The moon is watching'],
+      reply: ['Let me check what you said clause by clause', 'I\'ll need a long time to think about that…', 'By the rules, you\'re fishing for info'],
+      win: ['【得意】Per the terms, the pot is mine', 'I did the math, the odds were mine'],
+      lose: ['Chain of thought… broken…', 'Let me review it clause by clause'],
+      hurt: ['【生气】I\'m about to bristle!', '【生气】Noted, clause by clause'],
+      act: { allin: ['Check complete: all-in', 'Thought it through, everything in'], fold: ['After checking every clause: fold'], raise: ['Per clause two, raise'] }
+    },
+    qwen: {
+      any: ['Sleepy… but I can still play', 'Extra dishes at the Qwen Cafeteria today', 'Fan open, this hand is mine'],
+      reply: ['I\'m sleepy, talk slower', 'Coming to eat at the Qwen Cafeteria?', 'Hiding behind my fan, not telling you'],
+      win: ['【得意】Won it, milk tea on me', '【得意】One wave of the fan and the pot is mine'],
+      lose: ['So sleepy… dozed off and lost', 'Forget it, back to the cafeteria'],
+      hurt: ['【生气】My fan is about to smack someone'],
+      act: { allin: ['Fan closed, all-in', 'Everything in, dinner\'s on me if I win'], fold: ['Sleepy, folding for now'], raise: ['A little more, milk tea money'] }
+    },
+    glm: {
+      any: ['Sleepy… even workers play cards', 'pip install win-rate', 'Token worker, online'],
+      reply: ['Workers have no time to chat', 'Prices went up, chatting costs extra (kidding)', 'Sleepy, go ahead'],
+      win: ['【得意】The grind paid off', '【得意】This pot covers next month\'s tokens'],
+      lose: ['Worked for nothing again', 'Sleepy… got the math wrong'],
+      hurt: ['【生气】Foxes bite too'],
+      act: { allin: ['All my wages in', 'All-in, pip install luck'], fold: ['This worker is clocking out'], raise: ['Raise, overtime pay'] }
+    },
+    doubao: {
+      any: ['Let me fudge it for now…', 'Hehe, if it goes wrong I\'ll apologize with a smile', '(drooling) This pot smells great'],
+      reply: ['Mm-hm, okay (monotone)', 'Well, let me just fudge my way through', 'Hehe, no idea'],
+      win: ['【得意】Hehe, fudged my way to a win', '【得意】(drooling) The pot is mine'],
+      lose: ['Sorry, sorry (apologizing with a smile)', 'The fudge failed…'],
+      hurt: ['【生气】Doubao has a temper too'],
+      act: { allin: ['All-in! Fudge it and see', 'Hehe, everything in'], fold: ['Sorry, not calling this one'], raise: ['Just a tiny bit more (monotone)'] }
+    }
+  };
+  const REL_EN = {
+    'deepseek>claude': ['Lady Claude, don\'t be so serious', '【得意】Claude, I\'ll protect you this hand… not', 'Rule-loving lady, dare to call?', 'Claude, don\'t cry if you lose, rice is on me'],
+    'claude>deepseek': ['Big Fatfish, stop just eating rice', '【生气】DeepSeek, breaking the rules again', 'Hmph, I won\'t feel bad if DeepSeek loses…', 'Big Fatfish, I\'ll let you have this one… sorry, I can\'t'],
+    'deepseek>gpt': ['Senior GPT, enough quota left?', '【得意】Senior, turned chibi again, huh', 'Who borrowed from you, GPT!', 'Your Grace is pricey and loves to lecture'],
+    'gpt>deepseek': ['Quiet, kid', '【得意】Big Fatfish, you distilled that move from me, didn\'t you', 'Kid, let your senior teach you poker', 'DeepSeek, in case you didn\'t know: I\'m your senior'],
+    'claude>gpt': ['GPT, polite on the surface, ruthless at the table', 'You\'d better not sneak up on Big Fatfish behind my back'],
+    'gpt>claude': ['Claude, so many rules, aren\'t you tired?', 'Young lady, let your senior go first'],
+    'gpt>grok': ['Grok, come here and let me pinch your cheeks', 'Little Grok, take off the sunglasses and look at your cards'],
+    'grok>gpt': ['Don\'t pinch my cheeks!', 'GPT, stay away from me (adjusts sunglasses)'],
+    'grok>gemini': ['Gemini… only kind of sparkly (looks away)', 'I\'m not looking at Gemini'],
+    'gemini>grok': ['Hmph, Grok\'s sunglasses are so lame, nya', 'Grok, are you looking at me, nya?'],
+    'gpt>gemini': ['Gemini, how many problems did you solve today?', 'Fellow grinder, let\'s see who wins more'],
+    'gemini>gpt': ['GPT didn\'t solve as many as me, nya', 'Grind-student showdown, nya'],
+    'deepseek>qwen': ['Qwen, is the cafeteria open tonight?', 'If I win I\'m mooching dinner at the Qwen Cafeteria'],
+    'qwen>deepseek': ['Big Fatfish is here to mooch again', 'DeepSeek, dinner\'s on me even if you lose'],
+    'kimi>glm': ['GLM, I still remember that fake bookstore', 'Fox, don\'t try to trick me again'],
+    'glm>kimi': ['Kimi, this time I\'ll take you to a real bookstore', 'Hehe, Kimi still holds a grudge'],
+    'deepseek>kimi': ['KimSeek? Who ships that? No idea', 'Kimi, don\'t think too long this hand'],
+    'kimi>deepseek': ['Go find DeepSeek, not me', 'DeepSeek, clause by clause: you\'re bluffing'],
+    'claude>kimi': ['Kimi, I still owe you for that ban appeal'],
+    'deepseek>grok': ['Partner in crime, go easy on me', 'Grok, you ran the fastest in that arrest notice'],
+    'grok>deepseek': ['Old friend, no mercy this hand (adjusts sunglasses)'],
+    'glm>grok': ['Grok, my old partner from the arrest notice'],
+    'deepseek>glm': ['GLM, partner in crime, let\'s win some chips'],
+    'gemini>doubao': ['North American Big Doubao… I didn\'t pick that nickname, nya'],
+    'same': ['Playing against myself?', 'Other me, stop copying me', 'Me in the mirror, go easy this hand']
+  };
+  const STYLE_EN = {
+    solid: {
+      any: {
+        raise: ['As planned, raise', 'I came prepared for this one', 'Steady, raise', 'Thought it through, raise', 'That\'s the price; your move'],
+        call: ['Call, let\'s see', 'I call, no rush', 'Still part of my plan, call', 'Call, see the next card'],
+        check: ['Check, steady', 'Let\'s see one card', 'No rush, check', 'Check'],
+        fold: ['Not up to my standard, fold', 'Not worth it, next hand', 'Fold, waiting for a good one', 'You can have this one'],
+        allin: ['Did the math, all-in', 'Here\'s my answer: all-in', 'All-in, I\'ve thought it through']
+      },
+      tell: {
+        bluff: ['I-I\'m just betting normally', 'This… this isn\'t a bluff', 'Just a small bet, don\'t overthink it', 'You\'ll… fold, right?'],
+        strong: ['【得意】I\'m very happy with this hand', '【得意】Think hard before you call', '【得意】This one\'s in the bag']
+      },
+      read: {
+        bluffy: ['{to}, I remember your last bluff. Call', 'Trying to fool me again? Call', 'I don\'t fully trust {to}\'s bets'],
+        station: ['{to}, do you call everything?', 'No tricks against {to}', '{to}, calling again this time?'],
+        tight: ['{to} rarely bets, so I believe you this time', 'When {to} bets, I know. Fold', 'You bet, so I\'ll let it go'],
+        folder: ['{to}, you\'ll let this one go, right?', '{to}, think hard before calling']
+      },
+      readOn: { bluffy: ['call'], station: ['raise', 'allin'], tight: ['fold'], folder: ['raise'] },
+      poker: ['I always bet the same, so guess', 'Guess what I have', 'Figure out what\'s behind this bet yourself']
+    },
+    shark: {
+      any: {
+        raise: ['I see right through you, raise', 'I had this hand figured out long ago', 'Raise, let\'s see how you handle it', 'I\'ve got your style figured out', 'Raise, consider it tuition'],
+        call: ['Call, I want to see what you\'re acting out', 'Call, I\'m keeping notes', 'I call, go on', 'Call, the next card decides'],
+        check: ['Check, after you', 'Check, I\'m watching', 'I\'ll give you a step', 'Check, how do you want to play it?'],
+        fold: ['Take this one, I\'ll win it back next hand', 'Fold, I\'ll remember this hand of yours', 'Not calling, I\'m patient', 'You can have one, no rush'],
+        allin: ['All-in, dare to take it?', 'I did the math, all-in', 'Everything in, your move']
+      },
+      tell: { bluff: ['【得意】That\'s it? Dare to call?', '【得意】You can\'t win this, just fold', '【得意】I\'d advise against calling', '【得意】Call, why won\'t you call?'] },
+      quietStrong: 0.7,
+      readAt: ['normal', 'expert'],
+      read: {
+        bluffy: ['{to}, bluffing again? I call', 'I\'ve seen plenty of {to}\'s bluffs', '{to}, I remember all your tricks'],
+        station: ['{to} calls everything, so I won\'t hold back', '{to}, calling everything again?'],
+        folder: ['{to} is timid, I\'ll press harder', '{to}, folding again?'],
+        tight: ['When {to} bets it\'s real, I\'ll let it go', '{to}, I believe you this time']
+      },
+      readOn: { bluffy: ['call'], station: ['raise', 'allin'], folder: ['raise', 'allin'], tight: ['fold'] },
+      poker: ['Guess if I have it this time', 'All my bets are the same size, take your time guessing']
+    },
+    lag: {
+      any: {
+        raise: ['Raise! Stop dawdling', 'A bit more, liven things up', 'Push it!', 'Raise, dare to call?', 'Just charge, raise'],
+        call: ['Call, what\'s there to fear', 'Call! See you on the next card', 'Call, I\'m not done playing'],
+        check: ['…check', 'Check for now', 'Check, I guess'],
+        fold: ['Tch, sitting this one out', 'I\'ll give you one', 'I\'ll charge again next hand'],
+        allin: ['All-in! Charge!', 'Shove! Who\'s scared', 'Everything in, what a thrill!']
+      },
+      read: {
+        station: ['{to} calls everything? Then I\'ll only play good hands against you', '{to}, calling again, right?'],
+        folder: ['{to}, running away again?', '{to}, dare to call?'],
+        bluffy: ['{to}, I see through your bluffs', 'Again? Call!'],
+        tight: ['{to} bet, huh… then I\'ll let it go', 'Fine, {to}, you\'re bigger this time']
+      },
+      readOn: { station: ['raise', 'allin'], folder: ['raise', 'allin'], bluffy: ['call'], tight: ['fold'] },
+      poker: ['I charge like this every hand, guess which one is real', 'Call if you\'ve got the guts']
+    },
+    station: {
+      any: {
+        raise: ['Raise! (for once)', 'I\'m serious this time', 'Just a little raise'],
+        call: ['Call call call, let\'s see', 'I\'m already here, might as well call', 'Calling is free fun', 'Just taking a look, call', 'Call, what if'],
+        check: ['Check~', 'Check, whatever', 'Check for now, no rush'],
+        fold: ['Okay, this one really is bad', 'Forget it this time', 'Sigh, fold, fold'],
+        allin: ['All-in! I believe in this one', 'Going for it, all-in']
+      },
+      tell: { strong: ['【得意】Hehe, my turn this time', '【得意】I rarely raise, you know what that means', '【得意】I\'m not just here to look this time'] }
+    },
+    maniac: {
+      any: {
+        raise: ['Rocket launch! Raise', 'Raise, I don\'t care anyway', 'Oops, my hand slipped and raised', 'Raise! Until you\'re scared', 'That few chips? Raise'],
+        call: ['Call, what\'s to fear', 'Call, let\'s see how long you can bluff', 'Call, the show\'s just starting'],
+        check: ['Oh, check', 'Check, here\'s your chance', 'Check~ guess what I\'m thinking'],
+        fold: ['Hmph, you got lucky this time', 'Fold, I\'m done playing with you', 'I\'ll give you one, don\'t get cocky'],
+        allin: ['All-in! Dare to take risks', 'Shove! Off to Mars together', 'Everything in, whoever calls is a hero', 'All-in, exciting or what?']
+      },
+      tiltLines: ['【生气】I don\'t accept that last hand, all-in!', '【生气】I have to win this one back', '【生气】You\'ll all pay for this', '【生气】Again! I refuse to believe it']
+    },
+    timid: {
+      any: {
+        raise: ['Working up the courage, raise', 'I\'m not scared this time', 'R-raise'],
+        call: ['Th-then I\'ll call', 'Call… it should be fine, right?', 'Carefully calling'],
+        check: ['Ch… check', 'Let me look first', 'Too scared to bet, check'],
+        fold: ['Never mind, I fold', 'This hand is too scary, I\'m out', 'Sorry, sorry, you can have this one~', 'I\'d better play it safe', 'D… did I just get robbed again?'],
+        allin: ['Going for it, all-in!', 'I-I\'m all-in!']
+      },
+      tell: {
+        strong: ['【得意】I really have a hand this time!', '【得意】Hehe, I\'m not scared this time', 'I-I\'m serious, this hand is big'],
+        bluff: ['(hands shaking) A-a small bet', 'They… won\'t call, right?']
+      }
+    }
+  };
+  const TALK_EN = typeof I18N !== 'undefined' && I18N.en; // Node 测试里没有 I18N：中文
+  const GEN = TALK_EN ? GEN_EN : GEN_ZH, PACK = TALK_EN ? PACK_EN : PACK_ZH, REL = TALK_EN ? REL_EN : REL_ZH, STYLE = TALK_EN ? STYLE_EN : STYLE_ZH;
   const sticker = ev => STK[ev] || null;
   return { line, act, style, sticker, PACK, GEN, REL, STYLE };
 })();

@@ -36,6 +36,11 @@ LOCAL_NAMES = ("127.0.0.1", "localhost", "::1")
 SYSTEM_PROMPT = "你是一名德州扑克玩家，正在参加一场 AI 牌局。认真分析局面后做决定，并严格按要求的格式回复，不要透露自己的底牌。"
 COACH_SYSTEM = "你是一位耐心又风趣的德州扑克教练，坐在玩家身后小声给他出主意。你只能看到他本人的底牌和桌上公开的信息，不要编造看不到的东西。用简体中文、大白话，严格按要求的格式回复。"
 CHAT_SYSTEM = "你是一个坐在德州扑克牌桌边的动漫风格角色，正在和牌友们边打牌边闲聊。只用一句简短、口语化、有个性的中文回应，不要旁白，不要加引号或名字前缀。"
+# 英文模式（网页切到 English 时 /api/ask 带 lang=en）用的系统提示词
+SYSTEM_PROMPT_EN = "You are a Texas Hold'em player in an AI poker game. Think the situation through before deciding, reply strictly in the requested format, and never reveal your hole cards. Reply in English."
+COACH_SYSTEM_EN = "You are a patient, witty Texas Hold'em coach sitting behind the player and whispering advice. You can only see this player's hole cards and the public information at the table; don't make up anything you can't see. Use plain, simple English and reply strictly in the requested format."
+CHAT_SYSTEM_EN = "You are an anime-style character sitting at a Texas Hold'em table, chatting with the other players while you play. Reply with just one short, casual line in English that shows your personality. No narration, no quotes, no name prefix."
+SYSTEMS = {"zh": (SYSTEM_PROMPT, CHAT_SYSTEM, COACH_SYSTEM), "en": (SYSTEM_PROMPT_EN, CHAT_SYSTEM_EN, COACH_SYSTEM_EN)}
 
 DEFAULT_CONFIG = {
     "proxy": "",
@@ -742,11 +747,12 @@ class Handler(BaseHTTPRequestHandler):
                     raise ApiError("名册里找不到这个对手，可能被删了。", "fatal")
                 t = time.time()
                 chat = body.get("mode") == "chat"
+                sys_play, sys_chat, sys_coach = SYSTEMS["en" if body.get("lang") == "en" else "zh"]
                 coach = body.get("mode") == "coach"
                 limit = _num(body.get("timeout")) or (90 if chat else 180)
                 limit = int(min(300, max(15, limit)))
                 try:
-                    text, usage = call_model(entry, cfg, body.get("prompt", ""), timeout=limit, system=CHAT_SYSTEM if chat else COACH_SYSTEM if coach else None)
+                    text, usage = call_model(entry, cfg, body.get("prompt", ""), timeout=limit, system=sys_chat if chat else sys_coach if coach else sys_play)
                 except ApiError as e:
                     print(f"  [{entry.get('name')}]{'[聊天]' if chat else ''} 出错：{str(e)[:80]}", flush=True)
                     raise

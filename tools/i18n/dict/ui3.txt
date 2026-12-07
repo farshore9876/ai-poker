@@ -1,0 +1,215 @@
+图片读不了 ||| Couldn't read the image
+读取中… ||| Loading…
+能上桌 ||| Ready
+缺 API Key ||| Missing API key
+缺模型名 ||| Missing model name
+编辑 ||| Edit
+删除 ||| Delete
+价格：输入 {0}{1} / 输出 {2}{3}（每百万 token{4}） ||| Price: input {0}{1} / output {2}{3} (per million tokens{4})
+，默认价 ||| , default price
+人设：{0} ||| Persona: {0}
+没 Key 也能让她上桌：开局时选「{0} · 电脑代打」（免费，用现成台词聊天）。 ||| She can play without a key: choose "{0} · computer-played" when starting (free, chats with pre-written lines).
+测试 ||| Test
+请在编辑页填写并保存连接信息 ||| Fill in and save the connection details in the editor
+名册是空的，点下面「添加对手」。 ||| The roster is empty. Click "Add opponent" below.
+测试中… ||| Testing…
+✓ 通了，{0} 秒，它说：{1} ||| ✓ Connected in {0} s. It said: {1}
+再点一次删除 ||| Click again to delete
+平台 ||| Platform
+牌桌上显示的名字 ||| Name shown at the table
+接口地址（base_url） ||| Endpoint (base_url)
+模型名 ||| Model name
+获取模型列表 ||| Fetch model list
+走代理（国外模型勾上） ||| Use proxy (tick for overseas models)
+价格（每百万 token，只用来估算花费；不填就只显示用了多少 token） ||| Price (per million tokens, only for cost estimates; leave blank to show token counts only)
+输入 ||| Input
+输出 ||| Output
+单位 ||| Currency
+美元 ||| USD
+人设 / 打牌风格（可选，聊天和出牌都会照着来） ||| Persona / playing style (optional; used for both chat and play)
+角色形象（点一下选择；立绘、表情包在「角色素材」页管理） ||| Character look (click to choose; manage portraits and stickers on the Character assets page)
+保存 ||| Save
+测试连接 ||| Test connection
+关闭 ||| Close
+例如 DeepSeek ||| e.g. DeepSeek
+点右边按钮获取 ||| Use the button on the right
+不填就用角色默认性格。例如：你很激进，喜欢诈唬，爱嘲讽对手 ||| Leave blank for the character's default personality. e.g. You're very aggressive, love to bluff and taunt your opponents
+编辑： ||| Edit: 
+添加对手 ||| Add opponent
+已保存（ ||| Saved (
+），留空 = 不修改 ||| ); leave blank to keep it
+粘贴你的 Key ||| Paste your key
+下载 ||| Download
+去申请 Key ||| Get a key
+自动{0} ||| Auto{0}
+按平台自动 ||| Auto by platform
+留空会用默认价：输入 ¥{0} / 输出 ¥{1}（{2}）。 ||| Blank uses the default price: input ¥{0} / output ¥{1} ({2}).
+去平台的「价格 / Pricing」页查「每百万 tokens」多少钱；有「缓存命中 / 未命中」两种输入价的，填未命中的那个。国外平台一般是美元。 ||| Check the platform's Pricing page for the price per million tokens. If there are cache-hit and cache-miss input prices, use the cache-miss one. Overseas platforms usually charge in USD.
+正在获取模型列表… ||| Fetching the model list…
+找到 {0} 个模型。点「模型名」输入框（或清空后输入几个字）就能挑。{1} ||| Found {0} models. Click the "Model name" box (or clear it and type a few letters) to pick one.{1}
+测试中…（会发一句很短的话，几乎不花钱） ||| Testing… (sends a very short message; costs almost nothing)
+✓ 通了，{0} 秒，它说：{1}。点「保存」后可上桌。 ||| ✓ Connected in {0} s. It said: {1}. Click "Save" and it can play.
+保存失败。 ||| Save failed.
+立绘（默认） ||| Portrait (default)
+点击替换 ||| Click to replace
+点击上传 ||| Click to upload
+＋ 新建角色 ||| ＋ New character
+文件夹名（英文、数字、-） ||| Folder name (letters, numbers, -)
+角色名字 ||| Character name
+创建 ||| Create
+例如 mimo ||| e.g. mimo
+例如 小米 ||| e.g. Mimi
+文件夹名只能用小写英文、数字、- 和 _ ||| Folder names can only use lowercase letters, numbers, - and _
+还没有角色，点「新建角色」。 ||| No characters yet. Click "New character".
+静坐 ||| Idle
+说话 ||| Talking
+赢牌 ||| Winning
+落败 ||| Losing
+名字 ||| Name
+人设（聊天性格，名册里没写人设时用这个） ||| Persona (chat personality, used when the roster entry has none)
+完整署名 ||| Full credit
+保存信息 ||| Save info
+立绘和表情差分 ||| Portrait and expression variants
+差分应与默认立绘使用同样的画布尺寸和取景。眨眼只换眼睛，口型只换嘴。 ||| Variants should use the same canvas size and framing as the default portrait. Blink changes only the eyes; mouth changes only the mouth.
+声线（朗读用） ||| Voice (for read-aloud)
+声音来源 ||| Voice source
+社区声线 ID ||| Community voice ID
+风格 ||| Style
+浏览器声音（备用） ||| Browser voice (fallback)
+语速 ||| Speed
+音调 ||| Pitch
+试听 ||| Preview
+保存声线 ||| Save voice
+本地语音服务（社区声线）设置 · ||| Local voice service (community voices) settings ·
+社区声线是网友自己训练的角色声音，要在你电脑上另外开一个「语音服务」才能用，游戏只负责把台词发给它、把声音放出来。所有角色共用这一个服务，每个角色用哪条声线在上面的「社区声线 ID」里选。 ||| Community voices are character voices trained by fans. They need a separate "voice service" running on your computer; the game only sends it the lines and plays the audio. All characters share this one service; choose each character's voice in "Community voice ID" above.
+DeepSeek「大肥鱼」声线 ||| DeepSeek "大肥鱼" voice
+：来自 ||| : from
+Esmerubphire 的 FeiyuVoice ||| Esmerubphire's FeiyuVoice
+（CosyVoice3 语音合成，可选 RVC 变声）。原始音频来自 B 站 UP 主 ||| (CosyVoice3 speech synthesis, optional RVC voice conversion). Original audio by Bilibili creator
+星落落_oi ||| 星落落_oi
+，作者说已取得授权、只用于这个声库。模型在 ||| ; the author says permission was obtained, for this voice library only. The model is at
+作者没有给商用许可，只能自己玩，别拿生成的声音去商用或再发布。 ||| The author hasn't granted a commercial license: personal use only. Don't use or redistribute the generated audio commercially.
+游戏不带模型：先按它 ||| The game doesn't include the model: first follow its
+装好、开起来（要 NVIDIA 显卡和 WSL；可以让 Codex 照着 INSTALL_AGENT.md 帮你装），再把地址和 Key 填在下面。Key 在语音服务文件夹的 ||| to install and start it (needs an NVIDIA GPU and WSL; Codex can install it for you by following INSTALL_AGENT.md), then enter the address and key below. The key is in the voice service folder's
+里，只会存进本机的 config.json。 ||| and is only stored in your local config.json.
+服务地址 ||| Service address
+默认声线 ID ||| Default voice ID
+默认风格 ||| Default style
+启用社区声线 ||| Enable community voice
+生成一句要几秒（看显卡），排队时会提前生成；超过 25 秒没好、或者服务连不上，就自动改用 Edge 语音，不会卡住牌局。生成过的话存在 ||| Each line takes a few seconds to generate (depending on your GPU) and is generated ahead of time. If it takes over 25 seconds or the service can't be reached, Edge voices are used instead, so the game never stalls. Generated lines are cached in the
+文件夹，同一句话下次直接播。 ||| folder and play instantly next time.
+群聊头像 ||| Chat avatar
+表情包（{0} 个） ||| Stickers ({0})
+点格子上传单张图片或 GIF，GIF 会保留动画和原背景。静态图集按「从左到右、从上到下」切成 {0}。 ||| Click a slot to upload a single image or GIF; GIFs keep their animation and background. A still sticker sheet is sliced left to right, top to bottom into {0}.
+导入表情包图集 ||| Import sticker sheet
+行 ||| Rows
+列 ||| Columns
+去白底 ||| Remove white background
+删除这个角色文件夹 ||| Delete this character folder
+网络人设（{0}）：{1} 梗：{2}……{3}想改梗就改 ||| Online persona ({0}): {1} Jokes: {2}…{3}To change the jokes, edit
+上面的「人设」还是早期默认那句，牌桌上会改用网络人设。 ||| The "Persona" above is still the early default line, so the table uses the online persona instead.
+调整她坐在椅子上的取景（差分会用同样的取景）： ||| Adjust how she's framed in her chair (variants use the same framing):
+放大 ||| Zoom
+上下 ||| Up/down
+左右 ||| Left/right
+动作预览 ||| Motion preview
+🎙️ 声线设定：{0} ||| 🎙️ Voice: {0}
+自动（优先社区声线） ||| Auto (prefer community voice)
+自动（浏览器朗读） ||| Auto (browser read-aloud)
+浏览器朗读 ||| Browser read-aloud
+社区声线 ||| Community voice
+语音服务里的声线 ID ||| Voice ID in the voice service
+已填： ||| Saved: 
+（不改就留空） ||| (leave blank to keep)
+粘贴 api_key.txt 里的内容 ||| Paste the contents of api_key.txt
+你好 ||| Hello
+；改用 ||| ; using
+正在用： ||| Using: 
+系统语音 ||| system voice
+社区声线还没启用（在下面的设置里打开） ||| Community voice isn't enabled yet (turn it on in the settings below)
+语音服务现在连不上 ||| Can't reach the voice service right now
+没填社区声线 ID ||| No community voice ID set
+社区声线「{0}」生成中… ||| Generating with community voice "{0}"…
+正在用：社区声线「{0}」· {1} ||| Using: community voice "{0}" · {1}
+社区声线没出声： ||| The community voice didn't play: 
+连接中… ||| Connecting…
+连上了（{0} 毫秒） ||| Connected ({0} ms)
+· 有这些声线： ||| · available voices:
+已保存{0} ||| Saved{0}
+，社区声线已启用 ||| , community voice enabled
+（没勾「启用」，先不用） ||| ("Enable" not ticked, so not in use yet)
+已保存 ||| Saved
+正在保存图片… ||| Saving image…
+✓ 已保存 ||| ✓ Saved
+✓ 图集已切好，不满意的格子可以单独重新上传。 ||| ✓ Sheet sliced. You can re-upload any slot you don't like.
+再点一次：连同所有图片一起删除 ||| Click again to delete it along with all images
+GIF 请上传到表情包格子 ||| Upload GIFs to sticker slots
+GIF 太大（超过 25 MB） ||| GIF too large (over 25 MB)
+GIF 读不了 ||| Couldn't read the GIF
+切图中 {0} / {1}：{2} ||| Slicing {0} / {1}: {2}
+没在这个文件夹里找到 characters/ 下的图片。要选的是解压出来的 ai-girls-main 文件夹本身。 ||| No images found under characters/ in this folder. Choose the extracted ai-girls-main folder itself.
+素材整理：ai-girls · 豆包官方形象参考 · 版权归原权利人 ||| Assets: ai-girls · based on Doubao's official avatar · copyright belongs to the rights holder
+素材整理：ai-girls · 作者和许可见素材库的对应清单 ||| Assets: ai-girls · see the collection's list for authors and licenses
+✓ 导入了 {0} 张图{1}，放进了：{2}。 ||| ✓ Imported {0} images{1} into: {2}.
+名册里的对手会按平台自动用上对应角色。取景不对的话，在上面选中角色拖滑块调整。 ||| Roster opponents automatically use the matching character for their platform. If the framing is off, select the character above and adjust the sliders.
+（{0} 张失败） ||| ({0} failed)
+音效： ||| Sound: 
+开 ||| on
+音乐： ||| Music: 
+正在放：内置轻爵士 ||| Playing: built-in light jazz
+正在放： ||| Playing: 
+背景音乐已关 ||| Background music off
+找不到「{0}」，先换回内置轻爵士。 ||| Can't find "{0}"; switched back to the built-in jazz.
+「{0}」放不了（文件可能坏了，或者格式浏览器不支持），先换回内置轻爵士。 ||| Can't play "{0}" (the file may be broken or the format unsupported); switched back to the built-in jazz.
+赌场 ||| Casino
+绿呢子赌桌、黄铜吊灯 ||| Green baize table, brass chandeliers
+游轮 ||| Cruise ship
+柚木船舱，舷窗外是夜晚的海 ||| Teak cabin with the night sea outside the portholes
+AI 实验室 ||| AI lab
+发光屏幕、服务器指示灯 ||| Glowing screens, server lights
+跟随场景 ||| Match scene
+经典绿 ||| Classic green
+酒红 ||| Burgundy
+深海蓝 ||| Deep-sea blue
+黑金 ||| Black and gold
+电路板 ||| Circuit board
+场景 ||| Scene
+桌布 ||| Felt
+放音乐 ||| Music
+内置轻爵士（现场合成，不重样） ||| Built-in light jazz (synthesized live, never repeats)
+{0}有人念台词时音乐会自动变小，对着麦克风说话时会压得更低。 ||| {0}The music ducks when someone reads a line, and goes even lower while you talk into the mic.
+＋ 添加我的歌 ||| ＋ Add my songs
+支持 mp3 / m4a / ogg / wav / flac，一首最大 25 MB。歌会存进游戏文件夹的 ||| MP3 / M4A / OGG / WAV / FLAC, up to 25 MB each. Songs are saved in the game folder's
+；也可以直接把文件放进那个文件夹，再重新打开这个面板。只放你有权使用的音乐。 ||| ; you can also put files there directly and reopen this panel. Only add music you have the right to use.
+随机播放我的歌（{0} 首） ||| Shuffle my songs ({0})
+循环：{0} ||| Loop: {0}
+下一首 ||| Next song
+正在放：{0}。 ||| Playing: {0}.
+内置轻爵士 ||| built-in light jazz
+点一下页面任意地方就会开始放（浏览器要求先点一下才能出声）。 ||| Click anywhere on the page to start (browsers need a click before playing sound).
+音乐关着。 ||| Music is off.
+从 web/assets/music 删掉这首 ||| Delete this song from web/assets/music
+从游戏文件夹里删掉「{0}」？ ||| Delete "{0}" from the game folder?
+「{0}」超过 25 MB，没加进去 ||| "{0}" is over 25 MB and wasn't added
+正在添加「{0}」… ||| Adding "{0}"…
+读不了这个文件 ||| Couldn't read this file
+再点一次清零 ||| Click again to reset
+本局已经花了 {0}，到了上限 {1}。先把上限调高（或填 0 = 不限），再点「全部恢复 API」。 ||| This game has spent {0}, reaching the limit of {1}. Raise the limit (or set 0 = no limit), then click "Resume all APIs".
+{0} 恢复用 API 出牌。 ||| {0} is back to playing through the API.
+{0} 改为电脑托管（不再调用它的 API）。 ||| {0} is now played by the computer (no more API calls).
+本局花费到上限了，先把上限调高再恢复 {0}。 ||| This game's budget is used up. Raise the limit before resuming {0}.
+浏览器没给麦克风权限：点地址栏左边的 🔒 或麦克风图标，把「麦克风」改成允许，再点一次 🎤。 ||| The browser blocked the microphone. Click the 🔒 or microphone icon left of the address bar, allow the microphone, then click 🎤 again.
+这个浏览器不让用语音识别。换 Microsoft Edge 打开牌桌，或者按 Win+H 用 Windows 自带的语音输入。 ||| This browser doesn't allow speech recognition. Open the table in Microsoft Edge, or press Win+H for Windows voice typing.
+语音识别连不上服务器。Chrome 用的是谷歌的服务，国内一般连不上；用 Microsoft Edge 打开牌桌就行（start.bat 默认用 Edge），或者按 Win+H。 ||| Speech recognition can't reach its server. Chrome uses Google's service, which is usually blocked in mainland China; open the table in Microsoft Edge (start.bat uses Edge by default), or press Win+H.
+没听到声音。检查一下麦克风有没有插好、有没有静音，再点一次 🎤。 ||| No sound detected. Check that your microphone is plugged in and not muted, then click 🎤 again.
+没找到麦克风。插上耳麦或打开电脑的麦克风，再点一次 🎤。 ||| No microphone found. Plug in a headset or turn on your computer's microphone, then click 🎤 again.
+这个浏览器不支持中文语音识别。换 Microsoft Edge 试试，或者按 Win+H。 ||| This browser doesn't support speech recognition for this language. Try Microsoft Edge, or press Win+H.
+说完了（再点一下停止） ||| Done talking (click again to stop)
+这个浏览器不支持语音识别，用 Edge 打开或按 Win+H ||| This browser doesn't support speech recognition; open it in Edge or press Win+H
+在听……说完停一下就好 ||| Listening… pause when you're done
+这个浏览器不支持语音识别。用 Microsoft Edge 打开牌桌，或者按 Win+H 用 Windows 自带的语音输入。 ||| This browser doesn't support speech recognition. Open the table in Microsoft Edge, or press Win+H for Windows voice typing.
+先开局，再对着牌桌喊话。 ||| Start a game first, then talk to the table.
+正在听……说完停一下就好（再点 ■ 停止） ||| Listening… pause when you're done (click ■ to stop)
+语音识别出错了（{0}）。可以按 Win+H 用 Windows 自带的语音输入。 ||| Speech recognition error ({0}). You can press Win+H for Windows voice typing.
+没听清，再点 🎤 说一次。 ||| Didn't catch that. Click 🎤 and try again.
+麦克风启动失败： ||| Couldn't start the microphone: 

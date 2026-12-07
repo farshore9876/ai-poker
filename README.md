@@ -23,6 +23,7 @@ Play Texas Hold'em on your own computer against large language models: GPT, Clau
 - **Coach mode**: on your turn, see your hand, outs, win probability and pot odds; optionally add an AI advisor who whispers suggestions only to you.
 - **Cost control**: every call's tokens and cost are tracked, and you can set a budget. If an API fails or the budget runs out, a computer player takes over that seat so the game never stalls.
 - **Look and feel**: 3 scenes, 5 table felts, a dark casino-style interface, and background music and sound effects synthesized live in the browser. No audio files.
+- **中文 / English**: switch the whole game between Chinese and English with one button in the top bar: interface, AI prompts, game log, coach, awards, the computer opponents' lines, personas and memes, and the read-aloud voices.
 - **Zero dependencies**: `server.py` uses only the Python standard library. The front end is plain HTML + JavaScript: no npm, no pip, no CDN. It opens even when you're offline.
 
 ## Quick start
@@ -73,6 +74,15 @@ On first launch, the roster already lists eight opponents with art. Edit the one
 **You can play without any key.** When starting a game, choose an opponent such as 「DeepSeek · 电脑代打」 (DeepSeek, played by the computer). The AI girl still sits at the table with her look, voice and in-jokes, but her moves and chat come from the computer, with no API calls. If no API is set up, the default opponents are DeepSeek, Claude and GPT played by the computer. See "Computer opponents" below.
 
 Chat subscriptions such as ChatGPT Plus or Gemini Advanced don't include API access; APIs are paid for separately on each platform. If you don't want to pay for an API, use manual relay: choose 「手动转述（网页版 AI）」 (Manual relay, chat-app AI). On its turn, copy the game prompt, ask your chat app, and paste the reply back into the game. The built-in 「网页版ChatGPT」 (ChatGPT web) opponent uses the GPT character by default; you can change her look in the roster, and saving updates the current table.
+
+## Language (中文 / English)
+
+Click **English** in the top bar (it shows **中文** in English mode) to switch languages. The page reloads and your current game carries on.
+
+- Everything switches: buttons and menus, the prompts sent to the AIs (they reply in English), the hand log, the coach, the awards, the computer opponents' pre-written lines, and each AI girl's persona and memes. Seat names become Qwen / GLM / Doubao.
+- Read-aloud uses English Edge voices, and voice chat listens for English. DeepSeek's "大肥鱼" community voice only speaks Chinese, so in English mode she uses an English Edge voice.
+- What was already said or logged stays in the language it was written in. Names and personas you typed into the roster stay as you wrote them.
+- The choice is saved in the browser (`localStorage['ai-poker-lang']`).
 
 ## Saves and resuming
 
@@ -340,8 +350,9 @@ Each time an AI makes a move, the game sends a description of the table of about
 - `web/index.html`: the table, chat, coach box and roster pages
 - `web/sfx.js`: table sound effects (Web Audio synthesis)
 - `web/engine.js`: the rules engine (dealing, betting, side pots, showdowns) and the computer AI
-- `web/lore.js`: each AI girl's online persona, memes and relationships
-- `web/talk.js`: pre-written lines for computer opponents and computer-hosted seats
+- `web/i18n.js`, `web/i18n-en.js`: the language switch and the English dictionary (built from `tools/i18n/dict/*.txt`)
+- `web/lore.js`: each AI girl's online persona, memes and relationships (Chinese and English)
+- `web/talk.js`: pre-written lines for computer opponents and computer-hosted seats (Chinese and English)
 - `web/music.js`: background music (live-synthesized jazz, or your own songs)
 - `web/assets/characters/`: character assets (portraits, variants, avatars, stickers), one folder per character
 - `web/assets/music/`: background music you've added
@@ -431,6 +442,15 @@ Open this folder with Codex or Claude Code, start with the 「接手提示词」
 **一个 Key 都没有也能玩**：开局时对手选「DeepSeek · 电脑代打」这类选项，AI 娘照样带着自己的形象、声线和梗上桌，出牌和聊天由电脑代劳，不调用 API。名册里没接好 API 时，默认就是 DeepSeek、Claude、GPT 三位电脑代打。详见下面的「电脑对手」。
 
 ChatGPT Plus、Gemini 会员这类网页版订阅不包含 API，API 要在各平台单独充值。不想花 API 的钱，可以用手动转述。选了「手动转述（网页版 AI）」后，轮到它时复制对局提示词，问完后把回复贴回游戏。自带的「网页版ChatGPT」对手默认使用 GPT 角色，可以在名册里换形象，保存后会同步到当前牌桌。
+
+## 中文 / English 切换
+
+点顶栏的 **English**（英文模式下显示 **中文**）就能切换语言，页面会刷新，牌局接着打。
+
+- 全部都换：界面、发给 AI 的提示词（她们会用英文回）、牌局记录、教练、颁奖、电脑对手的台词、AI 娘的人设和梗；座位名换成 Qwen / GLM / Doubao。
+- 朗读换成英文 Edge 语音，语音喊话按英文识别。大肥鱼的社区声线只会说中文，英文模式下 DeepSeek 用英文 Edge 语音。
+- 已经说过、记下的话保持原来的语言；你在名册里自己写的名字和人设不变。
+- 选的语言存在浏览器里（`localStorage['ai-poker-lang']`）。
 
 ## 存档续玩
 
@@ -696,7 +716,7 @@ AI 每出一次牌，就发一段一千字左右的局面描述，一手牌大�
 
 - `start.bat` / `start.command`：启动
 - `server.py`：本地服务器，只用 Python 自带的库，不用装别的
-- `web/index.html`：牌桌、群聊、教练框和对手名册页面；`web/sfx.js`：牌桌音效（Web Audio 合成）；`web/engine.js`：规则引擎（发牌、下注、边池、比牌）和电脑托管用的电脑 AI；`web/lore.js`：各个 AI 娘的网络人设、梗和互相之间的关系；`web/talk.js`：电脑对手和电脑托管时用的现成台词；`web/music.js`：背景音乐（内置轻爵士现场合成，或者放你自己的歌）
+- `web/index.html`：牌桌、群聊、教练框和对手名册页面；`web/sfx.js`：牌桌音效（Web Audio 合成）；`web/engine.js`：规则引擎（发牌、下注、边池、比牌）和电脑托管用的电脑 AI；`web/i18n.js`、`web/i18n-en.js`：中英切换和英文词典（由 `tools/i18n/dict/*.txt` 生成）；`web/lore.js`：各个 AI 娘的网络人设、梗和互相之间的关系（中英两版）；`web/talk.js`：电脑对手和电脑托管时用的现成台词（中英两版）；`web/music.js`：背景音乐（内置轻爵士现场合成，或者放你自己的歌）
 - `web/assets/characters/`：角色素材（立绘、差分、头像、表情包），每个角色一个文件夹
 - `web/assets/music/`：你自己加的背景音乐
 - `提示词.md`：GPT 生图提示词，以及交给 Codex 接手用的提示词
